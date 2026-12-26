@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Intérieurs d’Astropolis</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="interieurs.css">
+</head>
+<body data-mode="plan">
+<canvas id="scene" tabindex="-1" aria-label="Vue 3D du lieu"></canvas>
+<header>
+  <h1>Intérieurs</h1>
+  <p id="compte"></p>
+  <select id="genre" aria-label="Sorte de lieu"><option value="">Tous les lieux</option></select>
+  <a class="doux" href="../">Inventaire</a>
+  <button id="sortir" class="plein" hidden>Quitter la visite</button>
+</header>
+<p id="aide" hidden></p>
+<footer>
+  <section id="infos" aria-live="polite">
+    <div><h2 id="nom"></h2><p id="detail"></p></div>
+    <button id="visiter" class="plein" disabled>Entrer</button>
+  </section>
+  <nav id="etagere" aria-label="Choisir un lieu"></nav>
+</footer>
+<div id="manche" hidden aria-hidden="true"><span></span></div>
+<div id="attente"><span id="barre"></span></div>
+<p id="alerte" role="alert" hidden></p>
+<script src="../lib/three.min.js"></script>
+<script src="../lib/GLTFLoader.js"></script>
+<script src="../lib/meshopt_decoder.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

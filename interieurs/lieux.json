@@ -1,0 +1,5 @@
+[
+{"id":"bibliotheque","nom":"Grande bibliothèque","genre":"Culture","surface":208,"meubles":117},
+{"id":"epicerie","nom":"Épicerie de quartier","genre":"Commerce","surface":104,"meubles":50},
+{"id":"laverie","nom":"Laverie automatique","genre":"Services","surface":61,"meubles":30}
+]
