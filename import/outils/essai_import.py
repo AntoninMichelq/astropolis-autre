@@ -4,7 +4,7 @@ Usage : STUB=<unreal.py du stub> python3 essai_import.py <dossier des audits> <d
 """
 import sys,json,importlib.util
 import os;ICI=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,ICI);import faux_unreal as F
-for q in('habits','meubles','exterieur','livres','persos'):F.AUD.update(json.load(open(f'{sys.argv[1]}/audit_{q}.json')))
+for q in('habits','meubles','exterieur','portes','livres','interieurs','persos'):F.AUD.update(json.load(open(f'{sys.argv[1]}/audit_{q}.json')))
 s=importlib.util.spec_from_file_location('imp',ICI+'/../importer_astropolis.py');M=importlib.util.module_from_spec(s);s.loader.exec_module(M)
 for n,f in json.load(open(ICI+'/../donnees_unreal.json'))['assets'].items():
     if 'duree' in f:F.ANIM[n]=f['duree']
@@ -12,7 +12,10 @@ def go(*a):
     r=M.principal(list(a));print(a[0],a[2:],{k:(v if not isinstance(v,dict) else dict(list(v.items())[:4])) for k,v in r.items()},'\n');return r
 A=sys.argv[2]
 r=go('essai',A);assert not r['defauts'] and not r['reglages_absents'],r
+r0=(r['hauts_corriges'],r['hauts_non_corriges'])
 r=go('verifier',A);assert not r['defauts']
+assert r0==(0,[]) or r0[0]==680,r0
+M.corriger_hauts=lambda fbx,bilan:None  # contrôlé une fois : relire les 792 hauts à chaque essai est long
 F.D.clear();M._instances.clear();M._meres.clear();r=go('essai',A,'ancien','lod');assert not r['defauts'] and not r['reglages_absents']
 # pannes simulées : chacune doit être vue
 E=json.load(open(ICI+'/../donnees_unreal.json'));ha=next(n for n in E['essai'] if E['assets'][n].get('cles') and n.startswith('SK_Femme_haut'));sm=next(n for n in E['essai'] if E['assets'][n].get('prises'));sk=next(n for n in E['essai'] if E['assets'][n].get('mobiles'))
@@ -21,6 +24,6 @@ for p,n,mot in(('echelle',sm,'taille'),('cles',ha,'morph'),('armature',sk,'os en
 F.PANNES={}
 if 'tout' in sys.argv:
     F.D.clear();M._instances.clear();M._meres.clear()
-    for c in('habits','persos','meubles','exterieur','livres','coloris','verifier'):r=go(c,A);assert not r['defauts'] and not r['fbx_introuvables']
+    for c in('habits','persos','meubles','exterieur','portes','livres','interieurs','coloris','verifier'):r=go(c,A);assert not r['defauts'] and not r['fbx_introuvables']
     r=go('habits',A);assert r['importes']==0
 print('TOUT EST BON')

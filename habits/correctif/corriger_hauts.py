@@ -4,7 +4,7 @@
 Usage :  python corriger_hauts.py  DOSSIER_FBX  [hauts_correctif.bin]
 
 - Python 3.7 ou plus, sans rien installer (marche aussi avec le Python d'Unreal ou de Blender).
-- À lancer AVANT l'import dans Unreal, sur le dossier qui contient les SK_*.fbx.
+- À lancer AVANT l'import dans Unreal, sur le dossier qui contient les SK_*.fbx (sous-dossiers compris).
 - Ne change que les morph targets sous_veste et rentre_sous_veste. Maille, poids, matières et noms restent identiques.
 - Peut être relancé sans risque : un fichier déjà corrigé, ou inattendu, n'est pas touché.
 """
@@ -113,9 +113,14 @@ def cles_de(T,d,base,f):
 def corriger_dossier(dossier,correctif,dire=print):
     """rend (corrigés, déjà bons, absents, inattendus)"""
     T,d,base=ouvrir(correctif);R=([],[],[],[])
-    for f,x in sorted(T['fichiers'].items()):
-        c=os.path.join(dossier,f)
-        if not os.path.exists(c):R[2].append(f);continue
+    # les sous-dossiers sont parcourus ; chaque copie d'un même FBX est corrigée
+    ou={}
+    for racine,_,noms in os.walk(dossier):
+        for f in noms:
+            if f in T['fichiers']:ou.setdefault(f,[]).append(os.path.join(racine,f))
+    R[2].extend(f for f in sorted(T['fichiers']) if f not in ou)
+    for f,c in [(f,c) for f in sorted(ou) for c in sorted(ou[f])]:
+        x=T['fichiers'][f]
         with open(c,'rb') as h:b=h.read()
         e=empreinte(b).hex()
         cor=cles_de(T,d,base,f)
@@ -124,8 +129,9 @@ def corriger_dossier(dossier,correctif,dire=print):
         t=c+'.tmp'
         with open(t,'wb') as h:h.write(n)
         os.replace(t,c);R[0].append(f)
+    if not ou:dire('Aucun haut trouvé : vérifie le chemin du dossier '+os.path.abspath(dossier))
     dire('%d corrigés, %d déjà corrigés, %d absents, %d inattendus (non touchés)'%tuple(map(len,R)))
     return R
 if __name__=='__main__':
     if len(sys.argv)<2:print(__doc__);sys.exit(1)
-    R=corriger_dossier(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'hauts_correctif.bin'));sys.exit(1 if R[3] else 0)
+    R=corriger_dossier(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'hauts_correctif.bin'));sys.exit(1 if R[3] or not (R[0] or R[1]) else 0)

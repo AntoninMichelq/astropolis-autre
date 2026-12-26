@@ -1,15 +1,17 @@
 # -*- coding: utf-8 -*-
-"""Astropolis : importe les habits, les meubles, les objets d'extérieur, les livres et les persos dans Unreal Engine 5.9, puis contrôle chaque asset.
+"""Astropolis : importe les habits, les meubles, les objets d'extérieur, les portes, les livres et les persos dans Unreal Engine 5.9, puis contrôle chaque asset.
 
 Dans Unreal, barre de commande en bas (mode « Cmd ») :
     py "C:/chemin/unreal/importer_astropolis.py" essai "C:/chemin/des/fbx"
 
 Commandes, à lancer dans cet ordre :
-    essai      40 assets pris dans chaque sorte, posés en ligne dans le niveau ouvert
+    essai      44 assets pris dans chaque sorte, posés en ligne dans le niveau ouvert
     habits     les deux corps et tous les habits
     meubles    tous les meubles et appareils
     exterieur  tous les objets de rue
+    portes     les portes et leurs animations
     livres     les livres, leurs animations et leurs pages
+    interieurs les pièces meublées, une par niveau (importe aussi les meubles qui leur manquent)
     persos     les deux persos complets, avec leurs textures
     coloris    les matières de tous les autres coloris
     verifier   recontrôle ce qui est déjà importé, sans rien importer
@@ -31,9 +33,10 @@ import unreal
 RACINE = "/Game/Astropolis"
 MATIERES = RACINE + "/Matieres"
 ICI = os.path.dirname(os.path.abspath(__file__))
-COMMANDES = ("essai", "habits", "meubles", "exterieur", "livres", "persos", "coloris", "verifier")
+COMMANDES = ("essai", "habits", "meubles", "exterieur", "portes", "livres", "interieurs", "persos", "coloris", "verifier")
 CVAR = "Interchange.FeatureFlags.Import.FBX"
 ECART = 0.5  # cm, écart accepté sur les tailles et les positions
+LAMPES = 12  # lumières au plus par pièce ; les petites sont déjà rendues par les matières lumineuses
 PAQUET = 40  # nombre d'imports entre deux nettoyages de la mémoire
 
 lib = unreal.EditorAssetLibrary
@@ -308,7 +311,7 @@ def controler_animation(anim, fiche, donnees):
     if abs(anim.get_play_length() - fiche["duree"]) > 0.02:
         e.append("durée %.3f s au lieu de %.3f" % (anim.get_play_length(), fiche["duree"]))
     if modele and anim.get_editor_property("skeleton") != modele.get_editor_property("skeleton"):
-        e.append("squelette différent de celui du livre")
+        e.append("squelette différent de celui du modèle")
     return e
 
 
@@ -379,6 +382,89 @@ def trouver_fichiers(dossier):
     return out
 
 
+def corriger_hauts(fbx, bilan):
+    """Corrige sur place les hauts que le pantalon traverse sous une veste. Sans effet sur un fichier déjà corrigé."""
+    dossier = os.path.join(ICI, "correctif")
+    if not os.path.exists(os.path.join(dossier, "hauts_correctif.bin")):
+        bilan["hauts_non_corriges"] = "dossier correctif/ absent"
+        return
+    if dossier not in sys.path:
+        sys.path.insert(0, dossier)
+    from corriger_hauts import corriger_dossier
+    bilan["hauts_corriges"], bilan["hauts_non_corriges"] = 0, []
+    for d in sorted({os.path.dirname(c) for n, c in fbx.items() if n.startswith(("SK_Femme_haut_", "SK_Homme_haut_"))}):
+        r = corriger_dossier(d, os.path.join(dossier, "hauts_correctif.bin"), lambda message: None)
+        bilan["hauts_corriges"] += len(r[0])
+        bilan["hauts_non_corriges"] += r[3]
+    unreal.log("Astropolis : %d hauts corrigés dans le dossier des FBX" % bilan["hauts_corriges"])
+
+
+# ---------------------------------------------------------------- pièces meublées
+
+def pieces(donnees, bilan, fournir):
+    """Un niveau par pièce, un acteur par meuble. Un niveau qui existe déjà n'est jamais refait."""
+    niveaux = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
+        unreal.log_error("Astropolis : le niveau ouvert n'est pas enregistré. L'enregistrer, puis relancer.")
+        return
+    bilan["niveaux"], bilan["niveaux_deja_la"] = 0, 0
+    with unreal.ScopedSlowTask(len(donnees["pieces"]), "Astropolis : pièces") as barre:
+        barre.make_dialog(True)
+        for cle, piece in donnees["pieces"].items():
+            if barre.should_cancel():
+                bilan["arrete_a"] = cle
+                break
+            barre.enter_progress_frame(1, piece["nom"])
+            chemin = RACINE + "/Interieurs/L_" + cle
+            if lib.does_asset_exist(chemin):
+                bilan["niveaux_deja_la"] += 1
+                continue
+            try:
+                manque = [n for n in sorted({piece["coque"]} | {o["asset"] for o in piece["objets"]}) if not fournir(n)]
+                if manque:
+                    bilan["defauts"]["L_" + cle] = ["assets absents : %s" % manque]
+                    continue
+                if not niveaux.new_level(chemin):
+                    bilan["defauts"]["L_" + cle] = ["niveau refusé"]
+                    continue
+                poses = monter(piece, donnees)
+                if poses != 1 + len(piece["objets"]):
+                    bilan["defauts"]["L_" + cle] = ["%d acteurs posés au lieu de %d" % (poses, 1 + len(piece["objets"]))]
+                niveaux.save_current_level()
+                bilan["niveaux"] += 1
+            except Exception as err:
+                bilan["defauts"]["L_" + cle] = ["erreur : %s" % err]
+            unreal.SystemLibrary.collect_garbage()
+
+
+def monter(piece, donnees):
+    acteurs, n = unreal.get_editor_subsystem(unreal.EditorActorSubsystem), 0
+    for o in [{"asset": piece["coque"], "p": [0, 0, 0], "yaw": 0}] + piece["objets"]:
+        fiche = donnees["assets"][o["asset"]]
+        a = acteurs.spawn_actor_from_object(charger(fiche), unreal.Vector(*o["p"]), unreal.Rotator(roll=0, pitch=0, yaw=o["yaw"]))
+        if a is None:
+            continue
+        n += 1
+        a.set_actor_label(fiche.get("titre") or piece["nom"])
+        a.set_folder_path("Meubles" if o["asset"] != piece["coque"] else "Coque")
+        coloris = fiche.get("coloris", {}).get(o.get("coloris"))
+        if coloris:
+            composant = a.get_component_by_class(unreal.MeshComponent)
+            for emplacement, cle in coloris["matieres"].items():
+                composant.set_material_by_name(emplacement, instance(cle, donnees))
+    for i, l in enumerate(piece["lumieres"][:LAMPES]):
+        a = acteurs.spawn_actor_from_class(unreal.PointLight, unreal.Vector(*l["p"]))
+        a.set_folder_path("Lumieres")
+        c = a.get_component_by_class(unreal.PointLightComponent)
+        c.set_mobility(unreal.ComponentMobility.MOVABLE)
+        c.set_intensity_units(unreal.LightUnits.LUMENS)
+        c.set_intensity(l["lumens"])
+        c.set_light_color(unreal.LinearColor(*l["couleur"], 1.0), True)
+        c.set_attenuation_radius(600.0)
+        c.set_cast_shadows(i < 4)
+    return n
+
+
 def choisir(commande, donnees):
     A = donnees["assets"]
     if commande == "essai":
@@ -428,6 +514,8 @@ def lancer(commande, dossier, reglages):
     if commande != "verifier" and not fbx:
         unreal.log_error("Astropolis : aucun FBX dans « %s »" % dossier)
         return None
+    if commande in ("essai", "habits"):
+        corriger_hauts(fbx, bilan)
     sl = unreal.SystemLibrary
     avant = sl.get_console_variable_bool_value(CVAR)
     sl.execute_console_command(None, "%s %d" % (CVAR, 0 if ancien else 1))
@@ -452,6 +540,15 @@ def lancer(commande, dossier, reglages):
                     faits.append(fiche)
                 if i % PAQUET == PAQUET - 1:
                     sl.collect_garbage()
+        if commande == "interieurs" and "arrete_a" not in bilan:
+            def fournir(nom):
+                fiche = donnees["assets"][nom]
+                if charger(fiche) is None:
+                    defauts = traiter(fiche, fbx, commande, donnees, bilan, ancien, False, lod)
+                    if defauts:
+                        bilan["defauts"][nom] = defauts
+                return charger(fiche) is not None
+            pieces(donnees, bilan, fournir)
     finally:
         sl.execute_console_command(None, "%s %d" % (CVAR, 1 if avant else 0))
     if commande == "essai":
@@ -496,7 +593,7 @@ def finir(bilan):
     chemin = os.path.join(dossier, "bilan_%s.json" % bilan["commande"])
     with open(chemin, "w", encoding="utf-8") as f:
         json.dump(bilan, f, ensure_ascii=False, indent=1)
-    dire = unreal.log_warning if bilan["defauts"] or absents else unreal.log
+    dire = unreal.log_warning if bilan["defauts"] or absents or bilan.get("hauts_non_corriges") else unreal.log
     dire("Astropolis, %s : %d importés, %d déjà là, %d sans défaut, %d avec défaut. Bilan : %s" % (
         bilan["commande"], bilan["importes"], bilan["deja_la"], bilan["sans_defaut"], len(bilan["defauts"]), chemin))
     for nom, d in list(bilan["defauts"].items())[:20]:

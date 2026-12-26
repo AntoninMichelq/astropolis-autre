@@ -1,7 +1,7 @@
 """Écrit donnees_unreal.json, lu par importer_astropolis.py.
 
 Usage : python3 preparer_donnees.py <dossier des audits> <dossier du projet>
-Les audits (audit_habits.json, audit_meubles.json, audit_exterieur.json, audit_livres.json, audit_persos.json) viennent de audit.py, qui lit chaque FBX.
+Les audits (audit_habits.json, audit_meubles.json, audit_exterieur.json, audit_portes.json, audit_interieurs.json, audit_livres.json, audit_persos.json) viennent de audit.py, qui lit chaque FBX.
 """
 import json
 import math
@@ -125,8 +125,10 @@ for m in habits["modeles"]:
             f["cache"] = sorted({*f.get("cache", []), "corps_cuisses"})
         coloris(f, m["variantes"], .85, .45, True)
 echange = lambda v, k=1: [round(v[0] * k, 3), round(v[2] * k, 3), round(v[1] * k, 3)]  # catalogue (Y en haut) vers Unreal
-OBJETS = [(g, m) for g in ("meubles", "exterieur") for m in json.loads((PROJET / g / "catalogue.json").read_text())["modeles"]]
-A = {**lire("meubles"), **lire("exterieur")}
+OBJETS = [(g, m) for g in ("meubles", "exterieur", "portes", "interieurs") if (PROJET / g / "catalogue.json").exists()
+          for m in json.loads((PROJET / g / "catalogue.json").read_text())["modeles"]]
+A = {**lire("meubles"), **lire("exterieur"), **lire("portes"), **lire("interieurs")}
+A_OBJETS = A
 for genre, m in OBJETS:
     for champ in ("fbx", "fbx_anime"):
         if not m.get(champ):
@@ -145,6 +147,9 @@ for genre, m in OBJETS:
                              "axe": echange(q["axe"], -1 if q["type"] == "rotation" else 1),
                              "min": q["min"] * (1 if q["type"] == "rotation" else 100),
                              "max": q["max"] * (1 if q["type"] == "rotation" else 100)} for q in m["mobiles"]]
+            for n in m.get("animations", []):
+                a = Path(n["fbx"]).stem
+                ASSETS[a] = {"nom": a, "genre": genre, "dossier": f["dossier"], "duree": n["duree"], "boucle": n.get("boucle", False), "squelette_de": nom}
 A = lire("persos")
 for T in ("Femme", "Homme"):
     nom = f"SK_{T}_Sport"
@@ -171,6 +176,29 @@ for m in json.loads((PROJET / "livres/catalogue.json").read_text())["livres"]:
     for n in m["animations"]:
         nom = Path(n["fbx"]).stem
         ASSETS[nom] = {"nom": nom, "genre": "livres", "dossier": f"{R}/{dossier}", "duree": n["duree"], "boucle": n["boucle"], "squelette_de": sk}
+PIECES, sans_porte = {}, set()
+for chemin in sorted((PROJET / "interieurs/plans").glob("*.json")):
+    p = json.loads(chemin.read_text())
+    if p["coque"] + ".fbx" not in A_OBJETS:
+        print("pièce sans coque, ignorée :", p["id"])
+        continue
+    f = base(p["coque"], "interieurs", "Interieurs/Coques", A_OBJETS[p["coque"] + ".fbx"], 0)
+    f.update(titre=p["nom"], prises={}, collisions=sum(x["nom"].startswith("UCX_") for x in A_OBJETS[p["coque"] + ".fbx"]["mail"]))
+    objets = [{"asset": "SM_" + o["m"], "coloris": o["c"], "p": ue(o["p"]), "yaw": round(-o["r"], 3) + 0.} for o in p["meubles"]]
+    for o in objets:
+        if o["asset"] not in ASSETS or (o["coloris"] and o["coloris"] not in ASSETS[o["asset"]]["coloris"]):
+            sys.exit(f"{p['id']} : {o['asset']} ou son coloris {o['coloris']} est inconnu")
+    for o in p["ouvertures"]:
+        if o.get("porte"):
+            nom = next((n for n in ("SK_" + o["porte"], "SM_" + o["porte"]) if n in ASSETS), None)
+            if nom:
+                objets.append({"asset": nom, "coloris": o["coloris"], "p": ue([o["x"], o["y"], o["z"]]), "yaw": round(-o["rz"], 3) + 0.})
+            else:
+                sans_porte.add(o["porte"])
+    PIECES[p["id"]] = {"nom": p["nom"], "coque": p["coque"], "objets": objets, "lumieres": [
+        {"p": ue([q["x"], q["y"], q["z"]]), "couleur": [round(x, 4) for x in lineaire(q["couleur"])], "lumens": round(min(3000, max(200, q["surface"] * 8000)))}
+        for q in sorted(p["lumieres"], key=lambda q: -q["surface"]) if q["surface"] >= .03]}
+print(len(PIECES), "pièces ; portes pas encore livrées :", sorted(sans_porte))
 
 essai = ["SK_Femme_Corps", "SK_Homme_Corps", "SK_Femme_Sport", "SK_Homme_Sport"]
 for e in ("haut", "veste", "bas", "chaussures", "accessoire", "tete"):  # par emplacement, les modèles qui ont le plus de clés
@@ -188,9 +216,9 @@ for f in (max((x for x in M if x.get("mobiles")), key=lambda x: len(x["os"])),
     for n in (f["nom"], f["nom"].replace("SK_", "SM_", 1)):
         if n in ASSETS and n not in essai:
             essai.append(n)
-essai += [n for n, f in ASSETS.items() if f["dossier"].endswith("/Dernier_metro")]
+essai += [n for n, f in ASSETS.items() if f["dossier"].endswith("/Dernier_metro") or "porte_bibliotheque" in n]
 (ICI / "donnees_unreal.json").write_text(json.dumps(
     {"version": 1, "essai": essai, "regles_cles": habits["regles_cles"], "regle_cache_par": habits["regle_cache_par"],
-     "matieres": MAT, "squelettes": SQUELETTES, "assets": ASSETS}, ensure_ascii=False, separators=(",", ":")))
+     "matieres": MAT, "squelettes": SQUELETTES, "pieces": PIECES, "assets": ASSETS}, ensure_ascii=False, separators=(",", ":")))
 print(len(ASSETS), "assets,", len(MAT), "matières,", len({m for f in ASSETS.values() for m in f.get("matieres", {}).values()}), "pour les coloris de départ, essai :", len(essai))
 print(essai)

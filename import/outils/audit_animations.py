@@ -1,6 +1,6 @@
 """Lit les FBX d'animation bruts et les compare au squelette du modèle.
 
-Usage : python3 -I audit_animations.py <dossier des fbx> <catalogue.json des livres> <fichier audit_*.json à écrire>
+Usage : python3 -I audit_animations.py <dossier des fbx> <catalogue.json des livres ou des portes> <fichier audit_*.json à écrire>
 """
 import json
 import os
@@ -57,7 +57,8 @@ def lire(f):
 if __name__ == "__main__":
     dossier, catalogue, sortie = sys.argv[1:4]
     taches, squelettes = [], {}
-    for m in json.load(open(catalogue))["livres"]:
+    c = json.load(open(catalogue))
+    for m in c.get("livres") or c["modeles"]:
         sk = {k: v[0] for k, v in lit(os.path.join(dossier, os.path.basename(m["fbx_anime"])))["os"].items()}
         taches += [(a, os.path.basename(a["fbx"]), sk) for a in m["animations"]]
     with Pool(4) as p:
@@ -67,7 +68,7 @@ if __name__ == "__main__":
             r["P"].append("squelette différent")
         if r["prises"] != 1 or r["debut"] > 1e-4 or abs(r["duree"] - a["duree"]) > .002 or abs(r["fin_min"] - a["duree"]) > .002:
             r["P"].append("durée %s, attendu %s" % (r["duree"], a["duree"]))
-        if a["boucle"] and r["boucle"] > .05:
+        if a.get("boucle") and r["boucle"] > .05:
             r["P"].append("boucle ouverte %s" % r["boucle"])
         if r["echelle"] > .001:
             r["P"].append("échelle des os %s" % r["echelle"])
