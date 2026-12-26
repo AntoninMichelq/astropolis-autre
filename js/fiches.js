@@ -9,7 +9,7 @@ export const STATUTS = [
 export const CATEGORIES = [
   ['haut', 'Hauts'], ['veste', 'Vestes'], ['bas', 'Bas'], ['chaussures', 'Chaussures'],
   ['tete', 'Tête'], ['accessoire', 'Accessoires'], ['personnage', 'Personnages'],
-  ['meuble', 'Meubles'], ['batiment', 'Bâtiments'], ['porte', 'Portes'], ['exterieur', 'Extérieur'], ['decor', 'Décors'], ['produit', 'Produits'], ['aliment', 'Aliments'], ['objet', 'Objets'], ['vehicule', 'Véhicules'],
+  ['meuble', 'Meubles'], ['batiment', 'Bâtiments'], ['porte', 'Portes'], ['exterieur', 'Extérieur'], ['decor', 'Décors'], ['produit', 'Produits'], ['aliment', 'Aliments'], ['animal', 'Animaux'], ['objet', 'Objets'], ['vehicule', 'Véhicules'],
   ['marque', 'Marques'], ['texture', 'Textures'], ['son', 'Sons'], ['reference', 'Références'], ['outil', 'Fichiers et outils'], ['autre', 'Autres'],
 ];
 
@@ -18,7 +18,7 @@ export const MODES = [
   ['habits', 'Habits', ['haut', 'veste', 'bas', 'chaussures', 'tete', 'accessoire']],
   ['meubles', 'Meubles', ['meuble']], ['batiments', 'Bâtiments', ['batiment', 'porte']],
   ['exterieur', 'Extérieur', ['exterieur']],
-  ['produits', 'Produits', ['produit']], ['aliments', 'Aliments', ['aliment']],
+  ['produits', 'Produits', ['produit']], ['aliments', 'Aliments', ['aliment']], ['animaux', 'Animaux', ['animal']],
   ['personnages', 'Personnages', ['personnage']], ['decors', 'Décors', ['decor']], ['objets', 'Objets', ['objet']],
   ['vehicules', 'Véhicules', ['vehicule']], ['marques', 'Marques', ['marque']],
   ['textures', 'Textures', ['texture']], ['sons', 'Sons', ['son']],
@@ -56,9 +56,12 @@ export const FAMILLES_ALIMENTS = [
   ['fruits', 'Fruits'], ['legumes', 'Légumes'], ['viandes', 'Viandes'], ['poissons', 'Poissons et fruits de mer'], ['boulangerie', 'Boulangerie'],
   ['fromages', 'Fromages et œufs'], ['plats', 'Plats'], ['desserts', 'Desserts'], ['boissons', 'Boissons servies'],
 ];
-export const lieuxDe = (cat) => ({ exterieur: FAMILLES_EXTERIEUR, produit: RAYONS, aliment: FAMILLES_ALIMENTS, batiment: [...LIEUX, ...LIEUX_BATIMENTS], porte: [...LIEUX, ...LIEUX_BATIMENTS] }[cat] || LIEUX);
+export const LIEUX_ANIMAUX = [
+  ['foret', 'Forêt'], ['ville', 'Ville'], ['domestiques', 'Domestiques'], ['oiseaux', 'Oiseaux'], ['aquatiques', 'Aquatiques'], ['insectes', 'Petites bêtes'],
+];
+export const lieuxDe = (cat) => ({ exterieur: FAMILLES_EXTERIEUR, produit: RAYONS, aliment: FAMILLES_ALIMENTS, animal: LIEUX_ANIMAUX, batiment: [...LIEUX, ...LIEUX_BATIMENTS], porte: [...LIEUX, ...LIEUX_BATIMENTS] }[cat] || LIEUX);
 /** Catégories dont les onglets sont les lieux ; les bâtiments ont les leurs, mais sont trop peu nombreux dans chacun. */
-export const parLieu = (cat) => ['meuble', 'exterieur', 'produit', 'aliment'].includes(cat);
+export const parLieu = (cat) => ['meuble', 'exterieur', 'produit', 'aliment', 'animal'].includes(cat);
 export const aDesLieux = (cat) => parLieu(cat) || cat === 'batiment' || cat === 'porte';
 
 export const STYLES = [

@@ -22,8 +22,9 @@ UNREAL = SITE.parent / "astropolis-unreal"  # copie de travail de la branche « 
 EXPORTS = {".fbx", ".png", ".py"}  # ce qui sert dans Unreal, copié tel quel ; les .blend sont trop gros pour GitHub
 CASE, COLONNES, LIGNES = 160, 12, 40  # au-delà de 40 lignes, une planche pèse trop en mémoire sur téléphone
 OBJETS = ("meubles", "exterieur", "portes", "produits")  # dossiers au même format de catalogue
-EN_ATTENTE = {"produit", "aliment", "batiment"}  # leurs FBX iront dans un second repo, pas sur la branche unreal
-PAR_PAQUET, PAR_PAQUET_OBJETS = 6, 24  # mêmes valeurs que dans outils/modeles.mjs
+REALISTES = {"produit", "aliment", "animal"}  # modèles à textures : des versions, pas de teintes à régler
+EN_ATTENTE = {"produit", "aliment", "animal", "batiment"}  # leurs FBX iront dans un second repo, pas sur la branche unreal
+PAR_PAQUET, PAR_PAQUET_OBJETS, PAR_PAQUET_LOURDS = 6, 24, {"aliment": 12, "animal": 2}  # mêmes valeurs que dans outils/modeles.mjs
 
 
 class Planches:
@@ -100,6 +101,12 @@ def habits(planches):
     return assets, corps
 
 
+def textures(m, v):
+    """Images propres à une version, par matière, sous leur nom dans le paquet 3D (voir outils/modeles.mjs). Aucune : celles du modèle."""
+    images = v.get("textures_web") or ({m["matiere_variante"]: v["texture"]} if v.get("texture") else {})
+    return {matiere: f"{m['id']}/{Path(f).stem}" for matiere, f in images.items()}
+
+
 def objets(planches):
     """Meubles, bâtiments et objets d'extérieur : catalogue.json de chaque dossier d'OBJETS. Pas de corps, une vignette par coloris, un ou plusieurs lieux."""
     out, rang = [], {}
@@ -113,14 +120,16 @@ def objets(planches):
         out.append({
             "id": m["id"], "nom": m["nom"], "cat": cat, "famille": m.get("famille") or "", "lieux": m["lieux"],
             "style": m.get("style") or "", "pose": m.get("pose") or "sol", "dimensions": m["dimensions"], "triangles": m["triangles"],
-            "paquet": f"{cat}_{rang[cat] // PAR_PAQUET_OBJETS + 1:03d}", "une": [une, case_une, 1], "feuille": feuille,
-            "fichiers": [f"{dossier}/{f}" for f in (m["fbx"], m.get("fbx_anime"), *(x["fbx"] for x in m.get("animations", [])), m["glb"]) if f],
+            "paquet": f"{cat}_{rang[cat] // PAR_PAQUET_LOURDS.get(cat, PAR_PAQUET_OBJETS) + 1:03d}", "une": [une, case_une, 1], "feuille": feuille,
+            "fichiers": [f"{dossier}/{f}" for f in dict.fromkeys((m["fbx"], m.get("fbx_anime"), *m.get("fbx_lods", []), *(x["fbx"] for x in m.get("animations", [])), m["glb"])) if f],
             "variantes": [{"id": v["id"], "nom": v["nom"], "couleurs": v["couleurs"], "case": debut + i,
-                           **({"texture": f"{m['id']}/{v['id']}"} if v.get("texture") else {})}
+                           **({"textures": images} if (images := textures(m, v)) else {})}
                           for i, v in enumerate(m["variantes"])],
         })
-        if any("texture" in v for v in out[-1]["variantes"]):
-            out[-1]["matiere"] = m["matiere_variante"]
+        if cat in REALISTES:
+            out[-1]["reel"] = True
+        if cat == "animal":
+            out[-1]["animations"] = [x["nom"] for x in m["animations"]]
         if cat == "produit":
             out[-1]["liens"] = [["Voir le rayon et prendre les articles", "https://antoninmichelq.github.io/astropolis-autre/produits/"]]
         for champ, cle in (("marque", "marque"), ("logo", "logo_visible"), ("prix", "prix"), ("contenance", "contenance")):

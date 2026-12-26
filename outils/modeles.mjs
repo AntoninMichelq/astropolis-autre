@@ -1,6 +1,6 @@
 // Compresse les GLB des habits et les range par paquets de quelques modèles dans modeles/*.bin.
 // Usage : node outils/modeles.mjs <dossier du projet> [--leger <dossier de sortie>]
-// Lit le catalogue.json de habits/, meubles/, exterieur/, portes/ et produits/. Les étiquettes des produits suivent leur modèle, sous le nom « modèle/version ».
+// Lit le catalogue.json de habits/, meubles/, exterieur/, portes/ et produits/. Les étiquettes des produits suivent leur modèle, sous le nom « modèle/image ».
 // --leger : habits environ 40 % plus légers (moins de triangles, positions sur 12 bits, ombrage sur 32 niveaux) pour
 // l'inventaire claude.ai, limité à 256 Mio. La sortie par défaut, modeles/, sert au site public.
 // Paquet (gzip) : longueur de la table (4 octets), table JSON { nom: [début, longueur] }, puis les GLB.
@@ -13,7 +13,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads';
 
-const PAR_PAQUET = 6, PAR_PAQUET_OBJETS = 24; // mêmes valeurs que dans outils/construire.py
+const PAR_PAQUET = 6, PAR_PAQUET_OBJETS = 24, PAR_PAQUET_LOURDS = { aliment: 12, animal: 2 }; // mêmes valeurs que dans outils/construire.py
 const COEURS = 4;
 
 /** Répartit les modèles, catégorie par catégorie, dans l'ordre du catalogue : un ajout ne change que le dernier paquet. */
@@ -23,11 +23,12 @@ export function repartir(modeles, objets = []) {
   for (const m of modeles) ranger(m.emplacement, Object.fromEntries(m.corps.map((s) => [`${s}_${m.id}`, `habits/${m.glb[s]}`])));
   for (const m of objets) ranger(m.type, {
     [m.id]: [`${m.dossier}/${m.glb}`, m.variantes?.some((v) => v.texture) && m.matiere_variante],
-    ...Object.fromEntries((m.variantes || []).filter((v) => v.texture).map((v) => [`${m.id}/${v.id}`, `${m.dossier}/${v.texture}`])),
+    ...Object.fromEntries((m.variantes || []).flatMap((v) => Object.values(v.textures_web || { x: v.texture })).filter(Boolean)
+      .map((f) => [`${m.id}/${path.parse(f).name}`, `${m.dossier}/${f}`])),
   });
   const paquets = { corps: { corps_femme: 'habits/glb/corps_femme.glb', corps_homme: 'habits/glb/corps_homme.glb' } };
   for (const [cat, liste] of parCat) {
-    const taille = objets.some((m) => m.type === cat) ? PAR_PAQUET_OBJETS : PAR_PAQUET;
+    const taille = PAR_PAQUET_LOURDS[cat] || (objets.some((m) => m.type === cat) ? PAR_PAQUET_OBJETS : PAR_PAQUET);
     liste.forEach((glb, i) => Object.assign(paquets[`${cat}_${String(Math.floor(i / taille) + 1).padStart(3, '0')}`] ||= {}, glb));
   }
   return paquets;
@@ -54,6 +55,16 @@ function sansEtiquette(doc, matiere) {
   for (const m of doc.getRoot().listMaterials()) if (m.getName() === matiere) m.setBaseColorTexture(null);
 }
 
+/** Un GLB livré déjà compressé passe tel quel : le refaire abîmerait ses normales. */
+function dejaCompresse(fichier) {
+  const f = fs.openSync(fichier), tete = Buffer.alloc(20);
+  fs.readSync(f, tete, 0, 20, 0);
+  const json = Buffer.alloc(tete.readUInt32LE(12));
+  fs.readSync(f, json, 0, json.length, 20);
+  fs.closeSync(f);
+  return json.includes('EXT_meshopt_compression');
+}
+
 async function compresser({ source, liste, sortie, cache, leger: version }) {
   await Promise.all([MeshoptEncoder.ready, MeshoptSimplifier.ready]);
   const io = new NodeIO().registerExtensions([...KHRONOS_EXTENSIONS, EXTMeshoptCompression, EXTTextureWebP]).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
@@ -62,11 +73,11 @@ async function compresser({ source, liste, sortie, cache, leger: version }) {
     let debut = 0;
     for (const [nom, valeur] of Object.entries(contenu)) {
       const [fichier, etiquette] = [valeur].flat(); // etiquette : matière dont l'image change avec la version
-      if (fichier.endsWith('.webp')) {
-        const image = fs.readFileSync(path.join(source, fichier));
-        table[nom] = [debut, image.length];
-        morceaux.push(image);
-        debut += image.length;
+      if (fichier.endsWith('.webp') || dejaCompresse(path.join(source, fichier))) {
+        const brut = fs.readFileSync(path.join(source, fichier));
+        table[nom] = [debut, brut.length];
+        morceaux.push(brut);
+        debut += brut.length;
         continue;
       }
       const leger = version && fichier.startsWith('habits/'); // les meubles sont déjà légers

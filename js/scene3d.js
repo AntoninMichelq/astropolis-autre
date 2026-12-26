@@ -34,10 +34,18 @@ function studio(rendu) {
   return t;
 }
 
-function aTextures(objet) {
-  let oui = false;
-  objet.traverse((n) => { oui ||= !!n.material?.map; });
-  return oui;
+/** Boîte d'un objet. Un modèle à squelette est mesuré dans sa pose, sur une partie de ses sommets. */
+function boiteDe(objet, boite = new THREE.Box3()) {
+  const p = new THREE.Vector3();
+  let peau = false;
+  objet.traverse((n) => {
+    if (!n.isSkinnedMesh) return;
+    peau = true;
+    n.skeleton.update();
+    const { position } = n.geometry.attributes, pas = Math.max(1, Math.floor(position.count / 3000));
+    for (let i = 0; i < position.count; i += pas) boite.expandByPoint(n.boneTransform(i, p.fromBufferAttribute(position, i)).applyMatrix4(n.matrixWorld));
+  });
+  return peau ? boite : boite.expandByObject(objet);
 }
 
 export class Scene3D {
@@ -56,7 +64,6 @@ export class Scene3D {
     this.cache = new Map();
     this.paquets = new Map();
     this.adresses = new Map(); // modèle vers paquet
-    this.matieres = new Map(); // modèle vers la matière que change chaque version
     this.lecteur = new THREE.GLTFLoader();
     this.lecteur.setMeshoptDecoder(window.MeshoptDecoder);
     this.tour = 0;
@@ -67,17 +74,14 @@ export class Scene3D {
     new ResizeObserver(() => this.#mesurer()).observe(canvas.parentElement);
   }
 
-  /** pieces : [{modele, couleurs, texture, asset}] ; texture : nom d'une image du même paquet ; seul : cache le corps et cadre la pièce ; objet : meuble ou bâtiment, le corps se tient à côté.
+  /** pieces : [{modele, couleurs, textures, asset}] ; textures : { matière: nom d'une image du même paquet } ; seul : cache le corps et cadre la pièce ; objet : meuble ou bâtiment, le corps se tient à côté.
       Renvoie le nombre d'échecs, ou null si dépassé. */
   async montrer({ sexe, pieces, seul = false, objet: aCote = false, garderVue = false }) {
     const tour = ++this.tour;
     const noms = [...(seul ? [] : [`corps_${sexe}`]), ...pieces.map((p) => p.modele)];
-    for (const p of pieces) {
-      this.adresses.set(p.modele, p.asset.paquet);
-      if (p.asset.matiere) this.matieres.set(p.modele, p.asset.matiere);
-    }
-    const images = Promise.allSettled(pieces.map((p) => p.texture && this.#etiquette(p.modele, p.texture)));
-    const lus = await Promise.allSettled(noms.map((n) => this.#lire(n)));
+    for (const p of pieces) this.adresses.set(p.modele, p.asset.paquet);
+    const images = Promise.allSettled(pieces.map((p) => this.#images(p.modele, p.textures)));
+    const lus = await Promise.allSettled(noms.map((n, i) => this.#lire(n, pieces[i - noms.length + pieces.length]?.asset.reel)));
     const etiquettes = await images;
     if (tour !== this.tour) return null;
     this.monde.clear();
@@ -93,7 +97,7 @@ export class Scene3D {
       const piece = pieces[i - debut];
       objet.visible = !piece || visibles.includes(piece.asset);
       if (piece) this.#teindre(objet, piece.couleurs, cles);
-      if (piece?.texture) this.#habiller(objet, piece.asset.matiere, etiquettes[i - debut].value);
+      if (piece?.asset.reel) this.#habiller(objet, etiquettes[i - debut].value);
       else objet.traverse((n) => { if (/^(tete|corps_)/.test(n.name)) n.visible = !cache.has(n.name); });
     });
     if (aCote) this.#mettreACote(seul ? null : this.monde.children[0], chargees);
@@ -188,7 +192,16 @@ export class Scene3D {
     return tout.slice(4 + n + place[0], 4 + n + place[0] + place[1]);
   }
 
-  /** Image rangée dans le paquet du modèle, sous le nom « modèle/version ». */
+  /** Images d'une version, par matière ; deux matières peuvent partager la même. */
+  async #images(modele, textures = {}) {
+    const lues = new Map();
+    return Object.fromEntries(await Promise.all(Object.entries(textures).map(async ([matiere, nom]) => {
+      if (!lues.has(nom)) lues.set(nom, this.#etiquette(modele, nom));
+      return [matiere, await lues.get(nom)];
+    })));
+  }
+
+  /** Image rangée dans le paquet du modèle, sous le nom « modèle/image ». */
   async #etiquette(modele, nom) {
     this.adresses.set(nom, this.adresses.get(modele));
     const image = await createImageBitmap(new Blob([await this.#octets(nom)], { type: 'image/webp' }));
@@ -198,29 +211,57 @@ export class Scene3D {
     return t;
   }
 
-  #habiller(objet, matiere, texture) {
-    if (!texture) return;
+  /** Pose les images d'une version ; sans image, une matière reprend celle du modèle. */
+  #habiller(objet, images = {}) {
     objet.traverse((n) => {
-      if (!n.isMesh || n.material.userData.nom !== matiere) return;
-      n.material.map?.dispose();
-      n.material.map = texture;
-      n.material.needsUpdate = true;
+      if (!n.isMesh) return;
+      const m = n.material, map = images[m.name] || m.userData.origine;
+      if (m.map === map) return;
+      if (m.map !== m.userData.origine) m.map?.dispose();
+      m.map = map;
+      m.needsUpdate = true;
     });
   }
 
-  #lire(nom) {
+  /** Joue une animation du modèle affiché, en fondu depuis la précédente. */
+  jouer(modele, nom) {
+    const objet = this.monde.children.find((x) => x.userData.nom === modele);
+    cancelAnimationFrame(this.mouvement);
+    const clip = objet && THREE.AnimationClip.findByName(objet.userData.clips || [], nom);
+    if (!clip) return;
+    const mixer = objet.userData.mixer ||= new THREE.AnimationMixer(objet), avant = objet.userData.action, action = mixer.clipAction(clip);
+    if (avant !== action) {
+      action.reset().play();
+      if (avant) action.crossFadeFrom(avant, 0.25);
+      objet.userData.action = action;
+    }
+    const cadre = objet.userData.cadre;
+    if (!cadre) { mixer.update(0); objet.userData.cadre = true; this.#cadrer(); }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { avant?.stop(); mixer.update(0); this.demander(); return; }
+    let t0 = performance.now();
+    const image = (t) => {
+      if (!this.monde.children.includes(objet) || !this.canvas.offsetParent) return;
+      mixer.update(Math.min(0.1, Math.max(0, t - t0) / 1000)); t0 = t;
+      this.#dessiner();
+      this.mouvement = requestAnimationFrame(image);
+    };
+    this.mouvement = requestAnimationFrame(image);
+  }
+
+  #lire(nom, reel) {
     let p = this.cache.get(nom);
     if (p) { this.cache.delete(nom); this.cache.set(nom, p); return p; }
     p = this.#octets(nom)
       .then((b) => new Promise((ok, ko) => this.lecteur.parse(b, '', ok, ko)))
-      .then((g) => (this.matieres.has(nom) || aTextures(g.scene) ? this.#soigner(g.scene) : this.#preparer(g.scene)));
+      .then((g) => (reel ? this.#soigner(g) : this.#preparer(g.scene)));
     p.catch(() => this.cache.delete(nom));
     this.cache.set(nom, p);
     return p;
   }
 
   /** Modèle réaliste : il garde ses matières et ses textures, sans contour, avec un studio qui se reflète dessus. */
-  #soigner(objet) {
+  #soigner({ scene: objet, animations }) {
+    objet.userData.clips = animations;
     this.studio ||= studio(this.rendu);
     objet.traverse((n) => {
       if (!n.isMesh) return;
@@ -229,7 +270,7 @@ export class Scene3D {
       m.envMap = this.studio; m.envMapIntensity = 0.55;
       if (m.transparent) m.depthWrite = false;
       if (m.map) m.map.anisotropy = 4;
-      m.userData.nom = m.name; m.userData.zone = null;
+      m.userData.origine = m.map; m.userData.zone = null;
     });
     return objet;
   }
@@ -272,7 +313,7 @@ export class Scene3D {
     const objet = this.monde.children.at(-1);
     if (!corps || !assets.length || objet === corps) return;
     this.monde.updateMatrixWorld(true);
-    const boite = new THREE.Box3().expandByObject(objet), haut = boite.max.y - boite.min.y;
+    const boite = boiteDe(objet), haut = boite.max.y - boite.min.y;
     objet.position.y = { plafond: Math.max(0, 2.5 - haut), mur: Math.max(0, 1.5 - haut / 2), table: 0.75, tablette: 1.1 }[assets[0].pose] || 0;
     corps.position.x = boite.min.x - 0.5;
   }
@@ -280,7 +321,7 @@ export class Scene3D {
   #cadrer() {
     const boite = new THREE.Box3();
     this.monde.updateMatrixWorld(true);
-    for (const o of this.monde.children) if (o.visible) boite.expandByObject(o);
+    for (const o of this.monde.children) if (o.visible) boiteDe(o, boite);
     if (boite.isEmpty()) return;
     this.centre = boite.getCenter(new THREE.Vector3());
     this.taille = boite.getSize(new THREE.Vector3());

@@ -79,7 +79,7 @@ test('le catalogue livré est complet', () => {
     if (!a.planche) assert.ok(table(a.paquet)[a.id] && (a.attente || a.unreal.length) && a.lieux.length, a.id);
     else assert.equal(a.unreal.length, a.corps.length, `${a.id} : un FBX par corps`);
     if (a.planche) for (const s of a.corps) assert.ok(table(a.paquet)[`${s}_${a.id}`], `${s}_${a.id}`);
-    for (const v of a.variantes) if (v.texture) assert.ok(table(a.paquet)[v.texture], v.texture);
+    for (const v of a.variantes) for (const t of Object.values(v.textures || {})) assert.ok(table(a.paquet)[t], t);
     assert.ok(c.planches[a.feuille] * 12 > a.variantes.at(-1).case, a.id);
     assert.ok(c.planches[a.une[0]] * 12 > a.une[1], a.id);
   }
