@@ -1,4 +1,4 @@
-import { STATUTS, CATEGORIES, STYLES, libelle, emplacement, nomEmplacement, fusionner, passe, compter, estCouleur } from './fiches.js';
+import { STATUTS, CATEGORIES, MODES, LIEUX, STYLES, STYLES_DECO, nomStyle, modeDe, parLieu, libelle, emplacement, nomEmplacement, fusionner, passe, compter, estCouleur } from './fiches.js';
 import { Magasin } from './magasin.js';
 
 const $ = (id) => document.getElementById(id);
@@ -12,7 +12,8 @@ const SEXES = [['femme', 'Femme'], ['homme', 'Homme']];
 let catalogue = { planches: {}, tenues: [], assets: [] };
 let bases = new Map();
 let assets = [], parId = new Map(), tenues = [];
-let filtres = { cat: 'tout', texte: '', statut: '', style: '', corps: '', famille: '' };
+const SANS_FILTRE = { cat: '', texte: '', statut: '', style: '', corps: '', famille: '', marque: '' };
+let filtres = { mode: 'habits', ...SANS_FILTRE }; // cat : une catégorie, un lieu ou 'tenues'
 let affiches = 0;        // cartes déjà dessinées, la suite vient au défilement
 let ouvert = null;       // { type: 'asset' | 'tenue', id }
 let coloris = '';        // coloris affiché dans la fiche
@@ -85,18 +86,35 @@ const pile = (t) => `<span class="pile">${t.pieces.filter(([p]) => parId.has(p))
 
 /* ---------- liste ---------- */
 
+const TOUJOURS = ['habits', 'meubles', 'batiments']; // modes montrés même vides
+const boutons = (lignes, attribut, choisi) => lignes.map(([k, nom, nb]) =>
+  `<button data-${attribut}="${esc(k)}" aria-current="${k === choisi}">${esc(nom)}<small>${nb}</small></button>`).join('');
+
+/** Onglets d'un mode : ses catégories, ou les lieux pour les meubles et les bâtiments. */
+function onglets(mode) {
+  const l = assets.filter((a) => passe(a, { mode }));
+  const n = new Map();
+  for (const a of l) for (const k of parLieu(a.cat) ? a.lieux : [a.cat]) n.set(k, (n.get(k) || 0) + 1);
+  const connus = [...CATEGORIES, ...LIEUX];
+  const cles = [...connus.map(([k]) => k).filter((k) => n.has(k)), ...[...n.keys()].filter((k) => !connus.some(([c]) => c === k))];
+  const lignes = cles.map((k) => [k, libelle(connus, k), n.get(k)]);
+  if (mode === 'habits') lignes.push(['tenues', 'Tenues', tenues.length]);
+  return lignes.length > 1 ? [['', 'Tout', l.length], ...lignes] : [];
+}
+
 function dessinerCategories() {
-  const actifs = assets.filter((a) => !a.retire);
-  const n = (f) => actifs.filter(f).length;
-  const cles = [...new Set([...CATEGORIES.map(([k]) => k), ...actifs.map((a) => a.cat)])].filter((k) => n((a) => a.cat === k));
-  const retires = assets.length - actifs.length;
-  const lignes = [
-    ['tout', 'Tout', actifs.length], ...cles.map((k) => [k, libelle(CATEGORIES, k), n((a) => a.cat === k)]),
-    ['tenues', 'Tenues', tenues.length], ['favoris', 'Favoris', n((a) => a.favori)],
-    ...(retires || filtres.cat === 'retires' ? [['retires', 'Retirés', retires]] : []),
-  ];
-  $('categories').innerHTML = lignes.map(([k, nom, nb]) =>
-    `<button data-cat="${esc(k)}" aria-current="${k === filtres.cat}">${esc(nom)}<small>${nb}</small></button>`).join('');
+  const n = (mode) => assets.filter((a) => passe(a, { mode })).length;
+  const retires = n('retires');
+  $('categories').innerHTML = boutons([
+    ...MODES.map(([k, nom]) => [k, nom, n(k)]).filter(([k, , nb]) => nb || TOUJOURS.includes(k)),
+    ['tout', 'Tout', n('tout')], ['favoris', 'Favoris', n('favoris')],
+    ...(retires || filtres.mode === 'retires' ? [['retires', 'Retirés', retires]] : []),
+  ], 'mode', filtres.mode);
+  const sous = MODES.some(([k]) => k === filtres.mode) ? onglets(filtres.mode) : [];
+  $('sous').hidden = !sous.length;
+  const place = $('sous').scrollLeft;
+  $('sous').innerHTML = boutons(sous, 'cat', filtres.cat);
+  $('sous').scrollLeft = place;
 }
 
 function dessinerStatuts() {
@@ -117,13 +135,23 @@ function carte(a) {
 
 const PAGE = 90;
 
-/** Familles présentes dans la catégorie affichée : T-shirt, Jean, Doudoune… */
-function dessinerFamilles() {
-  const l = [...new Set(assets.filter((a) => passe(a, { ...filtres, famille: '' })).map((a) => a.famille).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
-  if (filtres.famille && !l.includes(filtres.famille)) l.unshift(filtres.famille);
-  $('f-famille').hidden = !l.length;
-  $('f-famille').innerHTML = options([['', 'Toutes les familles'], ...l.map((f) => [f, f])], filtres.famille);
+/** Listes de filtres : seulement ce qui existe dans ce qui est affiché. Une liste vide disparaît. */
+function dessinerFiltres() {
+  const lister = (champ, id, tous, nommer) => {
+    const l = [...new Set(assets.filter((a) => passe(a, { ...filtres, [champ]: '' })).map((a) => a[champ]).filter(Boolean))]
+      .map((k) => [k, nommer(k)]).sort((a, b) => a[1].localeCompare(b[1], 'fr'));
+    if (filtres[champ] && !l.some(([k]) => k === filtres[champ])) l.unshift([filtres[champ], nommer(filtres[champ])]);
+    $(id).hidden = !l.length;
+    $(id).innerHTML = options([['', tous], ...l], filtres[champ]);
+  };
+  lister('famille', 'f-famille', 'Toutes les familles', (k) => k);
+  lister('style', 'f-style', 'Tous les styles', nomStyle);
+  lister('marque', 'f-marque', 'Toutes les marques', nomMarque);
+  $('f-corps').hidden = !filtres.corps && !assets.some((a) => a.corps.length && passe(a, { mode: filtres.mode }));
+  $('f-corps').value = filtres.corps;
 }
+
+const nomMarque = (k) => catalogue.marques?.find((m) => m.id === k)?.nom || libelle([], k);
 
 function suite() {
   const l = visibles();
@@ -135,7 +163,7 @@ function suite() {
 function dessinerGrille(debut = false) {
   if (debut) affiches = PAGE;
   const enTenues = filtres.cat === 'tenues';
-  $('barre').hidden = enTenues;
+  $('barre').hidden = enTenues || !assets.some((a) => passe(a, { mode: filtres.mode }));
   const focus = document.activeElement?.closest?.('#grille [data-asset]')?.dataset.asset;
   if (enTenues) {
     $('grille').innerHTML = tenues.map((t) => `<button class="carte" data-tenue="${esc(t.id)}" aria-current="${ouvert?.id === t.id}"><span class="case">${pile(t)}</span>${esc(t.nom)}, ${esc(t.sexe)}</button>`).join('')
@@ -143,7 +171,9 @@ function dessinerGrille(debut = false) {
   } else {
     const l = visibles();
     $('grille').innerHTML = l.slice(0, affiches).map(carte).join('')
-      || `<div class="vide">Rien ne correspond à ces filtres.<button class="doux" data-effacer>Effacer les filtres</button></div>`;
+      || (assets.some((a) => passe(a, { mode: filtres.mode }))
+        ? '<div class="vide">Rien ne correspond à ces filtres.<button class="doux" data-effacer>Effacer les filtres</button></div>'
+        : `<div class="vide">${filtres.mode === 'favoris' ? 'Aucun favori. Touche l’étoile d’une fiche pour la retrouver ici.' : 'Rien ici pour l’instant.'}</div>`);
   }
   if (focus) $('grille').querySelector(`[data-asset="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
 }
@@ -159,10 +189,10 @@ function dessinerLot() {
     <button type="button" data-lot="tous">Tout prendre</button>
     <select id="l-statut" data-lot="statut" aria-label="Statut" ${off}><option value="">Statut</option>${options(STATUTS)}</select>
     <select id="l-cat" data-lot="cat" aria-label="Catégorie" ${off}><option value="">Catégorie</option>${options(CATEGORIES)}</select>
-    <button type="button" data-lot="retire" ${off}>${filtres.cat === 'retires' ? 'Remettre' : 'Retirer'}</button>`;
+    <button type="button" data-lot="retire" ${off}>${filtres.mode === 'retires' ? 'Remettre' : 'Retirer'}</button>`;
 }
 
-function dessinerListe(debut = false) { dessinerCategories(); dessinerStatuts(); dessinerFamilles(); dessinerGrille(debut); dessinerLot(); }
+function dessinerListe(debut = false) { dessinerCategories(); dessinerStatuts(); dessinerFiltres(); dessinerGrille(debut); dessinerLot(); }
 
 /* ---------- fiche ---------- */
 
@@ -173,7 +203,10 @@ function champsAsset(a) {
   const v = varianteDe(a, coloris);
   const categories = CATEGORIES.some(([k]) => k === a.cat) ? CATEGORIES : [...CATEGORIES, [a.cat, libelle(CATEGORIES, a.cat)]];
   const visiblesV = a.variantes?.filter((x) => !x.masque).length;
-  const infos = a.triangles ? `${a.triangles.toLocaleString('fr-FR')} triangles` : '';
+  const infos = [a.dimensions && `${a.dimensions.join(' × ')} cm (largeur, profondeur, hauteur)`, a.triangles && `${a.triangles.toLocaleString('fr-FR')} triangles`].filter(Boolean).join(', ');
+  const enLieux = parLieu(a.cat), styles = enLieux ? STYLES_DECO : STYLES;
+  const lieux = [...LIEUX, ...a.lieux.filter((l) => !LIEUX.some(([k]) => k === l)).map((l) => [l, libelle([], l)])];
+  const marque = catalogue.marques?.find((m) => m.id === a.marque);
   const exportes = new Set((a.unreal || []).map(([f]) => f.split('/').at(-1)));
   const autres = a.fichiers.filter((f) => !exportes.has(f.split('/').at(-1)));
   return `
@@ -183,17 +216,21 @@ function champsAsset(a) {
   ${a.unreal ? `<section><h2>Pour Unreal</h2><ul>${a.unreal.map(([f, t]) => `<li><span>${esc(f.split('/').at(-1))} <small>${poids(t)}</small></span><a class="doux" href="${UNREAL}${f.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">Télécharger</a></li>`).join('')}</ul></section>` : ''}
   ${v ? `<section><h2>Coloris</h2><div class="coloris">${a.variantes.map((x) => `<button data-coloris="${esc(x.id)}" aria-pressed="${x === v}" class="${x.masque ? 'cache' : ''}"><span class="case">${mini(a, x, sexe)}</span>${esc(x.nom)}</button>`).join('')}</div>
     <div class="edition"><label><span>Nom du coloris</span><input id="c-coloris" data-variante="nom" value="${esc(v.nom)}" maxlength="40"></label>
-      <div class="teintes">${['Principale', 'Secondaire', 'Accent'].map((n, i) => `<label><span>${n}</span><input type="color" id="c-teinte-${i}" data-teinte="${i}" value="${esc(v.couleurs[i])}"></label>`).join('')}</div>
+      <div class="teintes">${['Principale', 'Secondaire', 'Accent'].slice(0, v.couleurs.length).map((n, i) => `<label><span>${n}</span><input type="color" id="c-teinte-${i}" data-teinte="${i}" value="${esc(v.couleurs[i])}"></label>`).join('')}</div>
       <div class="rang"><button class="doux" data-action="nouveau-coloris">Nouveau coloris à partir de celui-ci</button>
       ${v.ajout ? '<button class="doux danger" data-action="supprimer-coloris">Supprimer</button>'
     : `<button class="doux" data-action="masquer-coloris" ${!v.masque && visiblesV < 2 ? 'disabled' : ''}>${v.masque ? 'Remettre ce coloris' : 'Retirer ce coloris'}</button>`}</div></div></section>` : ''}
   <div class="deux"><label><span>Catégorie</span><select id="c-cat" data-champ="cat">${options(categories, a.cat)}</select></label>
-    <label><span>Style</span><select id="c-style" data-champ="style">${options(STYLES, a.style)}</select></label></div>
-  <div><span class="etiquette">Pour qui</span><div class="coches">${SEXES.map(([k, n]) => `<label><input type="checkbox" id="c-corps-${k}" data-corps="${k}" ${a.corps.includes(k) ? 'checked' : ''}>${n}</label>`).join('')}</div></div>
+    <label><span>Style</span><select id="c-style" data-champ="style">${options(styles.some(([k]) => k === a.style) ? styles : [...styles, [a.style, nomStyle(a.style)]], a.style)}</select></label></div>
+  ${catalogue.marques?.length && modeDe(a.cat) === 'habits' ? `<label><span>Marque</span><select id="c-marque" data-champ="marque">${options([['', 'Aucune'], ...catalogue.marques.map((m) => [m.id, m.nom])], a.marque)}</select></label>
+  ${marque ? `<div class="marque"><img src="${esc(adresse(marque.logo))}" alt="Logo ${esc(marque.nom)}"><p>${esc(marque.phrase)}</p></div>` : ''}` : ''}
+  ${enLieux ? `<div><span class="etiquette">Où le placer</span><div class="coches">${lieux.map(([k, n]) => `<label><input type="checkbox" data-lieu-asset="${esc(k)}" ${a.lieux.includes(k) ? 'checked' : ''}>${esc(n)}</label>`).join('')}</div></div>`
+    : modeDe(a.cat) === 'habits' || a.corps.length ? `<div><span class="etiquette">Pour qui</span><div class="coches">${SEXES.map(([k, n]) => `<label><input type="checkbox" id="c-corps-${k}" data-corps="${k}" ${a.corps.includes(k) ? 'checked' : ''}>${n}</label>`).join('')}</div></div>` : ''}
   <label><span>Étiquettes, séparées par des virgules</span><input id="c-tags" data-champ="tags" value="${esc(a.tags.join(', '))}"></label>
   <label><span>Notes</span><textarea id="c-notes" data-champ="notes" placeholder="Ce qu’il faut corriger, où l’utiliser…">${esc(a.notes)}</textarea></label>
   ${a.planche ? ajoutTenue(a) : ''}
-  ${autres.length ? `<section><h2>${a.unreal ? 'Autres fichiers du projet' : 'Fichiers du projet'}</h2><ul>${autres.map((f) => `<li><span>${esc(f)}</span><button class="doux" data-copier="${esc(f)}">Copier</button></li>`).join('')}</ul>${infos ? `<p>${infos}</p>` : ''}</section>` : ''}
+  ${autres.length ? `<section><h2>${a.unreal ? 'Autres fichiers du projet' : 'Fichiers du projet'}</h2><ul>${autres.map((f) => `<li><span>${esc(f)}</span><button class="doux" data-copier="${esc(f)}">Copier</button></li>`).join('')}</ul></section>` : ''}
+  ${infos ? `<p>${infos}</p>` : ''}
   <div class="rang"><button class="doux ${a.retire ? '' : 'danger'}" data-action="retirer">${a.retire ? 'Remettre dans l’inventaire' : 'Retirer de l’inventaire'}</button>
     ${bases.has(a.id) && a.modifie ? '<button class="doux" data-action="origine">Revenir à la fiche d’origine</button>' : ''}</div>`;
 }
@@ -227,7 +264,8 @@ function dessinerVues(a) {
   const duo = (l, val, attr) => `<div class="duo">${l.map(([k, n]) => `<button data-${attr}="${k}" aria-pressed="${k === val}">${n}</button>`).join('')}</div>`;
   const base = bases.get(a.id);
   $('vues').innerHTML = a.planche ? duo([['seul', 'Pièce'], ['porte', 'Portée']], porte ? 'porte' : 'seul', 'vue')
-    + (base.corps.length > 1 ? duo(SEXES, sexe, 'sexe') : '') : '';
+    + (base.corps.length > 1 ? duo(SEXES, sexe, 'sexe') : '')
+    : a.paquet ? duo([['seul', a.cat === 'batiment' ? 'Bâtiment' : 'Meuble'], ['porte', 'À côté d’un perso']], porte ? 'porte' : 'seul', 'vue') : '';
 }
 
 function dessinerFiche() {
@@ -265,6 +303,7 @@ async function montrer(garderVue = false) {
     const a = parId.get(ouvert.id);
     if (!a) return;
     if (a.planche) reglage = { sexe, seul: !porte, pieces: [piece(a, coloris, sexe)] };
+    else if (a.paquet) reglage = { sexe, seul: !porte, objet: true, pieces: [piece(a, coloris, sexe)] };
     else if (a.modele) reglage = { sexe: a.corps[0] || a.modele.slice(6), pieces: [] };
     else {
       $('scene').hidden = true; $('charge').hidden = true;
@@ -282,7 +321,8 @@ async function montrer(garderVue = false) {
   $('charge').textContent = 'Le modèle 3D n’a pas pu se charger';
   $('charge').hidden = !rate;
 }
-const piece = (a, c, s) => ({ asset: { ...a, cache: bases.get(a.id).cache }, modele: `${s}_${a.id}`, couleurs: varianteDe(a, c).couleurs });
+const nomModele = (a, s) => (bases.get(a.id)?.planche ? `${s}_${a.id}` : a.id);
+const piece = (a, c, s) => ({ asset: { ...a, cache: bases.get(a.id).cache }, modele: nomModele(a, s), couleurs: varianteDe(a, c).couleurs });
 
 /* ---------- navigation ---------- */
 
@@ -290,21 +330,30 @@ const enHash = (id) => id.replace(/_/g, '-');
 function ouvrir(type, id) {
   location.hash = `${type === 'asset' ? 'a' : 't'}-${enHash(id)}`;
 }
-function fermer() { location.hash = `c-${enHash(filtres.cat)}`; }
+const hashListe = () => `m-${filtres.mode}${filtres.cat ? `--${enHash(filtres.cat)}` : ''}`;
+function fermer() { location.hash = hashListe(); }
+
+/** Change de mode en gardant la recherche et le statut ; les autres filtres n'ont pas de sens d'un mode à l'autre. */
+function changerMode(mode, cat = '') {
+  if (mode !== filtres.mode) Object.assign(filtres, { style: '', corps: '', marque: '' });
+  Object.assign(filtres, { mode, cat, famille: '' });
+}
 
 function suivreHash() {
-  const [, type, cle] = /^#([act])-(.+)$/.exec(location.hash) || [];
+  const [, type, cle] = /^#([atm])-(.+)$/.exec(location.hash) || [];
   const avant = ouvert?.id;
-  if (type === 'a') { const a = assets.find((x) => enHash(x.id) === cle); ouvert = a ? { type: 'asset', id: a.id } : null; }
-  else if (type === 't') { const t = tenues.find((x) => enHash(x.id) === cle); ouvert = t ? { type: 'tenue', id: t.id } : null; if (t) filtres.cat = 'tenues'; }
+  if (type === 'a') { const a = assets.find((x) => enHash(x.id) === cle); ouvert = a ? { type: 'asset', id: a.id } : null; if (a && MODES.some(([k]) => k === filtres.mode) && modeDe(a.cat) !== filtres.mode) changerMode(modeDe(a.cat)); }
+  else if (type === 't') { const t = tenues.find((x) => enHash(x.id) === cle); ouvert = t ? { type: 'tenue', id: t.id } : null; if (t) changerMode('habits', 'tenues'); }
   else {
     ouvert = null;
-    const cats = ['tout', 'favoris', 'retires', 'tenues', ...CATEGORIES.map(([k]) => k), ...assets.map((a) => a.cat)];
-    if (type === 'c') filtres.cat = cats.find((k) => enHash(k) === cle) || 'tout';
+    const [mode, cat = ''] = (type === 'm' ? cle : '').split('--');
+    if ([...MODES.map(([k]) => k), 'tout', 'favoris', 'retires'].includes(mode) && location.hash !== `#${hashListe()}`) {
+      changerMode(mode, onglets(mode).map(([k]) => k).find((k) => enHash(k) === cat) || '');
+    }
   }
   if (ouvert && ouvert.id !== avant) {
     const a = bases.get(ouvert.id);
-    if (a?.variantes) { coloris = varianteDe(parId.get(a.id)).id; if (!a.corps.includes(sexe)) [sexe] = a.corps; }
+    if (a?.variantes) { coloris = varianteDe(parId.get(a.id)).id; if (a.planche && !a.corps.includes(sexe)) [sexe] = a.corps; }
     $('fiche').scrollTop = 0;
   }
   dessinerListe(); dessinerFiche();
@@ -363,7 +412,7 @@ function enregistrerTeinte() {
   const { id, variante, couleurs } = teinteEnCours;
   teinteEnCours = null;
   const a = parId.get(id);
-  const photo = ouvert?.id === id && scene ? scene.photo(`${sexe}_${id}`) : null;
+  const photo = ouvert?.id === id && scene ? scene.photo(nomModele(a, sexe)) : null;
   modifierColoris(a, variante, { couleurs, ...(photo ? { photo } : {}) }, `teinte ${id} ${variante}`);
 }
 
@@ -376,8 +425,8 @@ function formulaireAjout() {
     <label><span>Pour</span><select id="n-sexe">${options(SEXES, sexe)}</select></label>`
     : `<h2>Nouvel asset</h2>
     <label><span>Nom</span><input id="n-nom" required maxlength="80"></label>
-    <div class="deux"><label><span>Catégorie</span><select id="n-cat">${options(CATEGORIES, CATEGORIES.some(([k]) => k === filtres.cat) ? filtres.cat : 'decor')}</select></label>
-    <label><span>Style</span><select id="n-style">${options(STYLES, '')}</select></label></div>
+    <div class="deux"><label><span>Catégorie</span><select id="n-cat">${options(CATEGORIES, CATEGORIES.some(([k]) => k === filtres.cat) ? filtres.cat : MODES.find(([k]) => k === filtres.mode)?.[2][0] || 'objet')}</select></label>
+    <label><span>Style</span><select id="n-style">${options([...STYLES, ...STYLES_DECO.slice(1)], '')}</select></label></div>
     <label><span>Image, facultative</span><input id="n-image" type="file" accept="image/*"></label>
     <label><span>Chemin du fichier, facultatif</span><input id="n-fichier" autocomplete="off"></label>`;
   $('f-creer').innerHTML += '<div class="rang"><button class="plein">Créer</button><button type="button" class="doux" data-fermer>Annuler</button></div>';
@@ -428,7 +477,7 @@ async function creer(e) {
   }
   const chemin = $('n-fichier').value.trim(), id = `ajout_${cle}`;
   const ok = ecrire([['fiches', id, {
-    ajout: true, nom, cat: $('n-cat').value, style: $('n-style').value, corps: [], fichiers: chemin ? [chemin] : [], ...(image ? { image } : {}), maj: Date.now(),
+    ajout: true, nom, cat: $('n-cat').value, style: $('n-style').value, corps: [], ...(parLieu($('n-cat').value) && LIEUX.some(([k]) => k === filtres.cat) ? { lieux: [filtres.cat] } : {}), fichiers: chemin ? [chemin] : [], ...(image ? { image } : {}), maj: Date.now(),
   }]]);
   bouton.disabled = false; bouton.textContent = 'Créer';
   if (ok) { $('creer').close(); ouvrir('asset', id); }
@@ -463,7 +512,7 @@ const actions = {
   origine: (a) => { if (ecrire([['fiches', a.id, null]])) { coloris = bases.get(a.id).variantes?.[0].id || ''; dire('Fiche d’origine remise'); montrer(true); } },
   'nouveau-coloris': (a) => {
     const v = varianteDe(a, coloris), id = `perso_${Date.now().toString(36)}`;
-    const photo = scene?.photo(`${sexe}_${a.id}`);
+    const photo = scene?.photo(nomModele(a, sexe));
     if (modifierColoris(a, id, { ajout: true, nom: `${v.nom} bis`, couleurs: [...v.couleurs], ...(photo ? { photo } : {}) })) {
       coloris = id; dessinerFiche(); $('c-coloris').focus(); $('c-coloris').select();
     }
@@ -497,33 +546,32 @@ function poser(t, lieu, id, c) {
 /* ---------- événements ---------- */
 
 function brancher() {
-  $('f-style').innerHTML = options([['', 'Tous les styles'], ...STYLES.slice(1)], '');
-  $('categories').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-cat]');
+  const naviguer = (nav, attribut, cible) => $(nav).addEventListener('click', (e) => {
+    const b = e.target.closest('button');
     if (!b) return;
-    filtres.cat = b.dataset.cat;
-    filtres.famille = '';
+    changerMode(...cible(b.dataset[attribut]));
     affiches = PAGE;
-    if (selection) selection = new Set();
-    if (filtres.cat === 'tenues') selection = null;
-    const cible = `#c-${enHash(filtres.cat)}`;
-    if (location.hash === cible) suivreHash(); else location.hash = cible;
+    if (selection) selection = filtres.cat === 'tenues' ? null : new Set();
+    if (location.hash === `#${hashListe()}`) suivreHash(); else location.hash = hashListe();
     document.querySelector('main').scrollTop = 0;
-    $('categories').querySelector('[aria-current=true]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    $(nav).querySelector('[aria-current=true]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   });
+  naviguer('categories', 'mode', (mode) => { $('sous').scrollLeft = 0; return [mode]; });
+  naviguer('sous', 'cat', (cat) => [filtres.mode, cat]);
   $('statuts').addEventListener('click', (e) => {
     const b = e.target.closest('[data-statut]');
     if (b) { filtres.statut = filtres.statut === b.dataset.statut ? '' : b.dataset.statut; dessinerListe(true); }
   });
-  $('recherche').addEventListener('input', (e) => { filtres.texte = e.target.value; dessinerStatuts(); dessinerFamilles(); dessinerGrille(true); });
+  $('recherche').addEventListener('input', (e) => { filtres.texte = e.target.value; dessinerStatuts(); dessinerFiltres(); dessinerGrille(true); });
   $('f-corps').addEventListener('change', (e) => { filtres.corps = e.target.value; if (filtres.corps) sexe = filtres.corps; dessinerListe(true); });
   $('f-style').addEventListener('change', (e) => { filtres.style = e.target.value; dessinerListe(true); });
   $('f-famille').addEventListener('change', (e) => { filtres.famille = e.target.value; dessinerListe(true); });
+  $('f-marque').addEventListener('change', (e) => { filtres.marque = e.target.value; dessinerListe(true); });
   new IntersectionObserver((l) => { if (l.at(-1).isIntersecting) suite(); }, { root: document.querySelector('main'), rootMargin: '1200px' }).observe($('suite'));
   $('grille').addEventListener('click', (e) => {
     if (e.target.closest('[data-effacer]')) {
-      filtres = { cat: 'tout', texte: '', statut: '', style: '', corps: '', famille: '' };
-      $('recherche').value = $('f-corps').value = $('f-style').value = '';
+      filtres = { mode: filtres.mode, ...SANS_FILTRE };
+      $('recherche').value = '';
       dessinerListe(true); return;
     }
     const b = e.target.closest('.carte');
@@ -535,13 +583,13 @@ function brancher() {
   });
   $('choisir').addEventListener('click', () => {
     selection = selection ? null : new Set();
-    if (selection && filtres.cat === 'tenues') filtres.cat = 'tout';
+    if (selection && filtres.cat === 'tenues') filtres.cat = '';
     if (ouvert) fermer(); else dessinerListe();
   });
   $('lot').addEventListener('click', (e) => {
     const quoi = e.target.dataset.lot;
     if (quoi === 'tous') { selection = new Set(visibles().map((a) => a.id)); dessinerGrille(); dessinerLot(); }
-    if (quoi === 'retire') changerLot({ retire: filtres.cat === 'retires' ? undefined : true });
+    if (quoi === 'retire') changerLot({ retire: filtres.mode === 'retires' ? undefined : true });
   });
   $('lot').addEventListener('change', (e) => { if (e.target.value) changerLot({ [e.target.dataset.lot]: e.target.value }); });
   $('annuler').addEventListener('click', () => { if (magasin.annuler()) { dire('Annulé'); montrer(true); } });
@@ -591,7 +639,7 @@ async function clicFiche(e) {
   enregistrerTeinte();
   const a = parId.get(ouvert.id);
   if (b.dataset.mettre) modifierFiche(a.id, { statut: b.dataset.mettre });
-  else if (b.dataset.coloris) { coloris = b.dataset.coloris; dessinerFiche(); scene?.recolorer(`${sexe}_${a.id}`, varianteDe(a, coloris).couleurs); }
+  else if (b.dataset.coloris) { coloris = b.dataset.coloris; dessinerFiche(); scene?.recolorer(nomModele(a, sexe), varianteDe(a, coloris).couleurs); }
   else actions[b.dataset.action]?.(a);
 }
 
@@ -607,7 +655,7 @@ function saisieFiche(e) {
     couleurs[c.dataset.teinte] = c.value;
     clearTimeout(teinteEnCours?.t);
     teinteEnCours = { id: a.id, variante: v.id, couleurs, t: setTimeout(enregistrerTeinte, 400) };
-    scene?.recolorer(`${sexe}_${a.id}`, couleurs);
+    scene?.recolorer(nomModele(a, sexe), couleurs);
   } else if (c.dataset.variante) {
     if (c.value.trim()) modifierColoris(a, varianteDe(a, coloris).id, { nom: c.value.trim() }, `coloris ${a.id} ${coloris}`);
   } else if (champ === 'nom') { if (c.value.trim()) modifierFiche(a.id, { nom: c.value.trim() }, `nom ${a.id}`); }
@@ -628,7 +676,8 @@ function choixFiche(e) {
     return;
   }
   const a = parId.get(ouvert.id);
-  if (c.dataset.champ === 'cat' || c.dataset.champ === 'style') modifierFiche(a.id, { [c.dataset.champ]: c.value });
+  if (['cat', 'style', 'marque'].includes(c.dataset.champ)) modifierFiche(a.id, { [c.dataset.champ]: c.value });
+  else if (c.dataset.lieuAsset) modifierFiche(a.id, { lieux: c.checked ? [...a.lieux, c.dataset.lieuAsset] : a.lieux.filter((l) => l !== c.dataset.lieuAsset) });
   else if (c.dataset.corps) modifierFiche(a.id, { corps: SEXES.map(([k]) => k).filter((k) => $(`c-corps-${k}`).checked) });
   else if (c.dataset.dansTenue !== undefined && c.value) {
     const t = tenues.find((x) => x.id === c.value);
@@ -661,7 +710,6 @@ async function demarrer(reprise) {
     $('recherche').value = filtres.texte;
   }
   brancher();
-  $('f-corps').value = filtres.corps; $('f-style').value = filtres.style;
   window.claude?.hot?.snapshot?.(() => ({ filtres }));
   affiches = PAGE;
   recalculer(); suivreHash(); dessinerEtat();

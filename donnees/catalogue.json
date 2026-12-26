@@ -1,4 +1,5 @@
 {"planches":{"une_haut_1": 40, "haut_1": 40, "une_veste_1": 40, "veste_1": 40, "une_bas_1": 33, "bas_1": 40, "une_chaussures_1": 16, "chaussures_1": 28, "une_tete_1": 15, "tete_1": 28, "une_accessoire_1": 24, "accessoire_1": 40, "haut_2": 40, "une_haut_2": 23, "haut_3": 36, "bas_2": 25, "veste_2": 32, "une_veste_2": 2, "accessoire_2": 6},
+"marques":[],
 "tenues":[
 {"id":"homme_techwear","nom":"Techwear","sexe":"homme","pieces":[["veste_parka","nuit"],["haut_technique","noir"],["bas_cargo_tech","noir"],["chaussures_techwear","noircyan"],["accessoire_sacoche_tactique","noir"],["accessoire_mitaines","noir"]]},
 {"id":"homme_streetwear","nom":"Streetwear","sexe":"homme","pieces":[["tete_bonnet","olive"],["haut_hoodie","creme"],["veste_surchemise","olive"],["bas_jean_large","brut"],["chaussures_runner","runner"],["accessoire_chaine_taille","argent"]]},

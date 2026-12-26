@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-import { fusionner, passe, compter, assembler, CATEGORIES } from '../js/fiches.js';
+import { fusionner, passe, compter, assembler, CATEGORIES, MODES, modeDe } from '../js/fiches.js';
 
 const base = { id: 'haut_x', nom: 'Été', cat: 'haut', style: 'sport', corps: ['femme'], variantes: [{ id: 'noir', nom: 'Noir', couleurs: ['#000000', '#111111', '#222222'] }] };
 
@@ -23,8 +23,17 @@ test('recherche sans accents, statuts et assets retirés', () => {
   assert.ok(!passe(a, { statut: 'valide' }));
   const r = fusionner(base, { retire: true });
   assert.ok(!passe(r));
-  assert.ok(passe(r, { cat: 'retires' }));
+  assert.ok(passe(r, { mode: 'retires' }));
   assert.equal(compter([a, r]).a_voir, 2);
+});
+
+test('modes, catégories et lieux', () => {
+  const haut = fusionner(base), lit = fusionner({ id: 'lit', nom: 'Lit', cat: 'meuble', lieux: ['chambre', 'autre_magasin'] });
+  assert.ok(passe(haut, { mode: 'habits', cat: 'haut' }) && !passe(haut, { mode: 'habits', cat: 'veste' }) && !passe(haut, { mode: 'meubles' }));
+  assert.ok(passe(lit, { mode: 'meubles', cat: 'autre_magasin' }) && !passe(lit, { mode: 'meubles', cat: 'salon' }) && passe(lit, { mode: 'tout' }));
+  assert.ok(passe(fusionner(lit, { lieux: ['salon'] }), { cat: 'salon' }));
+  assert.deepEqual(CATEGORIES.filter(([k]) => MODES.filter(([, , c]) => c.includes(k)).length !== 1), []);
+  assert.equal(modeDe('inconnue'), 'fichiers');
 });
 
 test('règles d’assemblage des habits', () => {
@@ -57,9 +66,10 @@ test('le catalogue livré est complet', () => {
     assert.ok(CATEGORIES.some(([k]) => k === a.cat), `${a.id} : catégorie ${a.cat} sans nom`);
     if (a.image) assert.ok(ici(a.image), a.image);
     if (a.modele) assert.ok(table('corps')[a.modele], a.modele);
-    if (!a.planche) continue;
-    assert.equal(a.unreal.length, a.corps.length, `${a.id} : un FBX par corps`);
-    for (const s of a.corps) assert.ok(table(a.paquet)[`${s}_${a.id}`], `${s}_${a.id}`);
+    if (!a.paquet) continue;
+    if (!a.planche) assert.ok(table(a.paquet)[a.id] && a.unreal.length && a.lieux.length, a.id);
+    else assert.equal(a.unreal.length, a.corps.length, `${a.id} : un FBX par corps`);
+    if (a.planche) for (const s of a.corps) assert.ok(table(a.paquet)[`${s}_${a.id}`], `${s}_${a.id}`);
     assert.ok(c.planches[a.feuille] * 12 > a.variantes.at(-1).case, a.id);
     assert.ok(c.planches[a.une[0]] * 12 > a.une[1], a.id);
   }

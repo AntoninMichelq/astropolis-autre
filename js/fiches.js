@@ -9,13 +9,40 @@ export const STATUTS = [
 export const CATEGORIES = [
   ['haut', 'Hauts'], ['veste', 'Vestes'], ['bas', 'Bas'], ['chaussures', 'Chaussures'],
   ['tete', 'Tête'], ['accessoire', 'Accessoires'], ['personnage', 'Personnages'],
-  ['texture', 'Textures'], ['reference', 'Références'], ['outil', 'Fichiers et outils'],
-  ['decor', 'Décors'], ['vehicule', 'Véhicules'], ['objet', 'Objets'], ['son', 'Sons'], ['autre', 'Autres'],
+  ['meuble', 'Meubles'], ['batiment', 'Bâtiments'], ['decor', 'Décors'], ['objet', 'Objets'], ['vehicule', 'Véhicules'],
+  ['texture', 'Textures'], ['son', 'Sons'], ['reference', 'Références'], ['outil', 'Fichiers et outils'], ['autre', 'Autres'],
 ];
+
+/** Modes de l'inventaire : clé, nom, catégories contenues. Une catégorie inconnue tombe dans le dernier. */
+export const MODES = [
+  ['habits', 'Habits', ['haut', 'veste', 'bas', 'chaussures', 'tete', 'accessoire']],
+  ['meubles', 'Meubles', ['meuble']], ['batiments', 'Bâtiments', ['batiment']],
+  ['personnages', 'Personnages', ['personnage']], ['decors', 'Décors', ['decor']], ['objets', 'Objets', ['objet']],
+  ['vehicules', 'Véhicules', ['vehicule']], ['textures', 'Textures', ['texture']], ['sons', 'Sons', ['son']],
+  ['fichiers', 'Fichiers', ['reference', 'outil', 'autre']],
+];
+export const modeDe = (cat) => (MODES.find(([, , cats]) => cats.includes(cat)) || MODES.at(-1))[0];
+const GLOBAUX = ['tout', 'favoris', 'retires'];
+
+/** Meubles et bâtiments se rangent par lieu : un même meuble peut aller dans plusieurs. */
+export const LIEUX = [
+  ['salon', 'Salon'], ['cuisine', 'Cuisine'], ['salle_a_manger', 'Salle à manger'], ['chambre', 'Chambre'],
+  ['salle_de_bain', 'Salle de bain'], ['bureau', 'Bureau'], ['entree', 'Entrée'], ['buanderie', 'Buanderie'],
+  ['parties_communes', 'Parties communes'], ['exterieur', 'Extérieur'],
+  ['supermarche', 'Supermarché'], ['vetements', 'Magasin de vêtements'], ['restaurant', 'Restaurant'], ['cafe', 'Café'],
+  ['boulangerie', 'Boulangerie'], ['pharmacie', 'Pharmacie'], ['coiffeur', 'Coiffeur'], ['librairie', 'Librairie'],
+  ['electronique', 'Électronique'], ['autre_magasin', 'Autre magasin'],
+];
+export const parLieu = (cat) => cat === 'meuble' || cat === 'batiment';
 
 export const STYLES = [
   ['', 'Aucun'], ['techwear', 'Techwear'], ['streetwear', 'Streetwear'], ['chic', 'City chic'], ['sport', 'Sport'],
 ];
+export const STYLES_DECO = [
+  ['', 'Aucun'], ['moderne', 'Moderne'], ['scandinave', 'Scandinave'], ['industriel', 'Industriel'],
+  ['classique', 'Classique'], ['retro', 'Rétro'], ['neon', 'Néon'],
+];
+export const nomStyle = (s) => libelle([...STYLES, ...STYLES_DECO], s);
 
 const SOUS = { visage: 'Visage', sac: 'Sac', cou: 'Cou', mains: 'Mains', taille: 'Taille', jambes: 'Jambes', pieds: 'Pieds' };
 
@@ -31,8 +58,8 @@ export const nomEmplacement = (e) => SOUS[e] || libelle(CATEGORIES, e);
 
 /** Pose une fiche modifiée par-dessus l'asset d'origine. */
 export function fusionner(base, fiche = {}) {
-  const a = { statut: 'a_voir', notes: '', tags: [], corps: [], style: '', fichiers: [], ...base };
-  for (const champ of ['nom', 'cat', 'style', 'statut', 'notes', 'tags', 'corps', 'favori', 'retire', 'image', 'fichiers']) {
+  const a = { statut: 'a_voir', notes: '', tags: [], corps: [], lieux: [], style: '', marque: '', fichiers: [], ...base };
+  for (const champ of ['nom', 'cat', 'style', 'statut', 'notes', 'tags', 'corps', 'lieux', 'marque', 'favori', 'retire', 'image', 'fichiers']) {
     if (fiche[champ] !== undefined) a[champ] = fiche[champ];
   }
   if (base.note && fiche.notes === undefined) a.notes = base.note;
@@ -50,17 +77,20 @@ export function fusionner(base, fiche = {}) {
 
 const plat = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-/** Vrai si l'asset passe tous les filtres. `cat` : clé, 'tout', 'favoris' ou 'retires'. */
-export function passe(a, { cat = 'tout', texte = '', statut = '', style = '', corps = '', famille = '' } = {}) {
-  if (cat === 'retires') { if (!a.retire) return false; } else if (a.retire) return false;
-  if (cat === 'favoris' && !a.favori) return false;
-  if (!['tout', 'favoris', 'retires'].includes(cat) && a.cat !== cat) return false;
+/** Vrai si l'asset passe tous les filtres. `mode` : clé de MODES, 'tout', 'favoris' ou 'retires' ; `cat` : catégorie ou lieu. */
+export function passe(a, { mode = 'tout', cat = '', texte = '', statut = '', style = '', corps = '', famille = '', marque = '' } = {}) {
+  if (mode === 'retires') { if (!a.retire) return false; } else if (a.retire) return false;
+  if (mode === 'favoris' && !a.favori) return false;
+  if (!GLOBAUX.includes(mode) && modeDe(a.cat) !== mode) return false;
+  if (cat && !(parLieu(a.cat) ? a.lieux.includes(cat) : a.cat === cat)) return false;
   if (statut && a.statut !== statut) return false;
   if (style && a.style !== style) return false;
   if (famille && a.famille !== famille) return false;
+  if (marque && a.marque !== marque) return false;
   if (corps && !a.corps.includes(corps)) return false;
   if (!texte.trim()) return true;
-  const foin = plat([a.nom, a.id, libelle(CATEGORIES, a.cat), libelle(STYLES, a.style), a.famille || '', a.notes, ...a.tags,
+  const foin = plat([a.nom, a.id, libelle(CATEGORIES, a.cat), nomStyle(a.style), a.famille || '', a.marque, a.notes, ...a.tags,
+    ...a.lieux.map((l) => libelle(LIEUX, l)),
     ...(a.variantes || []).filter((v) => !v.masque).map((v) => v.nom)].join(' '));
   return plat(texte).split(/\s+/).filter(Boolean).every((mot) => foin.includes(mot));
 }

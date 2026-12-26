@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Inventaire Astropolis</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Inventaire de tous les assets du jeu Astropolis : habits, chaussures, accessoires, personnages, textures, références et fichiers. On parcourt une grille façon inventaire de jeu, on fait tourner chaque pièce en 3D, on modifie sa fiche (nom, statut, catégorie, coloris, notes) et on compose des tenues. Fond clair ou nuit, cases grises et accent turquoise. Autres noms : gestionnaire d'assets, asset manager, catalogue.">
+<meta name="claude:search" content="Inventaire de tous les assets du jeu Astropolis, classés par mode : habits, meubles, bâtiments, personnages, textures et fichiers. On parcourt une grille façon inventaire de jeu, on fait tourner chaque pièce en 3D, on modifie sa fiche (nom, statut, catégorie, coloris, notes) et on compose des tenues. Fond clair ou nuit, cases grises et accent turquoise. Autres noms : gestionnaire d'assets, asset manager, catalogue.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -20,8 +20,9 @@
       <button id="ajouter" class="plein">Ajouter</button>
     </div>
   </header>
-  <nav id="categories" aria-label="Catégories"></nav>
+  <nav id="categories" aria-label="Modes"></nav>
   <main>
+    <nav id="sous" aria-label="Catégories"></nav>
     <div id="barre">
       <div id="statuts" role="group" aria-label="Filtrer par statut"></div>
       <div id="filtres">
@@ -29,6 +30,7 @@
         <select id="f-corps" aria-label="Corps"><option value="">Tous les corps</option><option value="femme">Femme</option><option value="homme">Homme</option></select>
         <select id="f-style" aria-label="Style"></select>
         <select id="f-famille" aria-label="Famille"></select>
+        <select id="f-marque" aria-label="Marque"></select>
       </div>
     </div>
     <div id="grille"></div>

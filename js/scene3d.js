@@ -35,14 +35,16 @@ export class Scene3D {
     this.lecteur = new THREE.GLTFLoader();
     this.lecteur.setMeshoptDecoder(window.MeshoptDecoder);
     this.tour = 0;
-    this.angle = -0.35; this.hauteur = 0.05; this.zoom = 1;
+    this.depart = [-0.35, 0.05];
+    [this.angle, this.hauteur] = this.depart; this.zoom = 1;
     this.centre = new THREE.Vector3(0, 0.9, 0); this.taille = new THREE.Vector3(0.6, 1.8, 0.4);
     this.#gestes();
     new ResizeObserver(() => this.#mesurer()).observe(canvas.parentElement);
   }
 
-  /** pieces : [{modele, couleurs, asset}] ; seul : cache le corps et cadre la pièce. Renvoie le nombre d'échecs, ou null si dépassé. */
-  async montrer({ sexe, pieces, seul = false, garderVue = false }) {
+  /** pieces : [{modele, couleurs, asset}] ; seul : cache le corps et cadre la pièce ; objet : meuble ou bâtiment, le corps se tient à côté.
+      Renvoie le nombre d'échecs, ou null si dépassé. */
+  async montrer({ sexe, pieces, seul = false, objet: aCote = false, garderVue = false }) {
     const tour = ++this.tour;
     const noms = [...(seul ? [] : [`corps_${sexe}`]), ...pieces.map((p) => p.modele)];
     pieces.forEach((p) => this.adresses.set(p.modele, p.asset.paquet));
@@ -56,14 +58,17 @@ export class Scene3D {
       if (r.status !== 'fulfilled') return;
       const objet = r.value;
       objet.userData.nom = noms[i];
+      objet.position.set(0, 0, 0);
       this.monde.add(objet);
       const piece = pieces[i - debut];
       objet.visible = !piece || visibles.includes(piece.asset);
       if (piece) this.#teindre(objet, piece.couleurs, cles);
       else objet.traverse((n) => { if (/^(tete|corps_)/.test(n.name)) n.visible = !cache.has(n.name); });
     });
+    if (aCote) this.#mettreACote(seul ? null : this.monde.children[0], chargees);
+    this.depart = aCote ? [-0.6, 0.3] : [-0.35, 0.05];
     this.#cadrer();
-    if (!garderVue) { this.angle = -0.35; this.hauteur = 0.05; this.zoom = 1; }
+    if (!garderVue) { [this.angle, this.hauteur] = this.depart; this.zoom = 1; }
     this.#menage();
     this.demander();
     return lus.filter((r) => r.status !== 'fulfilled').length;
@@ -82,7 +87,7 @@ export class Scene3D {
     const vue = [this.angle, this.hauteur, this.zoom, this.centre, this.taille];
     const visibles = this.monde.children.map((o) => [o, o.visible]);
     for (const o of this.monde.children) o.visible = o === objet;
-    this.angle = -0.35; this.hauteur = 0.05; this.zoom = 1;
+    [this.angle, this.hauteur] = this.depart; this.zoom = 1;
     this.#cadrer();
     this.rendu.setPixelRatio(1);
     this.rendu.setSize(cote * 2, cote * 2, false);
@@ -136,10 +141,12 @@ export class Scene3D {
     for (const n of maillages) {
       const nom = n.material.name;
       n.frustumCulled = false;
-      const m = new THREE.MeshToonMaterial({ gradientMap: this.degrade, vertexColors: true, side: n.material.side, color: n.material.color.clone() });
+      const m = new THREE.MeshToonMaterial({ gradientMap: this.degrade, vertexColors: !!n.geometry.attributes.color, side: n.material.side, color: n.material.color.clone() });
+      if (n.material.emissive) { m.emissive.copy(n.material.emissive); m.emissiveIntensity = n.material.emissiveIntensity; }
+      if (n.material.transparent) { m.transparent = true; m.opacity = n.material.opacity; m.depthWrite = false; }
       m.userData.zone = /^zone_[123]$/.test(nom) ? nom[5] - 1 : nom === 'doublure' ? 'doublure' : null;
       n.material = m;
-      if (nom === 'encre') continue;
+      if (nom === 'encre' || m.transparent) continue;
       const c = new THREE.Mesh(n.geometry, CONTOUR);
       c.frustumCulled = false;
       c.morphTargetInfluences = n.morphTargetInfluences;
@@ -157,8 +164,18 @@ export class Scene3D {
       }
       const z = n.material.userData.zone;
       if (z === 'doublure') n.material.color.copy(lineaire(couleurs[0]).multiplyScalar(0.62));
-      else if (z !== null) n.material.color.copy(lineaire(couleurs[z]));
+      else if (z !== null && couleurs[z]) n.material.color.copy(lineaire(couleurs[z]));
     });
+  }
+
+  /** Place un personnage à gauche de l'objet pour donner l'échelle, l'objet étant à sa hauteur de pose. */
+  #mettreACote(corps, assets) {
+    const objet = this.monde.children.at(-1);
+    if (!corps || !assets.length || objet === corps) return;
+    this.monde.updateMatrixWorld(true);
+    const boite = new THREE.Box3().expandByObject(objet), haut = boite.max.y - boite.min.y;
+    objet.position.y = { plafond: Math.max(0, 2.5 - haut), mur: Math.max(0, 1.5 - haut / 2), table: 0.75 }[assets[0].pose] || 0;
+    corps.position.x = boite.min.x - 0.5;
   }
 
   #cadrer() {
@@ -197,6 +214,7 @@ export class Scene3D {
     const d = h / 2 / Math.tan(this.cam.fov * Math.PI / 360) + large / 2;
     const a = this.angle, e = this.hauteur, c = this.centre;
     this.cam.aspect = aspect;
+    this.cam.near = d / 100; this.cam.far = d * 10; // d'une tasse à un immeuble
     this.cam.position.set(c.x + Math.sin(a) * Math.cos(e) * d, c.y + Math.sin(e) * d, c.z + Math.cos(a) * Math.cos(e) * d);
     this.cam.lookAt(c);
     this.cam.updateProjectionMatrix();
