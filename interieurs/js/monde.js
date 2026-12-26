@@ -24,6 +24,28 @@ const matiere = creerMatieres(commun);
 let partages = null, livres = null;
 const communs = () => partages ||= filsDe('commun').then((t) => { commun.fils.value = t; }).catch((e) => { partages = null; throw e; });
 const etageres = () => livres ||= Promise.all([texture('commun/livres_dos.webp'), texture('commun/livres_couv.webp'), lire('commun/livres.json', 'json')]).then(([a, b, j]) => { commun.dos.value = a; commun.couv.value = b; return j; }).catch((e) => { livres = null; throw e; });
+const produits = new Map(), PRODUITS = '../produits/';
+let rayon = null;
+const fiches = () => rayon ||= lire(`${PRODUITS}catalogue.json`, 'json').then((j) => new Map(j.modeles.map((m) => [m.id, m]))).catch((e) => { rayon = null; throw e; });
+/** Pièces d'un article, dans son repère : une géométrie par matière. */
+async function pieces(url) {
+  const s = await glb(url), L = []; s.updateMatrixWorld(true);
+  s.traverse((o) => { if (o.isMesh) { const g = o.geometry.clone().applyMatrix4(o.matrixWorld); L.push({ g, verre: o.material.name === 'verre' }); } });
+  return L;
+}
+const garder = (cle, faire) => { if (!produits.has(cle)) { const p = faire(); p.catch(() => produits.delete(cle)); produits.set(cle, p); } return produits.get(cle); };
+/** Charge les articles d'un lieu : refs = [[id du modèle, id de la variante], …]. */
+async function articles(refs) {
+  const F = await fiches();
+  return Promise.all(refs.map(async ([id, v]) => {
+    const f = F.get(id), c = f.variantes.find((x) => x.id === v), T = `${PRODUITS}textures/`, relief = f.matieres.emballage.normale;
+    const [loin, pres, etiquette, orm, bosses] = await Promise.all([garder(`loin ${id}`, () => pieces(`commun/articles/${id}.glb`)), garder(`pres ${id}`, () => pieces(`${PRODUITS}modeles/leger/${id}.glb`)), garder(`${id} ${v}`, () => texture(`${T}512/T_${id}_${v}_C.webp`)), garder(`orm ${id}`, () => texture(`${T}T_${id}_ORM.webp`, { aniso: 2 })), relief ? garder(`relief ${id}`, () => texture(`${T}T_${id}_N.webp`, { aniso: 2 })) : null]);
+    return { f, c, id, v, loin, pres, etiquette, orm, bosses, prix: c.prix ?? f.prix };
+  }));
+}
+const nette = (r) => garder(`net ${r.id} ${r.v}`, () => texture(`${PRODUITS}textures/1024/T_${r.id}_${r.v}_C.webp`));
+const blanc = new THREE.Color(1, 1, 1);
+const matiereArticle = (r, verre, etiquette = r.etiquette) => matiere('ARTICLE', { verre, defs: verre ? {} : { ETIQUETTE: 1, ...(r.bosses ? { RELIEF: 1 } : {}) }, propres: { bornes: { value: new THREE.Vector4(0, r.f.dimensions[2] / 100, 0, 0) }, teinteA: { value: verre ? new THREE.Vector4(0, .05, 0, .16) : new THREE.Vector4(0, .5, 0, 1) }, fond: { value: verre ? lineaire('#eef6ff') : blanc }, etiquette: { value: etiquette }, orm: { value: r.orm }, relief: { value: r.bosses } } });
 const portes = new Map();
 const porte = (id) => { if (!portes.has(id)) { const p = glb(`../portes/modeles/${id}.glb`); p.catch(() => portes.delete(id)); portes.set(id, p); } return portes.get(id); };
 
@@ -31,8 +53,8 @@ export async function charger(id, suivi = () => {}) {
   let n = 0; const total = 5, un = (p) => p.then((x) => { suivi(++n / total); return x; });
   const [p, carte, images] = await Promise.all([un(paquet(`lieux/${id}.lieu`)), un(texture(`lieux/${id}_lumiere.webp`, { mips: false, aniso: 1 })), un(texture(`lieux/${id}_images.webp`)), un(communs())]);
   const f = p.tete.fiche, noms = [...new Set(f.ouvertures.filter((o) => o.porte && !o.vide).map((o) => o.porte))];
-  const [objets, titres] = await un(Promise.all([Promise.all(noms.map(porte)), p.tete.livres ? etageres() : null]));
-  return new Monde(p, carte, images, new Map(noms.map((m, i) => [m, objets[i]])), titres);
+  const [objets, titres, refs] = await un(Promise.all([Promise.all(noms.map(porte)), p.tete.livres ? etageres() : null, p.tete.articles ? articles(p.tete.refs) : null]));
+  return new Monde(p, carte, images, new Map(noms.map((m, i) => [m, objets[i]])), titres, refs);
 }
 
 /** Livre : couverture, dos, tranche. coin suit les dimensions, dec est fixe (en mètres). */
@@ -55,7 +77,7 @@ function geometrieLivre() {
 }
 
 export class Monde {
-  constructor(p, carte, images, objets, titres) {
+  constructor(p, carte, images, objets, titres, refs) {
     const { tete, corps } = p; let o = p.debut;
     const prendre = (T, n) => { const a = new T(corps.slice(o, o + n * T.BYTES_PER_ELEMENT)); o += n * T.BYTES_PER_ELEMENT; return a; }, aligner = (n) => { o += (4 - n % 4) % 4; };
     this.fiche = tete.fiche; this.titres = titres; this.racine = new THREE.Group();
@@ -88,7 +110,7 @@ export class Monde {
     this.objets = [];
     for (const nom of ['livres', 'articles']) {
       const n = tete[nom], A = prendre(Float32Array, n * 8), l = prendre(Uint8Array, n * 8);
-      if (nom === 'livres' && n) this.#livres(n, A, l);
+      if (nom === 'livres' && n) this.#livres(n, A, l); else if (n) this.#articles(n, A, l, refs);
     }
     const [nx, ny, nz] = tete.volume, v3 = (a) => { const t = new THREE.Data3DTexture(a, nx, ny, nz); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; this.jetables.push(t); return t; };
     this.uni.volume = v3(prendre(Uint8Array, nx * ny * nz * 4)); this.uni.sens = v3(prendre(Uint8Array, nx * ny * nz * 4));
@@ -122,6 +144,50 @@ export class Monde {
     m.frustumCulled = false; this.racine.add(m); this.maillageLivres = m;
   }
 
+  /** Articles en rayon : modèle léger partout, remplacé par le modèle détaillé près du visiteur. */
+  #articles(n, A, l, refs) {
+    const e = new THREE.Euler(), un = new THREE.Vector3(1, 1, 1), rangs = refs.map(() => []);
+    for (let k = 0; k < n; k++) {
+      const [x, y, z, rz, ry, i] = A.subarray(k * 8, k * 8 + 8), r = refs[i], d = r.f.dimensions, position = new THREE.Vector3(x, y, z), quaternion = new THREE.Quaternion().setFromEuler(e.set(0, rz * rad, ry * rad));
+      const o = { sorte: 'article', i: k, ref: r, rang: rangs[i].length, nom: `${r.f.nomMarque} ${r.c.nom}`, detail: `${r.f.nom}${r.f.contenance ? `, ${r.f.contenance}` : ''}, ${r.prix.toFixed(2).replace('.', ',')} €`, position, quaternion, matrice: new THREE.Matrix4().compose(position, quaternion, un), demi: new THREE.Vector3(d[0] / 200, d[2] / 200, d[1] / 200), lum: Array.from(l.subarray(k * 8, k * 8 + 8), (q) => q / 255) };
+      rangs[i].push(o); this.objets.push(o);
+    }
+    this.rangs = refs.map((r, i) => {
+      const O = rangs[i], N = O.length; if (!N) return null;
+      const poser = (P) => P.map(({ g, verre }) => {
+        const q = new THREE.InstancedBufferGeometry(); q.index = g.index; for (const a of ['position', 'normal', 'uv']) if (g.attributes[a]) q.setAttribute(a, g.attributes[a]);
+        for (const a of ['bas', 'haut']) q.setAttribute(a, new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4));
+        const m = new THREE.InstancedMesh(q, matiereArticle(r, verre), N); m.frustumCulled = false; if (verre) m.renderOrder = 2; this.racine.add(m); return m;
+      });
+      return { O, loin: poser(r.loin), pres: poser(r.pres) };
+    });
+    this.#ranger(() => false);
+  }
+  #ranger(proche) {
+    for (const R of this.rangs) {
+      if (!R) continue; const L = [[], []]; for (const o of R.O) if (!o.pris) L[proche(o) ? 1 : 0].push(o);
+      [R.loin, R.pres].forEach((M, k) => M.forEach((m) => {
+        const { bas, haut } = m.geometry.attributes; L[k].forEach((o, i) => { m.setMatrixAt(i, o.matrice); bas.array.set(o.lum.slice(0, 4), i * 4); haut.array.set(o.lum.slice(4), i * 4); });
+        m.count = L[k].length; m.visible = m.count > 0; m.instanceMatrix.needsUpdate = bas.needsUpdate = haut.needsUpdate = true;
+      }));
+    }
+  }
+  /** À appeler à chaque image : change de niveau de détail quand le visiteur a bougé. */
+  suivre(p, portee = 2.3) {
+    if (!this.rangs || (this.vu && !this.arefaire && this.vu.distanceToSquared(p) < .12)) return;
+    this.vu = p.clone(); this.arefaire = false; const d = portee * portee; this.#ranger((o) => o.position.distanceToSquared(p) < d);
+  }
+  #enMain(o) {
+    const r = o.ref, G = new THREE.Group(), c = Math.sqrt(1 / commun.maxi.value);
+    for (const { g, verre } of r.pres) {
+      const q = new THREE.InstancedBufferGeometry(); q.index = g.index; for (const a of ['position', 'normal', 'uv']) if (g.attributes[a]) q.setAttribute(a, g.attributes[a]);
+      for (const a of ['bas', 'haut']) q.setAttribute(a, new THREE.InstancedBufferAttribute(new Float32Array(4).fill(c), 4));
+      const m = new THREE.InstancedMesh(q, matiereArticle(r, verre), 1); m.setMatrixAt(0, new THREE.Matrix4()); m.frustumCulled = false; if (verre) m.renderOrder = 6; G.add(m);
+      if (!verre) nette(r).then((t) => { m.material.uniforms.etiquette.value = t; this.auChangement?.(); }).catch(() => {});
+    }
+    G.position.copy(o.position); G.quaternion.copy(o.quaternion); return G;
+  }
+
   /** Rayons de soleil par les fenêtres de la façade. */
   #rayons() {
     const F = this.fiche.rayons; if (!F?.length) return;
@@ -148,6 +214,7 @@ export class Monde {
   }
   /** Sort l'objet de son rayon et rend un exemplaire à tenir en main. */
   prendre(b) {
+    if (b.sorte === 'article') { b.pris = this.arefaire = true; return this.#enMain(b); }
     b.pris = true; b.maillage.setMatrixAt(b.i, new THREE.Matrix4().makeScale(0, 0, 0)); b.maillage.instanceMatrix.needsUpdate = true;
     const g = new THREE.InstancedBufferGeometry(); g.index = b.maillage.geometry.index; g.groups = b.maillage.geometry.groups; g.instanceCount = 1;
     for (const [k, a] of Object.entries(b.maillage.geometry.attributes)) {
@@ -156,7 +223,7 @@ export class Monde {
     }
     const m = new THREE.InstancedMesh(g, b.maillage.material, 1); m.setMatrixAt(0, new THREE.Matrix4()); m.frustumCulled = false; m.position.copy(b.position); m.quaternion.copy(b.quaternion); return m;
   }
-  reposer(b) { b.pris = false; b.maillage.setMatrixAt(b.i, b.matrice); b.maillage.instanceMatrix.needsUpdate = true; }
+  reposer(b) { b.pris = false; if (b.sorte === 'article') { this.arefaire = true; return; } b.maillage.setMatrixAt(b.i, b.matrice); b.maillage.instanceMatrix.needsUpdate = true; }
 
   /** Les portes gardent leurs battants séparés. */
   #portes(objets) {
