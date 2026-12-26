@@ -1,0 +1,109 @@
+@font-face { font-family: Barlow; font-weight: 400; src: url(polices/barlow-latin-400-normal.woff2); font-display: swap }
+@font-face { font-family: Barlow; font-weight: 500; src: url(polices/barlow-latin-500-normal.woff2); font-display: swap }
+@font-face { font-family: Barlow; font-weight: 600; src: url(polices/barlow-latin-600-normal.woff2); font-display: swap }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; src: url(polices/barlow-semi-condensed-latin-700-normal.woff2); font-display: swap }
+@font-face { font-family: Literata; font-weight: 400; src: url(polices/literata-latin-400-normal.woff2); font-display: swap }
+@font-face { font-family: Literata; font-weight: 700; src: url(polices/literata-latin-700-normal.woff2); font-display: swap }
+@font-face { font-family: Literata; font-weight: 400; font-style: italic; src: url(polices/literata-latin-400-italic.woff2); font-display: swap }
+/* Mêmes couleurs que l'inventaire. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #15171f); --ink: light-dark(#15171f, #f2f3f7); --sub: light-dark(#5b6070, #a5aabb);
+  --champ: light-dark(#f3f4f7, #242835); --bord: light-dark(#d9dce4, #383d4d); --acc: light-dark(#0b7f8c, #35d0dc); --sur-acc: light-dark(#ffffff, #10131a);
+  --table: light-dark(#e3e6ec, #2b3040);
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0; margin: 0 }
+[hidden] { display: none !important }
+html, body { height: 100% }
+body { background: var(--table); color: var(--ink); font: 16px/1.45 Barlow, system-ui, sans-serif; overflow: hidden; -webkit-tap-highlight-color: transparent }
+button, input { font: inherit; color: inherit }
+button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation }
+button:disabled { opacity: .35; cursor: default }
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px }
+h1, h2 { font-family: "Barlow Semi Condensed", Barlow, sans-serif; font-weight: 700; line-height: 1.05; text-wrap: balance }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+button svg { width: 22px; height: 22px }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none }
+.plein, .doux { min-height: 44px; padding: 0 16px; border-radius: 8px; font-weight: 600; background: var(--champ); display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; white-space: nowrap }
+.plein { background: var(--ink); color: var(--bg); min-width: 132px; justify-content: center }
+.doux[aria-pressed=true], .doux[aria-expanded=true] { background: var(--acc); color: var(--sur-acc) }
+.rond { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--champ); font-weight: 600 }
+.rang { display: flex; flex-wrap: wrap; gap: 8px }
+
+/* Les panneaux laissent passer les gestes vers la scène. */
+main { position: fixed; inset: 0; display: grid; pointer-events: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) }
+main > header, main > footer, main > nav, main > section { pointer-events: auto }
+
+#biblio { grid-template: auto minmax(160px, 1fr) auto auto / minmax(0, 1fr) }
+#biblio header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; pointer-events: none }
+#biblio header > * { pointer-events: auto }
+h1 { font-size: 24px }
+#retour { color: inherit; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 4px }
+#infos { background: color-mix(in srgb, var(--bg) 98%, transparent); padding: 16px 16px 12px; border-radius: 16px 16px 0 0 }
+#i-genre, #i-auteur { color: var(--sub); font-weight: 500; font-size: 15px }
+#i-titre { font-size: 27px; margin: 2px 0 4px }
+#i-resume { margin: 8px 0 14px; max-width: 46ch }
+/* Pas tout à fait opaque : sinon Chromium coupe le haut du canvas de la hauteur cachée en bas. */
+#etagere { background: color-mix(in srgb, var(--bg) 98%, transparent); display: flex; gap: 10px; overflow-x: auto; padding: 6px 16px 14px; scrollbar-width: thin }
+#etagere button { flex: none; width: 74px; height: 104px; display: grid; align-items: end; justify-items: center; border-radius: 6px }
+#etagere span { display: block; max-width: 74px; max-height: 96px; background-repeat: no-repeat; box-shadow: 0 1px 3px #0005; border-radius: 1px 3px 3px 1px }
+#etagere [aria-current=true] span { outline: 3px solid var(--acc); outline-offset: 2px }
+
+#lecture { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) }
+#lecture header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; pointer-events: none }
+#lecture header button, .outils { pointer-events: auto }
+#l-titre { text-align: center; font: 700 19px/1.1 "Barlow Semi Condensed", Barlow, sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.outils { display: flex; gap: 6px }
+#lecture .doux, #lecture .rond { background: var(--bg) }
+#lecture .doux[aria-pressed=true], #lecture .doux[aria-expanded=true] { background: var(--acc) }
+#place-ouvert { grid-area: 2 / 1; margin: 4px 14px }
+#lecture footer { display: flex; align-items: center; gap: 14px; padding: 8px 14px 14px; width: 100%; max-width: 760px; justify-self: center }
+#avance { flex: 1; text-align: center }
+#ou { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#curseur { width: 100%; height: 28px; accent-color: var(--acc); display: block; cursor: pointer }
+
+#liste { position: absolute; right: 12px; top: 64px; width: min(340px, calc(100vw - 24px)); max-height: calc(100% - 160px); overflow-y: auto; background: var(--bg); border-radius: 12px; padding: 8px; box-shadow: 0 8px 30px #0004 }
+#liste button { width: 100%; min-height: 44px; display: flex; justify-content: space-between; gap: 16px; align-items: center; text-align: left; padding: 6px 12px; border-radius: 8px; font-weight: 500 }
+#liste button span { color: var(--sub); font-variant-numeric: tabular-nums }
+#liste [aria-current=true] { background: var(--champ); font-weight: 600 }
+#feuille { grid-area: 2 / 1; background: var(--papier, #fff); color: #22212b; overflow-y: auto; overscroll-behavior: contain; margin: 0 12px; border-radius: 10px; justify-self: center; width: min(720px, calc(100% - 24px)); outline-offset: -3px }
+.tailles { position: sticky; top: 0; display: flex; gap: 6px; justify-content: flex-end; padding: 10px; height: 0 }
+#lecture .tailles .rond { background: #ffffffd9; color: #22212b; width: 44px; height: 44px }
+#lu { font: calc(18px * var(--gros, 1))/1.6 Literata, Georgia, serif; padding: 26px clamp(20px, 6vw, 60px) 40px }
+#lu section + section { margin-top: 2.2em; padding-top: 1.4em; border-top: 1px solid #0002 }
+#lu .num { font: 500 14px Barlow, sans-serif; opacity: .72 }
+#lu h2, #lu h1 { font: 700 1.5em/1.15 Literata, Georgia, serif; color: var(--teinte); margin: .5em 0 .4em; padding-right: 60px }
+#lu p { margin: .7em 0 } #lu ul, #lu ol { padding-left: 1.4em } #lu li { margin: .35em 0 }
+#lu svg, #lu img { display: block; width: 100%; max-width: 440px; height: auto; margin: 1em auto; border-radius: 6px }
+#lu table { border-collapse: collapse; width: 100% } #lu td { border-bottom: 1px solid #0002; padding: .4em .6em .4em 0; height: 2em } #lu td:first-child { font-weight: 700 }
+#lu hr { width: 3em; border: 0; border-top: 3px solid var(--teinte); margin: 1em 0 }
+#lu .info { color: var(--teinte); font-size: .92em } #lu .chapo { font-size: 1.15em; font-weight: 700 }
+#lu .alerte { background: var(--teinte); color: #fff; padding: .7em 1em; border-radius: 6px; font-weight: 700 }
+#lu .signature { text-align: right } #lu .lignes { height: 120px; background: repeating-linear-gradient(transparent 0 29px, #0003 29px 30px) }
+#lu i[style], #lu .legende i { display: inline-block; width: .85em; height: .85em; border-radius: 50%; margin-right: .5em; background: #22212b } #lu .legende .v { background: #fff; box-shadow: inset 0 0 0 .2em #22212b }
+#alerte { position: fixed; left: 50%; top: 40%; translate: -50% -50%; background: var(--bg); padding: 16px 22px; border-radius: 12px; max-width: calc(100vw - 32px); text-align: center }
+
+@media (max-width: 560px) {
+  #l-titre { display: none }
+  #lecture header { grid-template-columns: auto auto; justify-content: space-between }
+  .doux { padding: 0 13px }
+}
+@media (min-width: 900px) {
+  #biblio { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(340px, 420px) }
+  #biblio header { grid-column: 1 / -1; padding: 16px 28px }
+  h1 { font-size: 32px }
+  #infos { grid-area: 2 / 2; align-self: center; margin-right: 28px; border-radius: 16px; padding: 26px 28px 28px }
+  #i-titre { font-size: 36px; margin: 6px 0 }
+  #i-resume { margin: 12px 0 20px; font-size: 17px }
+  #etagere { grid-column: 1 / -1; padding: 16px 28px 20px; gap: 16px; justify-content: safe center }
+  #etagere button { width: 82px; height: 112px }
+}
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 899px) {
+  #biblio { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.1fr) }
+  #biblio header { grid-column: 1 }
+  #infos { grid-area: 1 / 2 / 3 / 3; border-radius: 0 0 0 16px; overflow-y: auto }
+  #etagere { grid-column: 1 / -1 } #etagere button { height: 70px; width: 52px } #etagere span { scale: .66; transform-origin: 50% 100% }
+  #lecture footer { padding-bottom: 6px }
+}

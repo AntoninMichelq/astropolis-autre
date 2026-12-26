@@ -47,6 +47,12 @@ Les règles d'affichage (parties du corps à cacher, morph targets à activer) s
 Les coloris sont des couleurs à mettre sur les matériaux `zone_1`, `zone_2` et `zone_3` : elles sont dans `donnees/catalogue.json`.
 Ces fichiers ont été réouverts dans Blender, mais pas encore essayés dans Unreal.
 
+## Livres
+
+`livres/` est une page à part : 12 livres en 3D qui s'ouvrent, se feuillettent et se lisent. Lien direct vers une page : `livres/#ramen_minuit/4`.
+Les textes sont dans `outils/livres/contenu/`, les dessins dans `dessins.mjs`, les couvertures dans `styles.mjs`, les tailles dans `formats.json`.
+Après un changement, `outils/livres/tout.sh <dossier de travail>` refait les pages, les modèles et les animations, puis relit chaque FBX. Le script s'arrête si un texte déborde de sa page.
+
 ## Organisation
 
 | Dossier | Contenu |
@@ -56,6 +62,7 @@ Ces fichiers ont été réouverts dans Blender, mais pas encore essayés dans Un
 | `js/scene3d.js` | visionneuse 3D |
 | `js/app.js` | interface |
 | `outils/` | préparation des données |
+| `livres/` | livres animés et leur interface de lecture |
 | `images/`, `modeles/`, `donnees/` | fichiers produits par `outils/` |
 
 Les fichiers Blender (.blend) ne sont pas dans ce repo, car GitHub refuse les fichiers de plus de 100 Mo. Chaque fiche donne leur chemin dans le dossier du projet.
