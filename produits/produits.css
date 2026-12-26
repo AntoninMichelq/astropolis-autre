@@ -1,0 +1,32 @@
+/* Complète portes/portes.css : même invite, même en-tête. */
+body { background: #232838 }
+header { color: #fff }
+#main { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab }
+#main:active { cursor: grabbing }
+#fond { position: fixed; inset: 0; background: #10131dc7; animation: fondu .25s }
+@keyframes fondu { from { opacity: 0 } }
+body #aide { bottom: calc(18px + env(safe-area-inset-bottom)); left: 50%; right: auto; translate: -50% 0; width: max-content; max-width: calc(100vw - 24px) }
+#panier { position: fixed; right: 12px; top: calc(10px + env(safe-area-inset-top)); display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 16px 0 12px; border-radius: 12px; background: #fff; color: #15171f; font-weight: 600; font-variant-numeric: tabular-nums }
+#panier svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
+#compte { min-width: 24px; padding: 1px 6px; border-radius: 12px; background: #ff3b6b; color: #fff; text-align: center }
+#panier.recu { animation: recu .4s }
+@keyframes recu { 40% { transform: scale(1.12) } }
+#courses { position: fixed; right: 12px; top: calc(66px + env(safe-area-inset-top)); width: min(340px, calc(100vw - 24px)); max-height: 60vh; overflow: auto; padding: 8px; border-radius: 14px; background: #fff; color: #15171f }
+#courses p { padding: 12px }
+#courses div { display: flex; align-items: center; gap: 10px; padding: 4px 6px }
+#courses img { width: 52px; height: 52px; object-fit: contain }
+#courses span { flex: 1; line-height: 1.2 }
+#courses small { display: block; color: #5b6070 }
+#courses button { min-height: 44px; padding: 0 12px; border-radius: 9px; font-weight: 600; color: #0b7f8c }
+#courses button:hover { background: #f0f2f6 }
+#article { position: fixed; left: max(24px, 7vw); top: 50%; translate: 0 -50%; width: min(330px, 28vw); color: #fff; pointer-events: none }
+#article h2 { font-size: clamp(34px, 4vw, 54px); text-wrap: balance }
+#marque { font-weight: 600; font-size: 19px; color: #ffd23f }
+#details { margin-top: 12px; color: #d5d9e6; font-size: 17px }
+@media (max-width: 760px) {
+  header h1 { font-size: 21px }
+  #article { left: 20px; right: 20px; width: auto; top: calc(74px + env(safe-area-inset-top)); translate: none }
+  #article h2 { font-size: 32px }
+  #details { margin-top: 4px }
+}
+@media (prefers-reduced-motion: reduce) { #fond, #panier.recu { animation: none } }
