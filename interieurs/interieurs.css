@@ -47,3 +47,27 @@ footer { position: fixed; inset: auto 0 0; pointer-events: none }
 #alerte { position: fixed; left: 16px; right: 16px; top: 76px; margin: auto; width: fit-content; background: var(--ink); color: var(--bg); padding: 12px 16px; border-radius: 8px; font-weight: 600 }
 @media (max-width: 560px) { #compte { display: none } h1 { margin-right: auto } #nom { font-size: 24px } #detail { font-size: 15px } #etagere button, #etagere img { width: 118px } #etagere img { height: 78px } select { max-width: 130px } .plein { min-width: 100px } #aide { right: 172px } }
 @media (max-height: 520px) { #etagere img { height: 52px; width: 92px } #etagere button { width: 92px } #nom { font-size: 22px } }
+/* ---- l'invite d'interaction, reprise de portes/portes.css */
+:root { --invite: #15171ff0; --invite-encre: #ffffff; --invite-sub: #c3c8d6; --invite-acc: #35d0dc; --invite-refus: #ffb066 }
+#repere { position: fixed; left: 0; top: 0; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #15171f99; pointer-events: none }
+#invite { position: fixed; left: 0; top: 0; pointer-events: none }
+#choix { display: grid; gap: 4px; padding: 6px; border-radius: 14px; background: var(--invite); color: var(--invite-encre); pointer-events: auto; animation: vient .16s ease-out }
+@keyframes vient { from { opacity: 0; transform: translateX(-8px) } }
+.option { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 2px 16px 2px 4px; border-radius: 10px; text-align: left; white-space: nowrap; touch-action: none; -webkit-touch-callout: none }
+.option:hover { background: #ffffff14 }
+.option:focus-visible { outline-color: var(--invite-acc) }
+.touche { position: relative; width: 44px; height: 44px; flex: none; display: grid; place-items: center; font: 700 21px/1 "Barlow Semi Condensed", Barlow, sans-serif }
+.touche::before { content: ""; position: absolute; inset: 6px; border-radius: 8px; background: #fff }
+.touche b { position: relative; color: #15171f; font: inherit }
+.touche svg { position: relative; width: 22px; height: 22px; fill: none; stroke: #15171f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.option.enfonce .touche::before { background: var(--invite-acc) }
+.maintien .touche::before { inset: 7px; border-radius: 50% }
+.maintien .anneau { position: absolute; inset: 0; width: 44px; height: 44px; stroke: #ffffff40; stroke-width: 3; rotate: -90deg }
+.maintien .anneau + .anneau { stroke: var(--invite-acc); stroke-dasharray: 125.7; stroke-dashoffset: calc(125.7 * (1 - var(--part, 0))) }
+.option strong { display: block; font: 700 20px/1.1 "Barlow Semi Condensed", Barlow, sans-serif }
+.option small { display: block; font-size: 15px; line-height: 1.25; color: var(--invite-sub) }
+.refus .touche::before { background: none }
+.refus .touche svg { stroke: var(--invite-refus); width: 26px; height: 26px }
+.refus.non { animation: non .3s }
+@keyframes non { 25% { transform: translateX(-6px) } 50% { transform: translateX(5px) } 75% { transform: translateX(-3px) } }
+@media (prefers-reduced-motion: reduce) { #choix, .refus.non { animation: none } }

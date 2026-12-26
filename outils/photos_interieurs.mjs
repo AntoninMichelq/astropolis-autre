@@ -24,6 +24,6 @@ for (const l of lieux) {
     fs.writeFileSync(path.join(sortie, nom), Buffer.from(d.split(',')[1], 'base64'));
   };
   if (vignettes) await prendre(`${l.id}.webp`, vues[0]);
-  else { await prendre(`${l.id}_plan.jpg`); for (const [i, v] of vues.entries()) await prendre(`${l.id}_${i}.jpg`, v); }
+  else { if (option !== '--vues') await prendre(`${l.id}_plan.jpg`); for (const [i, v] of vues.entries()) await prendre(`${l.id}_${i}.jpg`, v); }
 }
 await nav.close(); serveur.close();
