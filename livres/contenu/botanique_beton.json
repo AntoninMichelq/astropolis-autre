@@ -1,0 +1,111 @@
+{
+ "id": "livre_botanique_beton",
+ "titre": "Botanique du béton",
+ "auteur": "Dr Maude Ferrien",
+ "genre": "Herbier",
+ "resume": "Les plantes qui poussent dans les fissures : quatre vraies espèces des villes, à reconnaître sans les cueillir.",
+ "chapitres": [
+  {
+   "page": 2,
+   "titre": "Regarder par terre"
+  },
+  {
+   "page": 3,
+   "titre": "Cinq adresses"
+  },
+  {
+   "page": 5,
+   "titre": "Pissenlit"
+  },
+  {
+   "page": 7,
+   "titre": "Cymbalaire des murs"
+  },
+  {
+   "page": 9,
+   "titre": "Capillaire des murailles"
+  },
+  {
+   "page": 11,
+   "titre": "Buddleia"
+  },
+  {
+   "page": 12,
+   "titre": "Règles de l’herbier"
+  }
+ ],
+ "pages": [
+  {
+   "numero": 1,
+   "texture": "textures/botanique_beton/T_livre_botanique_beton_p01.png",
+   "texte": "Botanique du béton\nDr Maude Ferrien\nHerbier",
+   "illustration": false
+  },
+  {
+   "numero": 2,
+   "texture": "textures/botanique_beton/T_livre_botanique_beton_p02.png",
+   "texte": "Regarder par terre\nOn croit la ville minérale. Il suffit de baisser les yeux pour changer d’avis : entre deux pavés, au pied d’un poteau, dans une gouttière, quelque chose pousse.\nCes plantes n’ont rien demandé à personne. Une graine tombée d’une semelle ou d’un oiseau, un peu de poussière, trois gouttes d’eau, et les voilà.\nOn les appelle mauvaises herbes. Ce livre préfère les appeler par leur nom.",
+   "illustration": false
+  },
+  {
+   "numero": 3,
+   "texture": "textures/botanique_beton/T_livre_botanique_beton_p03.png",
+   "texte": "Cinq adresses\nLa fissure. Elle garde l’humidité et protège les racines du vent.\nLe pied du mur. La pierre rend la nuit la chaleur du jour.\nLa grille d’arbre. Terre tassée, mais visites régulières.\nLa gouttière. De l’eau, et une vue imprenable.\nLa friche. Le grand luxe : du soleil, et la paix.\nÀ chaque adresse, ses habituées. À vous de sonner.",
+   "illustration": false
+  },
+  {
+   "numero": 4,
+   "texture": "textures/botanique_beton/T_livre_botanique_beton_p04.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 5,
+   "texture": "textures/botanique_beton/T_livre_botanique_beton_p05.png",
+   "texte": "Pissenlit\nTaraxacum · fissures, pelouses · de mars à novembre\nSa racine pivote et s’enfonce profondément, ce qui le rend presque impossible à arracher en entier.\nSa fleur n’en est pas une : c’est une assemblée d’une centaine de petites fleurs serrées. Elle s’ouvre le matin et se ferme le soir ou quand la pluie menace.\nEnsuite vient la boule blanche. Chaque graine a son parachute, et le vent fait le reste.",
+   "illustration": false
+  },
+  {
+   "numero": 6,
+   "texture": "textures/botanique_beton/T_livre_botanique_beton_p06.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 7,
+   "texture": "textures/botanique_beton/T_livre_botanique_beton_p07.png",
+   "texte": "Cymbalaire des murs\nCymbalaria muralis · vieux murs · d’avril à octobre\nPetites fleurs mauves à gorge jaune, tiges fines qui retombent en rideau.\nSon geste est célèbre chez les botanistes. Tant qu’elle est en fleur, elle se tourne vers la lumière. Une fois fécondée, elle se détourne et pousse ses fruits vers l’ombre, jusque dans les fentes du mur.\nElle plante elle-même ses graines, là où elles auront une chance.",
+   "illustration": false
+  },
+  {
+   "numero": 8,
+   "texture": "textures/botanique_beton/T_livre_botanique_beton_p08.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 9,
+   "texture": "textures/botanique_beton/T_livre_botanique_beton_p09.png",
+   "texte": "Capillaire des murailles\nAsplenium trichomanes · murs à l’ombre · toute l’année\nUne petite fougère à tige brun noir, avec des folioles rondes rangées par paires comme les barreaux d’une échelle.\nElle ne fait ni fleurs ni graines. Retournez doucement une feuille : les petits points bruns du dessous contiennent les spores, une poussière si légère qu’elle voyage avec l’air.",
+   "illustration": false
+  },
+  {
+   "numero": 10,
+   "texture": "textures/botanique_beton/T_livre_botanique_beton_p10.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 11,
+   "texture": "textures/botanique_beton/T_livre_botanique_beton_p11.png",
+   "texte": "Buddleia\nBuddleja davidii · friches, voies ferrées · de juin à octobre\nL’arbre aux papillons. Ses grappes violettes sentent le miel et attirent tout ce qui vole.\nVenu de Chine, il s’est installé le long des rails, où le ballast lui rappelle les éboulis de ses montagnes. Il pousse vite, partout, parfois trop : il est considéré comme envahissant dans plusieurs régions.\nBeau et encombrant. La ville en connaît d’autres.",
+   "illustration": false
+  },
+  {
+   "numero": 12,
+   "texture": "textures/botanique_beton/T_livre_botanique_beton_p12.png",
+   "texte": "Règles de l’herbier\nRegardez, dessinez, photographiez. Cueillez seulement ce qui est très commun, et une seule tige.\nNe mangez rien de ce qui pousse au bord d’une route, même si vous êtes sûr de vous.\nRevenez. La même fissure, chaque mois, pendant un an. C’est le meilleur livre de botanique, et il est gratuit.",
+   "illustration": false
+  }
+ ]
+}

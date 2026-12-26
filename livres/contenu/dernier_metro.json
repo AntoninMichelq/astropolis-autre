@@ -1,0 +1,99 @@
+{
+ "id": "livre_dernier_metro",
+ "titre": "Le dernier métro de 23 h 47",
+ "auteur": "Inès Valmorel",
+ "genre": "Nouvelle",
+ "resume": "Tous les soirs, Sacha monte dans la dernière rame. Ce soir, elle ne s’arrête pas au terminus.",
+ "chapitres": [
+  {
+   "page": 2,
+   "titre": "Quai 2"
+  },
+  {
+   "page": 5,
+   "titre": "Entre deux stations"
+  },
+  {
+   "page": 7,
+   "titre": "La station sans nom"
+  },
+  {
+   "page": 10,
+   "titre": "Retour"
+  }
+ ],
+ "pages": [
+  {
+   "numero": 1,
+   "texture": "textures/dernier_metro/T_livre_dernier_metro_p01.png",
+   "texte": "Le dernier métro de 23 h 47\nInès Valmorel\nNouvelle",
+   "illustration": false
+  },
+  {
+   "numero": 2,
+   "texture": "textures/dernier_metro/T_livre_dernier_metro_p02.png",
+   "texte": "Quai 2\nLe panneau affiche 23 h 45 et le quai sent la pluie chaude. Sacha compte les carreaux du mur d’en face, comme chaque soir. Quarante et un en longueur, douze en hauteur, un seul qui manque.\nIl y a trois autres personnes. Une dame avec un sac de courses plus grand qu’elle. Un livreur endormi contre son casque. Un homme en costume qui tient une plante verte sur ses genoux, avec beaucoup de sérieux.\n« C’est le dernier ? » demande la dame.\n« Celui de 23 h 47 », répond Sacha. « Après, il faut marcher. »",
+   "illustration": false
+  },
+  {
+   "numero": 3,
+   "texture": "textures/dernier_metro/T_livre_dernier_metro_p03.png",
+   "texte": "La rame arrive sans bruit. C’est la première chose bizarre. D’habitude, on l’entend chanter dans le tunnel bien avant de voir ses phares.\nLa deuxième, c’est la lumière. Les vieux néons ont disparu. À leur place, une lueur dorée, douce, comme une cuisine le dimanche.\nLes portes s’ouvrent. Personne ne descend.\nL’homme à la plante monte en premier. Il choisit une place près de la fenêtre et installe le pot à côté de lui, face à la vitre, pour que la plante puisse voir.",
+   "illustration": false
+  },
+  {
+   "numero": 4,
+   "texture": "textures/dernier_metro/T_livre_dernier_metro_p04.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 5,
+   "texture": "textures/dernier_metro/T_livre_dernier_metro_p05.png",
+   "texte": "Entre deux stations\nHalles Basses. Pont des Verriers. Sacha connaît la suite par cœur, sauf que la suite ne vient pas.\nLe tunnel continue. Cinq minutes. Dix. Le livreur se réveille, regarde son téléphone, le secoue, le range.\n« On aurait dû s’arrêter à Miroir », dit-il.\n« Miroir est fermée depuis l’hiver », répond la dame aux courses.\n« Alors on aurait dû passer devant. »\nTout le monde regarde par la fenêtre. Dehors, dans le noir, une petite lampe passe. Puis une autre. Puis des dizaines, posées à intervalles réguliers, comme sur une piste d’atterrissage.",
+   "illustration": false
+  },
+  {
+   "numero": 6,
+   "texture": "textures/dernier_metro/T_livre_dernier_metro_p06.png",
+   "texte": "Le haut-parleur grésille. Une voix toussote, visiblement peu habituée à parler.\n« Mesdames, messieurs, bonsoir. C’est mon dernier service avant la retraite. Trente-six ans que je passe devant cet endroit sans pouvoir m’arrêter. Ce soir, si personne n’y voit d’inconvénient, je m’arrête. »\nSilence dans la rame.\n« Ça prendra un quart d’heure », ajoute la voix. « Je ramène tout le monde ensuite. Promis. »\nLa dame pose son sac. « Moi, j’ai des clémentines », dit-elle. « Si jamais c’est long. »",
+   "illustration": false
+  },
+  {
+   "numero": 7,
+   "texture": "textures/dernier_metro/T_livre_dernier_metro_p07.png",
+   "texte": "La station sans nom\nLes portes s’ouvrent sur un quai que Sacha n’a vu sur aucun plan. Le sol est en pierre claire. Le plafond, très haut, est peint en bleu nuit, avec des étoiles un peu maladroites.\nAu fond, un jardin. Un vrai. Des fougères grandes comme des portes, un citronnier, de la mousse sur les bancs. Un puits de verre descend de la rue et laisse tomber sur tout cela un rond de lune.\n« Ils l’ont construite, puis ils ont changé le tracé », dit le conducteur en descendant de sa cabine. Il a une moustache blanche et des baskets neuves. « Quelqu’un a oublié d’éteindre l’arrosage. »",
+   "illustration": false
+  },
+  {
+   "numero": 8,
+   "texture": "textures/dernier_metro/T_livre_dernier_metro_p08.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 9,
+   "texture": "textures/dernier_metro/T_livre_dernier_metro_p09.png",
+   "texte": "L’homme en costume s’est agenouillé. Il creuse avec ses mains, soigneusement, un trou de la taille d’un bol.\n« Mon appartement donne au nord », explique-t-il sans se retourner. « Elle dépérit. Je cherchais où la mettre. »\nLe livreur l’aide à tasser la terre. La dame distribue les clémentines. On les mange assis sur le bord du quai, les pieds au-dessus des rails, en parlant de choses sans importance : le prix du café, les chats du boulevard, la meilleure façon de dormir debout.\nPersonne ne prend de photo. Sacha y pense, puis non.",
+   "illustration": false
+  },
+  {
+   "numero": 10,
+   "texture": "textures/dernier_metro/T_livre_dernier_metro_p10.png",
+   "texte": "Retour\nÀ minuit et quart, le conducteur regarde sa montre. « Allez », dit-il. Et il reste encore cinq minutes.\nAu retour, la rame s’arrête partout où elle doit. Halles Basses. Pont des Verriers. On se dit bonne nuit comme des gens qui se connaissent.\nSacha descend au terminus. Avant de refermer les portes, le conducteur lui tend quelque chose. Un carreau de céramique blanc, un peu ébréché.\n« Quai 2, troisième rangée », dit-il. « Je l’ai ramassé le jour où il est tombé. Je me suis toujours dit que quelqu’un avait dû remarquer. »",
+   "illustration": false
+  },
+  {
+   "numero": 11,
+   "texture": "textures/dernier_metro/T_livre_dernier_metro_p11.png",
+   "texte": "Le lendemain, Sacha arrive en avance sur le quai. Quarante et un carreaux en longueur, douze en hauteur.\nIl faut un peu de colle, un peu de patience, et choisir le moment où personne ne regarde.\nQuand la rame arrive, on l’entend chanter depuis le fond du tunnel. Les néons sont blancs. La conductrice est nouvelle. Elle fait un petit signe de la main, au cas où.\nSacha s’assoit près de la fenêtre. Entre Pont des Verriers et Miroir, à l’endroit le plus noir du tunnel, une petite lampe passe.\nPuis une autre.\nFin",
+   "illustration": false
+  },
+  {
+   "numero": 12,
+   "texture": "textures/dernier_metro/T_livre_dernier_metro_p12.png",
+   "texte": "Le trajet de ce livre dure à peu près sept stations.\nSi vous le trouvez sur un siège, il est à vous. Laissez-le sur un autre quand vous aurez fini.",
+   "illustration": false
+  }
+ ]
+}

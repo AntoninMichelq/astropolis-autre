@@ -1,0 +1,103 @@
+{
+ "id": "livre_contes_grue",
+ "titre": "Les contes de la grue",
+ "auteur": "Basile Orveau",
+ "genre": "Contes",
+ "resume": "Une vieille grue de chantier voit tout d’en haut. Le soir, elle raconte. Trois histoires.",
+ "chapitres": [
+  {
+   "page": 2,
+   "titre": "Prologue"
+  },
+  {
+   "page": 4,
+   "titre": "L’immeuble qui avait le vertige"
+  },
+  {
+   "page": 7,
+   "titre": "Le marchand d’ombres"
+  },
+  {
+   "page": 9,
+   "titre": "La fenêtre qui restait allumée"
+  },
+  {
+   "page": 11,
+   "titre": "Épilogue"
+  }
+ ],
+ "pages": [
+  {
+   "numero": 1,
+   "texture": "textures/contes_grue/T_livre_contes_grue_p01.png",
+   "texte": "Les contes de la grue\nBasile Orveau\nContes",
+   "illustration": false
+  },
+  {
+   "numero": 2,
+   "texture": "textures/contes_grue/T_livre_contes_grue_p02.png",
+   "texte": "Prologue\nIl y avait au bord du fleuve une grue si vieille que les immeubles l’appelaient grand-mère. Elle en avait construit la moitié, il faut dire.\nLe jour, elle travaillait. Le soir, quand les ouvriers posaient leurs casques, elle laissait pendre son crochet au ras du sol. Les enfants du quartier venaient s’y asseoir, à trois ou quatre, et la grue les berçait un peu.\nPuis, d’une voix de métal et de vent, elle commençait toujours de la même façon :\n« De là-haut, j’ai vu… »",
+   "illustration": false
+  },
+  {
+   "numero": 3,
+   "texture": "textures/contes_grue/T_livre_contes_grue_p03.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 4,
+   "texture": "textures/contes_grue/T_livre_contes_grue_p04.png",
+   "texte": "L’immeuble qui avait le vertige\nDe là-haut, j’ai vu naître un immeuble qui avait peur du vide. Au troisième étage, il tremblait déjà. Au dixième, il ferma toutes ses fenêtres.\n« Je ne regarderai pas », disait-il. « Arrêtez-vous là, c’est très bien. »\nMais les plans disaient vingt étages, et l’on continua. À chaque étage, il fermait les volets un peu plus fort.",
+   "illustration": false
+  },
+  {
+   "numero": 5,
+   "texture": "textures/contes_grue/T_livre_contes_grue_p05.png",
+   "texte": "Un matin, une petite fille emménagea tout en haut. Elle poussa le premier volet, qui grinça.\n« Ne fais pas ça », souffla l’immeuble. « C’est haut. »\n« Je sais », dit la petite fille. « Moi aussi, j’ai peur. On n’a qu’à regarder loin, pas en bas. »\nIls regardèrent loin. Il y avait le fleuve, puis les collines, puis une ligne bleue que l’immeuble n’avait jamais imaginée.\n« Qu’est-ce que c’est ? » demanda-t-il.\n« La mer. »\nLe lendemain, toutes ses fenêtres étaient ouvertes. Elles le sont encore.",
+   "illustration": false
+  },
+  {
+   "numero": 6,
+   "texture": "textures/contes_grue/T_livre_contes_grue_p06.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 7,
+   "texture": "textures/contes_grue/T_livre_contes_grue_p07.png",
+   "texte": "Le marchand d’ombres\nDe là-haut, j’ai vu un été si chaud que le goudron collait aux semelles. Un homme arriva avec une charrette vide.\n« J’achète les ombres dont vous ne vous servez pas », disait-il.\nOn rit beaucoup. On lui vendit l’ombre d’un poteau, celle d’un banc, celle d’un vieux chien qui dormait dessus et n’y tenait pas. Il les roulait comme des tapis et payait bien.",
+   "illustration": false
+  },
+  {
+   "numero": 8,
+   "texture": "textures/contes_grue/T_livre_contes_grue_p08.png",
+   "texte": "Au bout d’une semaine, il n’y avait plus une ombre dans tout le quartier. Le soleil tapait partout à la fois. On chercha le marchand.\nOn le trouva sur la place, la seule qui n’avait jamais eu d’arbre. Il avait cousu toutes les ombres ensemble et tendu cette immense toile fraîche au-dessus des pavés.\n« Séparées, elles ne servaient à personne », dit-il. « Asseyez-vous. »\nTout le quartier s’assit. À l’automne, il rendit à chacun la sienne. Le vieux chien refusa de la reprendre : il avait trouvé mieux, au milieu des gens.",
+   "illustration": false
+  },
+  {
+   "numero": 9,
+   "texture": "textures/contes_grue/T_livre_contes_grue_p09.png",
+   "texte": "La fenêtre qui restait allumée\nDe là-haut, j’ai vu mille nuits, et dans chacune, une fenêtre allumée. La même. Cinquième étage, rideaux jaunes.\nLes autres s’éteignaient l’une après l’autre. Elle, jamais. Les étoiles étaient un peu jalouses.\nUne nuit, la lampe s’éteignit. Le quartier entier se réveilla. On ne savait pas pourquoi. Il manquait quelque chose, comme une dent.",
+   "illustration": false
+  },
+  {
+   "numero": 10,
+   "texture": "textures/contes_grue/T_livre_contes_grue_p10.png",
+   "texte": "On monta frapper. Une très vieille dame ouvrit, confuse.\n« L’ampoule a grillé », dit-elle. « Je la laisse allumée pour mon mari. Il rentrait tard, il se perdait toujours. Il ne rentrera plus, bien sûr. Mais il y en a d’autres qui rentrent tard. »\nLe livreur, l’infirmière et le boulanger se regardèrent. Tous les trois, chaque nuit, avaient tourné au bon endroit grâce aux rideaux jaunes.\nLe lendemain, il y avait devant sa porte quarante-deux ampoules neuves.",
+   "illustration": false
+  },
+  {
+   "numero": 11,
+   "texture": "textures/contes_grue/T_livre_contes_grue_p11.png",
+   "texte": "Épilogue\nUn jour, le dernier chantier du fleuve fut terminé, et l’on vint démonter la grue. Les enfants, qui n’étaient plus des enfants, se mirent devant.\nOn ne la démonta pas. On lui planta des glycines aux pieds. On accrocha une balançoire à son crochet.\nCertains soirs, quand le vent vient de la mer, elle grince un peu. Approchez-vous. Elle commence toujours de la même façon.\nFin",
+   "illustration": false
+  },
+  {
+   "numero": 12,
+   "texture": "textures/contes_grue/T_livre_contes_grue_p12.png",
+   "texte": "",
+   "illustration": true
+  }
+ ]
+}

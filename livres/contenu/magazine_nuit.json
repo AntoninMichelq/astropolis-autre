@@ -1,0 +1,111 @@
+{
+ "id": "livre_magazine_nuit",
+ "titre": "NUIT",
+ "auteur": "Numéro 12, hiver",
+ "genre": "Magazine",
+ "resume": "Le magazine de ceux qui vivent après 22 h : néons, vestes chaudes et cafés ouverts tard.",
+ "chapitres": [
+  {
+   "page": 2,
+   "titre": "L’édito"
+  },
+  {
+   "page": 4,
+   "titre": "Celle qui rallume la ville"
+  },
+  {
+   "page": 5,
+   "titre": "Cinq couches contre le froid"
+  },
+  {
+   "page": 7,
+   "titre": "Crédits illimités"
+  },
+  {
+   "page": 8,
+   "titre": "Ouvert tard"
+  },
+  {
+   "page": 9,
+   "titre": "Horoscope des lève-tard"
+  },
+  {
+   "page": 11,
+   "titre": "La dernière question"
+  }
+ ],
+ "pages": [
+  {
+   "numero": 1,
+   "texture": "textures/magazine_nuit/T_livre_magazine_nuit_p01.png",
+   "texte": "NUIT\nNuméro 12, hiver\nMagazine",
+   "illustration": false
+  },
+  {
+   "numero": 2,
+   "texture": "textures/magazine_nuit/T_livre_magazine_nuit_p02.png",
+   "texte": "L’édito\nLa nuit n’est pas l’envers du jour. C’est une autre ville, posée au même endroit.\nDans ce numéro, nous avons suivi les gens qui l’habitent. Une réparatrice de néons. Un vendeur de vestes qui n’ouvre qu’à 22 h. Une bande de joueurs qui refait le monde devant une borne d’arcade.\nIls ne se connaissent pas. Ils se croisent pourtant tous les soirs, au même feu rouge, sous la même enseigne.\nBonne lecture, et couvrez-vous.\nLa rédaction",
+   "illustration": false
+  },
+  {
+   "numero": 3,
+   "texture": "textures/magazine_nuit/T_livre_magazine_nuit_p03.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 4,
+   "texture": "textures/magazine_nuit/T_livre_magazine_nuit_p04.png",
+   "texte": "Celle qui rallume la ville\nMado répare des néons depuis vingt ans. Elle travaille à l’oreille.\n« Un néon malade, ça grésille avant de clignoter. » Elle penche la tête, écoute l’enseigne d’un hôtel, dévisse une plaque.\nDans sa camionnette, des tubes rangés par couleur. Le rose est le plus demandé. Le bleu, le plus fragile. Le vert ? « Les pharmacies et les gens bizarres. »\nIl en reste moins chaque année. Elle hausse les épaules : « Quand il n’y en aura plus qu’un, je viendrai le voir tous les soirs. »",
+   "illustration": false
+  },
+  {
+   "numero": 5,
+   "texture": "textures/magazine_nuit/T_livre_magazine_nuit_p05.png",
+   "texte": "Cinq couches contre le froid\nLe guide d’hiver, testé sur un quai en plein vent.\n1. La fine. Un tee-shirt technique, près du corps.\n2. La douce. Un sweat à capuche. La capuche compte double.\n3. La sérieuse. Une doudoune courte, sans manches si vous bougez.\n4. La fière. Le grand manteau. Celui qui flotte quand on tourne au coin de la rue.\n5. La secrète. Des chaussettes en laine. Personne ne les voit, tout le monde les envie.",
+   "illustration": false
+  },
+  {
+   "numero": 6,
+   "texture": "textures/magazine_nuit/T_livre_magazine_nuit_p06.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 7,
+   "texture": "textures/magazine_nuit/T_livre_magazine_nuit_p07.png",
+   "texte": "Crédits illimités\nAu sous-sol de l’arcade, la même partie dure depuis trois hivers.\nLe jeu s’appelle Comète 9. Personne n’a jamais vu la fin. Le record est tenu par trois lettres, LIO, et personne ne connaît de Lio.\nChaque vendredi, ils sont six à se relayer sur la même pièce. « On a une règle : interdiction de regarder la solution. De toute façon, il n’y en a pas. »\nÀ 2 h du matin, niveau 41. Jamais atteint. Tout le monde retient son souffle. Panne de courant.\nIls reviennent vendredi.",
+   "illustration": false
+  },
+  {
+   "numero": 8,
+   "texture": "textures/magazine_nuit/T_livre_magazine_nuit_p08.png",
+   "texte": "Ouvert tard\nQuatre adresses pour après.\nLe Comptoir de Tomo. Huit tabourets, un bouillon, zéro musique. Jusqu’à 5 h.\nLavomatic Lune. Les machines du fond sont les plus chaudes. Toute la nuit.\nDisques Ferrand. On écoute au casque, on repart rarement les mains vides. Jusqu’à 1 h.\nLe kiosque du pont. Café, fleurs et presse. Pratique pour se faire pardonner. Dès 4 h.",
+   "illustration": false
+  },
+  {
+   "numero": 9,
+   "texture": "textures/magazine_nuit/T_livre_magazine_nuit_p09.png",
+   "texte": "Horoscope des lève-tard\nJanvier, février. Un ascenseur en panne vous rendra service.\nMars, avril. Répondez au message. Oui, celui-là.\nMai, juin. Votre écharpe est chez quelqu’un qui pense à vous.\nJuillet, août. Couchez-vous. Sérieusement.\nSeptembre, octobre. Une rencontre sous un abribus.\nNovembre, décembre. Tout le monde vous attend, prenez votre temps.",
+   "illustration": false
+  },
+  {
+   "numero": 10,
+   "texture": "textures/magazine_nuit/T_livre_magazine_nuit_p10.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 11,
+   "texture": "textures/magazine_nuit/T_livre_magazine_nuit_p11.png",
+   "texte": "La dernière question\nNous l’avons posée à vingt inconnus, entre minuit et l’aube : pourquoi êtes-vous encore debout ?\n« Mon fils vient de naître. »\n« J’ai fini mon roman. »\n« Je n’ai pas fini mon roman. »\n« J’ai raté le dernier métro, et puis finalement non. »\n« Je travaille. »\n« Il neige, vous avez vu ? »\n« Je vous retourne la question. »",
+   "illustration": false
+  },
+  {
+   "numero": 12,
+   "texture": "textures/magazine_nuit/T_livre_magazine_nuit_p12.png",
+   "texte": "NUIT est imprimé entre minuit et six heures.\nProchain numéro au printemps : les fenêtres allumées.",
+   "illustration": false
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "id": "livre_ramen_minuit",
+ "titre": "Ramen de minuit",
+ "auteur": "Chef Tomo Arrighi",
+ "genre": "Cuisine",
+ "resume": "Le carnet d’un comptoir de huit places : bouillons, nouilles, œufs marinés et petites heures.",
+ "chapitres": [
+  {
+   "page": 2,
+   "titre": "Huit tabourets"
+  },
+  {
+   "page": 4,
+   "titre": "Le bouillon clair"
+  },
+  {
+   "page": 5,
+   "titre": "La sauce de base"
+  },
+  {
+   "page": 6,
+   "titre": "L’œuf de 6 min 30"
+  },
+  {
+   "page": 7,
+   "titre": "Shoyu de minuit"
+  },
+  {
+   "page": 9,
+   "titre": "Miso du chantier"
+  },
+  {
+   "page": 10,
+   "titre": "Le bol vert"
+  },
+  {
+   "page": 11,
+   "titre": "Petites heures"
+  }
+ ],
+ "pages": [
+  {
+   "numero": 1,
+   "texture": "textures/ramen_minuit/T_livre_ramen_minuit_p01.png",
+   "texte": "Ramen de minuit\nChef Tomo Arrighi\nCuisine",
+   "illustration": false
+  },
+  {
+   "numero": 2,
+   "texture": "textures/ramen_minuit/T_livre_ramen_minuit_p02.png",
+   "texte": "Huit tabourets\nMon comptoir a huit tabourets et une seule casserole vraiment grande. J’ouvre quand les autres ferment.\nÀ minuit, on ne cuisine pas pour impressionner. On cuisine pour des gens qui ont froid, qui sortent du travail ou qui n’ont pas envie de rentrer tout de suite.\nLes recettes de ce livre sont pour deux bols. Elles se font dans une petite cuisine, avec un couteau, une planche et un peu d’avance.\nUn conseil avant de commencer : chauffez les bols. Tout le reste se rattrape.",
+   "illustration": false
+  },
+  {
+   "numero": 3,
+   "texture": "textures/ramen_minuit/T_livre_ramen_minuit_p03.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 4,
+   "texture": "textures/ramen_minuit/T_livre_ramen_minuit_p04.png",
+   "texte": "Le bouillon clair\nPour 1 litre · 3 heures, dont 10 minutes de travail\n• 800 g d’ailes de poulet\n• 1 oignon coupé en deux\n• 4 tranches de gingembre\n• 2 gousses d’ail écrasées\n• 1 morceau d’algue kombu\n• Couvrez le poulet d’eau froide. Portez à frémissement et retirez l’écume.\n• Ajoutez l’oignon, le gingembre et l’ail.\n• Laissez frémir 2 h 30, sans jamais bouillir.\n• Coupez le feu, plongez le kombu 20 minutes, puis filtrez.",
+   "illustration": false
+  },
+  {
+   "numero": 5,
+   "texture": "textures/ramen_minuit/T_livre_ramen_minuit_p05.png",
+   "texte": "La sauce de base\nPour 6 bols · 10 minutes\n• 15 cl de sauce soja\n• 5 cl de mirin\n• 1 cuillère à café de sucre\n• 1 morceau de kombu\nFaites frémir le tout cinq minutes, puis laissez refroidir avec l’algue dedans.\nComptez deux cuillères à soupe au fond de chaque bol, avant le bouillon. C’est la sauce qui sale, pas la casserole. Goûtez toujours le mélange, jamais les deux séparément.",
+   "illustration": false
+  },
+  {
+   "numero": 6,
+   "texture": "textures/ramen_minuit/T_livre_ramen_minuit_p06.png",
+   "texte": "L’œuf de 6 min 30\nPour 4 œufs · à préparer la veille\n• Sortez les œufs du froid une demi-heure avant.\n• Plongez-les dans l’eau bouillante. Six minutes et trente secondes, pas une de plus.\n• Refroidissez-les cinq minutes dans de l’eau glacée, puis écalez-les.\n• Couvrez-les d’un mélange moitié soja, moitié eau, avec une cuillère de sucre.\n• Une nuit au frais. Mangez-les dans les deux jours.\nLe jaune doit couler comme du miel épais. S’il est dur, faites un sandwich et recommencez.",
+   "illustration": false
+  },
+  {
+   "numero": 7,
+   "texture": "textures/ramen_minuit/T_livre_ramen_minuit_p07.png",
+   "texte": "Shoyu de minuit\n2 bols · 15 minutes si tout est prêt\n• 70 cl de bouillon clair\n• 4 cuillères à soupe de sauce de base\n• 250 g de nouilles fraîches\n• 2 œufs marinés\n• 1 oignon vert, 1 feuille de nori\n• quelques gouttes d’huile de sésame\nBols chauds, sauce, bouillon brûlant. Nouilles cuites une minute de moins que sur le paquet, bien égouttées. Puis l’œuf, l’oignon, le nori. Servez tout de suite : un ramen n’attend personne.",
+   "illustration": false
+  },
+  {
+   "numero": 8,
+   "texture": "textures/ramen_minuit/T_livre_ramen_minuit_p08.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 9,
+   "texture": "textures/ramen_minuit/T_livre_ramen_minuit_p09.png",
+   "texte": "Miso du chantier\n2 bols · 20 minutes\n• 70 cl de bouillon\n• 3 cuillères à soupe de miso rouge\n• 150 g de maïs, 100 g de pousses de soja\n• 20 g de beurre\n• 1 gousse d’ail, un peu de piment\n• Faites dorer l’ail et le maïs dans la moitié du beurre.\n• Ajoutez les pousses, une minute, à feu vif.\n• Délayez le miso hors du feu dans une louche de bouillon.\n• Versez sur les nouilles, terminez avec le reste du beurre.",
+   "illustration": false
+  },
+  {
+   "numero": 10,
+   "texture": "textures/ramen_minuit/T_livre_ramen_minuit_p10.png",
+   "texte": "Le bol vert\n2 bols · 25 minutes · sans viande\n• 4 champignons shiitaké séchés\n• 1 morceau de kombu\n• 1 petit chou chinois\n• 200 g de tofu ferme\n• 4 cuillères à soupe de sauce de base\n• Trempez les champignons et l’algue la veille dans 80 cl d’eau. C’est votre bouillon.\n• Faites dorer le tofu en dés sans y toucher pendant quatre minutes.\n• Pochez le chou une minute.\n• Montez le bol comme un shoyu.",
+   "illustration": false
+  },
+  {
+   "numero": 11,
+   "texture": "textures/ramen_minuit/T_livre_ramen_minuit_p11.png",
+   "texte": "Petites heures\nÀ deux heures du matin, une infirmière commande toujours la même chose et mange en silence. Le jour où elle a parlé, c’était pour dire que le bouillon était meilleur que la veille. Il était identique. C’est elle qui allait mieux.\nÀ trois heures, les taxis. À quatre, les boulangers, qui critiquent mon pain et ont raison.\nÀ cinq heures, je lave la grande casserole. C’est mon moment préféré. La rue est bleue, et il reste toujours un bol pour moi.",
+   "illustration": false
+  },
+  {
+   "numero": 12,
+   "texture": "textures/ramen_minuit/T_livre_ramen_minuit_p12.png",
+   "texte": "Merci à toutes les personnes qui se sont assises au comptoir.\nLe neuvième tabouret est pour vous.",
+   "illustration": false
+  }
+ ]
+}

@@ -6,6 +6,8 @@
 - `corps/` : les deux corps à habiller. Ils créent les squelettes.
 - `habits/<catégorie>/<femme ou homme>/` : un FBX par habit.
 - `meubles/<lieu>/` : `SM_` pour le meuble fixe, `SK_` pour la version avec des parties mobiles.
+- `exterieur/<famille>/` : mobilier urbain, signalisation, éclairage, voirie, etc., rangés comme les meubles.
+- `livres/` : 12 livres animés, avec leur mode d'emploi [livres/LISEZMOI.md](livres/LISEZMOI.md).
 - `marques/` : logos des marques fictives.
 - `personnages/`, `textures/`, `outils/` : personnages complets, textures d'origine et add-on Blender.
 

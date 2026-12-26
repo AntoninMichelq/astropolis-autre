@@ -1,0 +1,103 @@
+{
+ "id": "livre_atlas_lignes",
+ "titre": "Atlas des lignes",
+ "auteur": "Bureau des tracés",
+ "genre": "Atlas",
+ "resume": "Les quatre lignes du métro, leurs stations et ce que les plans ne disent pas.",
+ "chapitres": [
+  {
+   "page": 2,
+   "titre": "Lire un plan de métro"
+  },
+  {
+   "page": 4,
+   "titre": "Ligne 1, la Rouge"
+  },
+  {
+   "page": 6,
+   "titre": "Ligne 2, la Turquoise"
+  },
+  {
+   "page": 8,
+   "titre": "Ligne 3, la Jaune"
+  },
+  {
+   "page": 10,
+   "titre": "Ligne 4, la Violette"
+  }
+ ],
+ "pages": [
+  {
+   "numero": 1,
+   "texture": "textures/atlas_lignes/T_livre_atlas_lignes_p01.png",
+   "texte": "Atlas des lignes\nBureau des tracés\nAtlas",
+   "illustration": false
+  },
+  {
+   "numero": 2,
+   "texture": "textures/atlas_lignes/T_livre_atlas_lignes_p02.png",
+   "texte": "Lire un plan de métro\nUn plan de métro ment, et c’est pour cela qu’il est utile. Il redresse les courbes, égalise les distances et oublie les collines. Il ne montre pas la ville : il montre comment la traverser.\nDans cet atlas, chaque ligne a sa double page. À gauche, son histoire. À droite, son tracé.\nUn petit point : une station.\nUn rond cerclé : une correspondance.",
+   "illustration": false
+  },
+  {
+   "numero": 3,
+   "texture": "textures/atlas_lignes/T_livre_atlas_lignes_p03.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 4,
+   "texture": "textures/atlas_lignes/T_livre_atlas_lignes_p04.png",
+   "texte": "Ligne 1, la Rouge\n11 stations · 24 minutes · 1re ligne ouverte\nElle relie le port aux collines. On l’a creusée à ciel ouvert, une rue après l’autre, et les anciens se souviennent encore du bruit.\nÀ l’heure de pointe, une rame passe toutes les 90 secondes. La station Halles est la plus profonde : prévoyez trois escaliers mécaniques et un peu de patience.",
+   "illustration": false
+  },
+  {
+   "numero": 5,
+   "texture": "textures/atlas_lignes/T_livre_atlas_lignes_p05.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 6,
+   "texture": "textures/atlas_lignes/T_livre_atlas_lignes_p06.png",
+   "texte": "Ligne 2, la Turquoise\n9 stations · 19 minutes · presque toute aérienne\nC’est la ligne des touristes et des rêveurs. Elle passe au niveau du troisième étage, assez près des fenêtres pour deviner les repas.\nAsseyez-vous côté mer entre Quai Neuf et Grand Large. À 18 h, en automne, le soleil traverse toute la rame.",
+   "illustration": false
+  },
+  {
+   "numero": 7,
+   "texture": "textures/atlas_lignes/T_livre_atlas_lignes_p07.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 8,
+   "texture": "textures/atlas_lignes/T_livre_atlas_lignes_p08.png",
+   "texte": "Ligne 3, la Jaune\n10 stations · 27 minutes · ligne en boucle\nElle ne va nulle part, et c’est son charme : elle tourne. On ne peut pas la rater, seulement la prendre dans le mauvais sens et arriver un peu plus tard.\nLes étudiants y révisent en hiver. Un tour complet, un chapitre.",
+   "illustration": false
+  },
+  {
+   "numero": 9,
+   "texture": "textures/atlas_lignes/T_livre_atlas_lignes_p09.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 10,
+   "texture": "textures/atlas_lignes/T_livre_atlas_lignes_p10.png",
+   "texte": "Ligne 4, la Violette\n8 stations · 15 minutes · sans conducteur\nLa plus récente. Ses rames sont silencieuses et ses portes, ponctuelles. Asseyez-vous tout à l’avant : la vitre donne sur le tunnel, et on se prend pour quelqu’un qui conduit.\nUne neuvième station existe sur les premiers plans. Elle a disparu des suivants, sans explication.",
+   "illustration": false
+  },
+  {
+   "numero": 11,
+   "texture": "textures/atlas_lignes/T_livre_atlas_lignes_p11.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 12,
+   "texture": "textures/atlas_lignes/T_livre_atlas_lignes_p12.png",
+   "texte": "Les temps de trajet sont donnés à titre indicatif.\nLes rêveries, elles, sont comprises dans le billet.",
+   "illustration": false
+  }
+ ]
+}

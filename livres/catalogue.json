@@ -1,0 +1,1826 @@
+{
+ "version": 1,
+ "unite": "cm",
+ "images_par_seconde": 30,
+ "note": "Animations par paires : mélanger _Debut et _Fin selon l'avancement (numéro d'écran / 6). Écrans : [page de gauche, page de droite], 0 = garde.",
+ "livres": [
+  {
+   "id": "livre_dernier_metro",
+   "nom": "Le dernier métro de 23 h 47",
+   "type": "livre",
+   "titre": "Le dernier métro de 23 h 47",
+   "auteur": "Inès Valmorel",
+   "genre": "Nouvelle",
+   "resume": "Tous les soirs, Sacha monte dans la dernière rame. Ce soir, elle ne s’arrête pas au terminus.",
+   "reliure": "broche",
+   "page_cm": [
+    11,
+    18
+   ],
+   "dimensions": [
+    11.1,
+    18.0,
+    1.6
+   ],
+   "triangles": 1300,
+   "pose": "table",
+   "fbx": "fbx/SM_livre_dernier_metro.fbx",
+   "fbx_anime": "fbx/SK_livre_dernier_metro.fbx",
+   "glb": "glb/livre_dernier_metro.glb",
+   "vignette": "vignettes/livre_dernier_metro.webp",
+   "animations": [
+    {
+     "nom": "Ouvrir_Debut",
+     "fbx": "fbx/A_livre_dernier_metro_Ouvrir_Debut.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Ouvrir_Fin",
+     "fbx": "fbx/A_livre_dernier_metro_Ouvrir_Fin.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Lecture_Debut",
+     "fbx": "fbx/A_livre_dernier_metro_Lecture_Debut.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "Lecture_Fin",
+     "fbx": "fbx/A_livre_dernier_metro_Lecture_Fin.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "PageSuivante_Debut",
+     "fbx": "fbx/A_livre_dernier_metro_PageSuivante_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PageSuivante_Fin",
+     "fbx": "fbx/A_livre_dernier_metro_PageSuivante_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Debut",
+     "fbx": "fbx/A_livre_dernier_metro_PagePrecedente_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Fin",
+     "fbx": "fbx/A_livre_dernier_metro_PagePrecedente_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Debut",
+     "fbx": "fbx/A_livre_dernier_metro_Fermer_Debut.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Fin",
+     "fbx": "fbx/A_livre_dernier_metro_Fermer_Fin.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    }
+   ],
+   "matieres": {
+    "couverture": "textures/dernier_metro/T_livre_dernier_metro_couverture.png",
+    "garde": "textures/dernier_metro/T_livre_dernier_metro_garde.png",
+    "tranche": "textures/dernier_metro/T_livre_dernier_metro_tranche.png",
+    "page_gauche": "textures/dernier_metro/T_livre_dernier_metro_garde_page.png",
+    "page_droite": "textures/dernier_metro/T_livre_dernier_metro_p01.png",
+    "feuille_recto": "textures/dernier_metro/T_livre_dernier_metro_p01.png",
+    "feuille_verso": "textures/dernier_metro/T_livre_dernier_metro_p02.png"
+   },
+   "contenu": "contenu/dernier_metro.json",
+   "textures_pages": [
+    "textures/dernier_metro/T_livre_dernier_metro_p01.png",
+    "textures/dernier_metro/T_livre_dernier_metro_p02.png",
+    "textures/dernier_metro/T_livre_dernier_metro_p03.png",
+    "textures/dernier_metro/T_livre_dernier_metro_p04.png",
+    "textures/dernier_metro/T_livre_dernier_metro_p05.png",
+    "textures/dernier_metro/T_livre_dernier_metro_p06.png",
+    "textures/dernier_metro/T_livre_dernier_metro_p07.png",
+    "textures/dernier_metro/T_livre_dernier_metro_p08.png",
+    "textures/dernier_metro/T_livre_dernier_metro_p09.png",
+    "textures/dernier_metro/T_livre_dernier_metro_p10.png",
+    "textures/dernier_metro/T_livre_dernier_metro_p11.png",
+    "textures/dernier_metro/T_livre_dernier_metro_p12.png"
+   ],
+   "ecrans": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "livre_guide_toits",
+   "nom": "Le guide des toits",
+   "type": "livre",
+   "titre": "Le guide des toits",
+   "auteur": "Collectif Vertige",
+   "genre": "Guide de la ville",
+   "resume": "Huit terrasses, passerelles et jardins suspendus à voir au moins une fois, et comment s’y tenir.",
+   "reliure": "relie",
+   "page_cm": [
+    15,
+    17
+   ],
+   "dimensions": [
+    15.6,
+    17.6,
+    1.8
+   ],
+   "triangles": 1376,
+   "pose": "table",
+   "fbx": "fbx/SM_livre_guide_toits.fbx",
+   "fbx_anime": "fbx/SK_livre_guide_toits.fbx",
+   "glb": "glb/livre_guide_toits.glb",
+   "vignette": "vignettes/livre_guide_toits.webp",
+   "animations": [
+    {
+     "nom": "Ouvrir_Debut",
+     "fbx": "fbx/A_livre_guide_toits_Ouvrir_Debut.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Ouvrir_Fin",
+     "fbx": "fbx/A_livre_guide_toits_Ouvrir_Fin.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Lecture_Debut",
+     "fbx": "fbx/A_livre_guide_toits_Lecture_Debut.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "Lecture_Fin",
+     "fbx": "fbx/A_livre_guide_toits_Lecture_Fin.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "PageSuivante_Debut",
+     "fbx": "fbx/A_livre_guide_toits_PageSuivante_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PageSuivante_Fin",
+     "fbx": "fbx/A_livre_guide_toits_PageSuivante_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Debut",
+     "fbx": "fbx/A_livre_guide_toits_PagePrecedente_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Fin",
+     "fbx": "fbx/A_livre_guide_toits_PagePrecedente_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Debut",
+     "fbx": "fbx/A_livre_guide_toits_Fermer_Debut.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Fin",
+     "fbx": "fbx/A_livre_guide_toits_Fermer_Fin.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    }
+   ],
+   "matieres": {
+    "couverture": "textures/guide_toits/T_livre_guide_toits_couverture.png",
+    "garde": "textures/guide_toits/T_livre_guide_toits_garde.png",
+    "tranche": "textures/guide_toits/T_livre_guide_toits_tranche.png",
+    "page_gauche": "textures/guide_toits/T_livre_guide_toits_garde_page.png",
+    "page_droite": "textures/guide_toits/T_livre_guide_toits_p01.png",
+    "feuille_recto": "textures/guide_toits/T_livre_guide_toits_p01.png",
+    "feuille_verso": "textures/guide_toits/T_livre_guide_toits_p02.png",
+    "signet": "#ff6a3d"
+   },
+   "contenu": "contenu/guide_toits.json",
+   "textures_pages": [
+    "textures/guide_toits/T_livre_guide_toits_p01.png",
+    "textures/guide_toits/T_livre_guide_toits_p02.png",
+    "textures/guide_toits/T_livre_guide_toits_p03.png",
+    "textures/guide_toits/T_livre_guide_toits_p04.png",
+    "textures/guide_toits/T_livre_guide_toits_p05.png",
+    "textures/guide_toits/T_livre_guide_toits_p06.png",
+    "textures/guide_toits/T_livre_guide_toits_p07.png",
+    "textures/guide_toits/T_livre_guide_toits_p08.png",
+    "textures/guide_toits/T_livre_guide_toits_p09.png",
+    "textures/guide_toits/T_livre_guide_toits_p10.png",
+    "textures/guide_toits/T_livre_guide_toits_p11.png",
+    "textures/guide_toits/T_livre_guide_toits_p12.png"
+   ],
+   "ecrans": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "livre_ramen_minuit",
+   "nom": "Ramen de minuit",
+   "type": "livre",
+   "titre": "Ramen de minuit",
+   "auteur": "Chef Tomo Arrighi",
+   "genre": "Cuisine",
+   "resume": "Le carnet d’un comptoir de huit places : bouillons, nouilles, œufs marinés et petites heures.",
+   "reliure": "relie",
+   "page_cm": [
+    18,
+    23
+   ],
+   "dimensions": [
+    18.6,
+    23.6,
+    2.2
+   ],
+   "triangles": 1364,
+   "pose": "table",
+   "fbx": "fbx/SM_livre_ramen_minuit.fbx",
+   "fbx_anime": "fbx/SK_livre_ramen_minuit.fbx",
+   "glb": "glb/livre_ramen_minuit.glb",
+   "vignette": "vignettes/livre_ramen_minuit.webp",
+   "animations": [
+    {
+     "nom": "Ouvrir_Debut",
+     "fbx": "fbx/A_livre_ramen_minuit_Ouvrir_Debut.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Ouvrir_Fin",
+     "fbx": "fbx/A_livre_ramen_minuit_Ouvrir_Fin.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Lecture_Debut",
+     "fbx": "fbx/A_livre_ramen_minuit_Lecture_Debut.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "Lecture_Fin",
+     "fbx": "fbx/A_livre_ramen_minuit_Lecture_Fin.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "PageSuivante_Debut",
+     "fbx": "fbx/A_livre_ramen_minuit_PageSuivante_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PageSuivante_Fin",
+     "fbx": "fbx/A_livre_ramen_minuit_PageSuivante_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Debut",
+     "fbx": "fbx/A_livre_ramen_minuit_PagePrecedente_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Fin",
+     "fbx": "fbx/A_livre_ramen_minuit_PagePrecedente_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Debut",
+     "fbx": "fbx/A_livre_ramen_minuit_Fermer_Debut.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Fin",
+     "fbx": "fbx/A_livre_ramen_minuit_Fermer_Fin.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    }
+   ],
+   "matieres": {
+    "couverture": "textures/ramen_minuit/T_livre_ramen_minuit_couverture.png",
+    "garde": "textures/ramen_minuit/T_livre_ramen_minuit_garde.png",
+    "tranche": "textures/ramen_minuit/T_livre_ramen_minuit_tranche.png",
+    "page_gauche": "textures/ramen_minuit/T_livre_ramen_minuit_garde_page.png",
+    "page_droite": "textures/ramen_minuit/T_livre_ramen_minuit_p01.png",
+    "feuille_recto": "textures/ramen_minuit/T_livre_ramen_minuit_p01.png",
+    "feuille_verso": "textures/ramen_minuit/T_livre_ramen_minuit_p02.png"
+   },
+   "contenu": "contenu/ramen_minuit.json",
+   "textures_pages": [
+    "textures/ramen_minuit/T_livre_ramen_minuit_p01.png",
+    "textures/ramen_minuit/T_livre_ramen_minuit_p02.png",
+    "textures/ramen_minuit/T_livre_ramen_minuit_p03.png",
+    "textures/ramen_minuit/T_livre_ramen_minuit_p04.png",
+    "textures/ramen_minuit/T_livre_ramen_minuit_p05.png",
+    "textures/ramen_minuit/T_livre_ramen_minuit_p06.png",
+    "textures/ramen_minuit/T_livre_ramen_minuit_p07.png",
+    "textures/ramen_minuit/T_livre_ramen_minuit_p08.png",
+    "textures/ramen_minuit/T_livre_ramen_minuit_p09.png",
+    "textures/ramen_minuit/T_livre_ramen_minuit_p10.png",
+    "textures/ramen_minuit/T_livre_ramen_minuit_p11.png",
+    "textures/ramen_minuit/T_livre_ramen_minuit_p12.png"
+   ],
+   "ecrans": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "livre_carnet_nell",
+   "nom": "Carnet de Nell",
+   "type": "livre",
+   "titre": "Carnet de Nell",
+   "auteur": "Nell",
+   "genre": "Carnet intime",
+   "resume": "Un carnet perdu au dépôt : des croquis, des listes et la carte d’un passage que personne n’utilise.",
+   "reliure": "cuir",
+   "page_cm": [
+    13,
+    20
+   ],
+   "dimensions": [
+    13.3,
+    20.3,
+    1.7
+   ],
+   "triangles": 1312,
+   "pose": "table",
+   "fbx": "fbx/SM_livre_carnet_nell.fbx",
+   "fbx_anime": "fbx/SK_livre_carnet_nell.fbx",
+   "glb": "glb/livre_carnet_nell.glb",
+   "vignette": "vignettes/livre_carnet_nell.webp",
+   "animations": [
+    {
+     "nom": "Ouvrir_Debut",
+     "fbx": "fbx/A_livre_carnet_nell_Ouvrir_Debut.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Ouvrir_Fin",
+     "fbx": "fbx/A_livre_carnet_nell_Ouvrir_Fin.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Lecture_Debut",
+     "fbx": "fbx/A_livre_carnet_nell_Lecture_Debut.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "Lecture_Fin",
+     "fbx": "fbx/A_livre_carnet_nell_Lecture_Fin.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "PageSuivante_Debut",
+     "fbx": "fbx/A_livre_carnet_nell_PageSuivante_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PageSuivante_Fin",
+     "fbx": "fbx/A_livre_carnet_nell_PageSuivante_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Debut",
+     "fbx": "fbx/A_livre_carnet_nell_PagePrecedente_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Fin",
+     "fbx": "fbx/A_livre_carnet_nell_PagePrecedente_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Debut",
+     "fbx": "fbx/A_livre_carnet_nell_Fermer_Debut.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Fin",
+     "fbx": "fbx/A_livre_carnet_nell_Fermer_Fin.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    }
+   ],
+   "matieres": {
+    "couverture": "textures/carnet_nell/T_livre_carnet_nell_couverture.png",
+    "garde": "textures/carnet_nell/T_livre_carnet_nell_garde.png",
+    "tranche": "textures/carnet_nell/T_livre_carnet_nell_tranche.png",
+    "page_gauche": "textures/carnet_nell/T_livre_carnet_nell_garde_page.png",
+    "page_droite": "textures/carnet_nell/T_livre_carnet_nell_p01.png",
+    "feuille_recto": "textures/carnet_nell/T_livre_carnet_nell_p01.png",
+    "feuille_verso": "textures/carnet_nell/T_livre_carnet_nell_p02.png",
+    "signet": "#8c2f39"
+   },
+   "contenu": "contenu/carnet_nell.json",
+   "textures_pages": [
+    "textures/carnet_nell/T_livre_carnet_nell_p01.png",
+    "textures/carnet_nell/T_livre_carnet_nell_p02.png",
+    "textures/carnet_nell/T_livre_carnet_nell_p03.png",
+    "textures/carnet_nell/T_livre_carnet_nell_p04.png",
+    "textures/carnet_nell/T_livre_carnet_nell_p05.png",
+    "textures/carnet_nell/T_livre_carnet_nell_p06.png",
+    "textures/carnet_nell/T_livre_carnet_nell_p07.png",
+    "textures/carnet_nell/T_livre_carnet_nell_p08.png",
+    "textures/carnet_nell/T_livre_carnet_nell_p09.png",
+    "textures/carnet_nell/T_livre_carnet_nell_p10.png",
+    "textures/carnet_nell/T_livre_carnet_nell_p11.png",
+    "textures/carnet_nell/T_livre_carnet_nell_p12.png"
+   ],
+   "ecrans": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "livre_atlas_lignes",
+   "nom": "Atlas des lignes",
+   "type": "livre",
+   "titre": "Atlas des lignes",
+   "auteur": "Bureau des tracés",
+   "genre": "Atlas",
+   "resume": "Les quatre lignes du métro, leurs stations et ce que les plans ne disent pas.",
+   "reliure": "relie",
+   "page_cm": [
+    25,
+    19
+   ],
+   "dimensions": [
+    25.6,
+    19.6,
+    1.7
+   ],
+   "triangles": 1364,
+   "pose": "table",
+   "fbx": "fbx/SM_livre_atlas_lignes.fbx",
+   "fbx_anime": "fbx/SK_livre_atlas_lignes.fbx",
+   "glb": "glb/livre_atlas_lignes.glb",
+   "vignette": "vignettes/livre_atlas_lignes.webp",
+   "animations": [
+    {
+     "nom": "Ouvrir_Debut",
+     "fbx": "fbx/A_livre_atlas_lignes_Ouvrir_Debut.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Ouvrir_Fin",
+     "fbx": "fbx/A_livre_atlas_lignes_Ouvrir_Fin.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Lecture_Debut",
+     "fbx": "fbx/A_livre_atlas_lignes_Lecture_Debut.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "Lecture_Fin",
+     "fbx": "fbx/A_livre_atlas_lignes_Lecture_Fin.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "PageSuivante_Debut",
+     "fbx": "fbx/A_livre_atlas_lignes_PageSuivante_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PageSuivante_Fin",
+     "fbx": "fbx/A_livre_atlas_lignes_PageSuivante_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Debut",
+     "fbx": "fbx/A_livre_atlas_lignes_PagePrecedente_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Fin",
+     "fbx": "fbx/A_livre_atlas_lignes_PagePrecedente_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Debut",
+     "fbx": "fbx/A_livre_atlas_lignes_Fermer_Debut.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Fin",
+     "fbx": "fbx/A_livre_atlas_lignes_Fermer_Fin.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    }
+   ],
+   "matieres": {
+    "couverture": "textures/atlas_lignes/T_livre_atlas_lignes_couverture.png",
+    "garde": "textures/atlas_lignes/T_livre_atlas_lignes_garde.png",
+    "tranche": "textures/atlas_lignes/T_livre_atlas_lignes_tranche.png",
+    "page_gauche": "textures/atlas_lignes/T_livre_atlas_lignes_garde_page.png",
+    "page_droite": "textures/atlas_lignes/T_livre_atlas_lignes_p01.png",
+    "feuille_recto": "textures/atlas_lignes/T_livre_atlas_lignes_p01.png",
+    "feuille_verso": "textures/atlas_lignes/T_livre_atlas_lignes_p02.png"
+   },
+   "contenu": "contenu/atlas_lignes.json",
+   "textures_pages": [
+    "textures/atlas_lignes/T_livre_atlas_lignes_p01.png",
+    "textures/atlas_lignes/T_livre_atlas_lignes_p02.png",
+    "textures/atlas_lignes/T_livre_atlas_lignes_p03.png",
+    "textures/atlas_lignes/T_livre_atlas_lignes_p04.png",
+    "textures/atlas_lignes/T_livre_atlas_lignes_p05.png",
+    "textures/atlas_lignes/T_livre_atlas_lignes_p06.png",
+    "textures/atlas_lignes/T_livre_atlas_lignes_p07.png",
+    "textures/atlas_lignes/T_livre_atlas_lignes_p08.png",
+    "textures/atlas_lignes/T_livre_atlas_lignes_p09.png",
+    "textures/atlas_lignes/T_livre_atlas_lignes_p10.png",
+    "textures/atlas_lignes/T_livre_atlas_lignes_p11.png",
+    "textures/atlas_lignes/T_livre_atlas_lignes_p12.png"
+   ],
+   "ecrans": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "livre_chats_gouttiere",
+   "nom": "Petite encyclopédie des chats de gouttière",
+   "type": "livre",
+   "titre": "Petite encyclopédie des chats de gouttière",
+   "auteur": "Prunelle Astier",
+   "genre": "Documentaire illustré",
+   "resume": "Six chats du quartier, leur caractère, leur territoire et l’art de leur dire bonjour.",
+   "reliure": "relie",
+   "page_cm": [
+    16,
+    20
+   ],
+   "dimensions": [
+    16.6,
+    20.6,
+    1.7
+   ],
+   "triangles": 1364,
+   "pose": "table",
+   "fbx": "fbx/SM_livre_chats_gouttiere.fbx",
+   "fbx_anime": "fbx/SK_livre_chats_gouttiere.fbx",
+   "glb": "glb/livre_chats_gouttiere.glb",
+   "vignette": "vignettes/livre_chats_gouttiere.webp",
+   "animations": [
+    {
+     "nom": "Ouvrir_Debut",
+     "fbx": "fbx/A_livre_chats_gouttiere_Ouvrir_Debut.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Ouvrir_Fin",
+     "fbx": "fbx/A_livre_chats_gouttiere_Ouvrir_Fin.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Lecture_Debut",
+     "fbx": "fbx/A_livre_chats_gouttiere_Lecture_Debut.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "Lecture_Fin",
+     "fbx": "fbx/A_livre_chats_gouttiere_Lecture_Fin.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "PageSuivante_Debut",
+     "fbx": "fbx/A_livre_chats_gouttiere_PageSuivante_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PageSuivante_Fin",
+     "fbx": "fbx/A_livre_chats_gouttiere_PageSuivante_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Debut",
+     "fbx": "fbx/A_livre_chats_gouttiere_PagePrecedente_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Fin",
+     "fbx": "fbx/A_livre_chats_gouttiere_PagePrecedente_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Debut",
+     "fbx": "fbx/A_livre_chats_gouttiere_Fermer_Debut.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Fin",
+     "fbx": "fbx/A_livre_chats_gouttiere_Fermer_Fin.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    }
+   ],
+   "matieres": {
+    "couverture": "textures/chats_gouttiere/T_livre_chats_gouttiere_couverture.png",
+    "garde": "textures/chats_gouttiere/T_livre_chats_gouttiere_garde.png",
+    "tranche": "textures/chats_gouttiere/T_livre_chats_gouttiere_tranche.png",
+    "page_gauche": "textures/chats_gouttiere/T_livre_chats_gouttiere_garde_page.png",
+    "page_droite": "textures/chats_gouttiere/T_livre_chats_gouttiere_p01.png",
+    "feuille_recto": "textures/chats_gouttiere/T_livre_chats_gouttiere_p01.png",
+    "feuille_verso": "textures/chats_gouttiere/T_livre_chats_gouttiere_p02.png"
+   },
+   "contenu": "contenu/chats_gouttiere.json",
+   "textures_pages": [
+    "textures/chats_gouttiere/T_livre_chats_gouttiere_p01.png",
+    "textures/chats_gouttiere/T_livre_chats_gouttiere_p02.png",
+    "textures/chats_gouttiere/T_livre_chats_gouttiere_p03.png",
+    "textures/chats_gouttiere/T_livre_chats_gouttiere_p04.png",
+    "textures/chats_gouttiere/T_livre_chats_gouttiere_p05.png",
+    "textures/chats_gouttiere/T_livre_chats_gouttiere_p06.png",
+    "textures/chats_gouttiere/T_livre_chats_gouttiere_p07.png",
+    "textures/chats_gouttiere/T_livre_chats_gouttiere_p08.png",
+    "textures/chats_gouttiere/T_livre_chats_gouttiere_p09.png",
+    "textures/chats_gouttiere/T_livre_chats_gouttiere_p10.png",
+    "textures/chats_gouttiere/T_livre_chats_gouttiere_p11.png",
+    "textures/chats_gouttiere/T_livre_chats_gouttiere_p12.png"
+   ],
+   "ecrans": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "livre_manuel_mk7",
+   "nom": "Drone de livraison MK-7",
+   "type": "livre",
+   "titre": "Drone de livraison MK-7",
+   "auteur": "Ateliers Corvane",
+   "genre": "Manuel technique",
+   "resume": "Le manuel d’utilisation d’un petit drone de livraison têtu. Révision 4, corrigée par l’atelier.",
+   "reliure": "broche",
+   "page_cm": [
+    14.8,
+    21
+   ],
+   "dimensions": [
+    14.9,
+    21.0,
+    1.0
+   ],
+   "triangles": 1300,
+   "pose": "table",
+   "fbx": "fbx/SM_livre_manuel_mk7.fbx",
+   "fbx_anime": "fbx/SK_livre_manuel_mk7.fbx",
+   "glb": "glb/livre_manuel_mk7.glb",
+   "vignette": "vignettes/livre_manuel_mk7.webp",
+   "animations": [
+    {
+     "nom": "Ouvrir_Debut",
+     "fbx": "fbx/A_livre_manuel_mk7_Ouvrir_Debut.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Ouvrir_Fin",
+     "fbx": "fbx/A_livre_manuel_mk7_Ouvrir_Fin.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Lecture_Debut",
+     "fbx": "fbx/A_livre_manuel_mk7_Lecture_Debut.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "Lecture_Fin",
+     "fbx": "fbx/A_livre_manuel_mk7_Lecture_Fin.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "PageSuivante_Debut",
+     "fbx": "fbx/A_livre_manuel_mk7_PageSuivante_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PageSuivante_Fin",
+     "fbx": "fbx/A_livre_manuel_mk7_PageSuivante_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Debut",
+     "fbx": "fbx/A_livre_manuel_mk7_PagePrecedente_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Fin",
+     "fbx": "fbx/A_livre_manuel_mk7_PagePrecedente_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Debut",
+     "fbx": "fbx/A_livre_manuel_mk7_Fermer_Debut.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Fin",
+     "fbx": "fbx/A_livre_manuel_mk7_Fermer_Fin.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    }
+   ],
+   "matieres": {
+    "couverture": "textures/manuel_mk7/T_livre_manuel_mk7_couverture.png",
+    "garde": "textures/manuel_mk7/T_livre_manuel_mk7_garde.png",
+    "tranche": "textures/manuel_mk7/T_livre_manuel_mk7_tranche.png",
+    "page_gauche": "textures/manuel_mk7/T_livre_manuel_mk7_garde_page.png",
+    "page_droite": "textures/manuel_mk7/T_livre_manuel_mk7_p01.png",
+    "feuille_recto": "textures/manuel_mk7/T_livre_manuel_mk7_p01.png",
+    "feuille_verso": "textures/manuel_mk7/T_livre_manuel_mk7_p02.png"
+   },
+   "contenu": "contenu/manuel_mk7.json",
+   "textures_pages": [
+    "textures/manuel_mk7/T_livre_manuel_mk7_p01.png",
+    "textures/manuel_mk7/T_livre_manuel_mk7_p02.png",
+    "textures/manuel_mk7/T_livre_manuel_mk7_p03.png",
+    "textures/manuel_mk7/T_livre_manuel_mk7_p04.png",
+    "textures/manuel_mk7/T_livre_manuel_mk7_p05.png",
+    "textures/manuel_mk7/T_livre_manuel_mk7_p06.png",
+    "textures/manuel_mk7/T_livre_manuel_mk7_p07.png",
+    "textures/manuel_mk7/T_livre_manuel_mk7_p08.png",
+    "textures/manuel_mk7/T_livre_manuel_mk7_p09.png",
+    "textures/manuel_mk7/T_livre_manuel_mk7_p10.png",
+    "textures/manuel_mk7/T_livre_manuel_mk7_p11.png",
+    "textures/manuel_mk7/T_livre_manuel_mk7_p12.png"
+   ],
+   "ecrans": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "livre_magazine_nuit",
+   "nom": "NUIT",
+   "type": "livre",
+   "titre": "NUIT",
+   "auteur": "Numéro 12, hiver",
+   "genre": "Magazine",
+   "resume": "Le magazine de ceux qui vivent après 22 h : néons, vestes chaudes et cafés ouverts tard.",
+   "reliure": "magazine",
+   "page_cm": [
+    21,
+    27.5
+   ],
+   "dimensions": [
+    21.1,
+    27.5,
+    0.6
+   ],
+   "triangles": 1300,
+   "pose": "table",
+   "fbx": "fbx/SM_livre_magazine_nuit.fbx",
+   "fbx_anime": "fbx/SK_livre_magazine_nuit.fbx",
+   "glb": "glb/livre_magazine_nuit.glb",
+   "vignette": "vignettes/livre_magazine_nuit.webp",
+   "animations": [
+    {
+     "nom": "Ouvrir_Debut",
+     "fbx": "fbx/A_livre_magazine_nuit_Ouvrir_Debut.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Ouvrir_Fin",
+     "fbx": "fbx/A_livre_magazine_nuit_Ouvrir_Fin.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Lecture_Debut",
+     "fbx": "fbx/A_livre_magazine_nuit_Lecture_Debut.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "Lecture_Fin",
+     "fbx": "fbx/A_livre_magazine_nuit_Lecture_Fin.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "PageSuivante_Debut",
+     "fbx": "fbx/A_livre_magazine_nuit_PageSuivante_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PageSuivante_Fin",
+     "fbx": "fbx/A_livre_magazine_nuit_PageSuivante_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Debut",
+     "fbx": "fbx/A_livre_magazine_nuit_PagePrecedente_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Fin",
+     "fbx": "fbx/A_livre_magazine_nuit_PagePrecedente_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Debut",
+     "fbx": "fbx/A_livre_magazine_nuit_Fermer_Debut.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Fin",
+     "fbx": "fbx/A_livre_magazine_nuit_Fermer_Fin.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    }
+   ],
+   "matieres": {
+    "couverture": "textures/magazine_nuit/T_livre_magazine_nuit_couverture.png",
+    "garde": "textures/magazine_nuit/T_livre_magazine_nuit_garde.png",
+    "tranche": "textures/magazine_nuit/T_livre_magazine_nuit_tranche.png",
+    "page_gauche": "textures/magazine_nuit/T_livre_magazine_nuit_garde_page.png",
+    "page_droite": "textures/magazine_nuit/T_livre_magazine_nuit_p01.png",
+    "feuille_recto": "textures/magazine_nuit/T_livre_magazine_nuit_p01.png",
+    "feuille_verso": "textures/magazine_nuit/T_livre_magazine_nuit_p02.png"
+   },
+   "contenu": "contenu/magazine_nuit.json",
+   "textures_pages": [
+    "textures/magazine_nuit/T_livre_magazine_nuit_p01.png",
+    "textures/magazine_nuit/T_livre_magazine_nuit_p02.png",
+    "textures/magazine_nuit/T_livre_magazine_nuit_p03.png",
+    "textures/magazine_nuit/T_livre_magazine_nuit_p04.png",
+    "textures/magazine_nuit/T_livre_magazine_nuit_p05.png",
+    "textures/magazine_nuit/T_livre_magazine_nuit_p06.png",
+    "textures/magazine_nuit/T_livre_magazine_nuit_p07.png",
+    "textures/magazine_nuit/T_livre_magazine_nuit_p08.png",
+    "textures/magazine_nuit/T_livre_magazine_nuit_p09.png",
+    "textures/magazine_nuit/T_livre_magazine_nuit_p10.png",
+    "textures/magazine_nuit/T_livre_magazine_nuit_p11.png",
+    "textures/magazine_nuit/T_livre_magazine_nuit_p12.png"
+   ],
+   "ecrans": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "livre_poemes_balcon",
+   "nom": "Poèmes pour un balcon",
+   "type": "livre",
+   "titre": "Poèmes pour un balcon",
+   "auteur": "Élio Sanderac",
+   "genre": "Poésie",
+   "resume": "Neuf poèmes courts écrits au quatrième étage, entre un basilic et une chaise pliante.",
+   "reliure": "toile",
+   "page_cm": [
+    12,
+    18.5
+   ],
+   "dimensions": [
+    12.5,
+    19.1,
+    1.5
+   ],
+   "triangles": 1376,
+   "pose": "table",
+   "fbx": "fbx/SM_livre_poemes_balcon.fbx",
+   "fbx_anime": "fbx/SK_livre_poemes_balcon.fbx",
+   "glb": "glb/livre_poemes_balcon.glb",
+   "vignette": "vignettes/livre_poemes_balcon.webp",
+   "animations": [
+    {
+     "nom": "Ouvrir_Debut",
+     "fbx": "fbx/A_livre_poemes_balcon_Ouvrir_Debut.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Ouvrir_Fin",
+     "fbx": "fbx/A_livre_poemes_balcon_Ouvrir_Fin.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Lecture_Debut",
+     "fbx": "fbx/A_livre_poemes_balcon_Lecture_Debut.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "Lecture_Fin",
+     "fbx": "fbx/A_livre_poemes_balcon_Lecture_Fin.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "PageSuivante_Debut",
+     "fbx": "fbx/A_livre_poemes_balcon_PageSuivante_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PageSuivante_Fin",
+     "fbx": "fbx/A_livre_poemes_balcon_PageSuivante_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Debut",
+     "fbx": "fbx/A_livre_poemes_balcon_PagePrecedente_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Fin",
+     "fbx": "fbx/A_livre_poemes_balcon_PagePrecedente_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Debut",
+     "fbx": "fbx/A_livre_poemes_balcon_Fermer_Debut.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Fin",
+     "fbx": "fbx/A_livre_poemes_balcon_Fermer_Fin.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    }
+   ],
+   "matieres": {
+    "couverture": "textures/poemes_balcon/T_livre_poemes_balcon_couverture.png",
+    "garde": "textures/poemes_balcon/T_livre_poemes_balcon_garde.png",
+    "tranche": "textures/poemes_balcon/T_livre_poemes_balcon_tranche.png",
+    "page_gauche": "textures/poemes_balcon/T_livre_poemes_balcon_garde_page.png",
+    "page_droite": "textures/poemes_balcon/T_livre_poemes_balcon_p01.png",
+    "feuille_recto": "textures/poemes_balcon/T_livre_poemes_balcon_p01.png",
+    "feuille_verso": "textures/poemes_balcon/T_livre_poemes_balcon_p02.png",
+    "signet": "#d9a441"
+   },
+   "contenu": "contenu/poemes_balcon.json",
+   "textures_pages": [
+    "textures/poemes_balcon/T_livre_poemes_balcon_p01.png",
+    "textures/poemes_balcon/T_livre_poemes_balcon_p02.png",
+    "textures/poemes_balcon/T_livre_poemes_balcon_p03.png",
+    "textures/poemes_balcon/T_livre_poemes_balcon_p04.png",
+    "textures/poemes_balcon/T_livre_poemes_balcon_p05.png",
+    "textures/poemes_balcon/T_livre_poemes_balcon_p06.png",
+    "textures/poemes_balcon/T_livre_poemes_balcon_p07.png",
+    "textures/poemes_balcon/T_livre_poemes_balcon_p08.png",
+    "textures/poemes_balcon/T_livre_poemes_balcon_p09.png",
+    "textures/poemes_balcon/T_livre_poemes_balcon_p10.png",
+    "textures/poemes_balcon/T_livre_poemes_balcon_p11.png",
+    "textures/poemes_balcon/T_livre_poemes_balcon_p12.png"
+   ],
+   "ecrans": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "livre_botanique_beton",
+   "nom": "Botanique du béton",
+   "type": "livre",
+   "titre": "Botanique du béton",
+   "auteur": "Dr Maude Ferrien",
+   "genre": "Herbier",
+   "resume": "Les plantes qui poussent dans les fissures : quatre vraies espèces des villes, à reconnaître sans les cueillir.",
+   "reliure": "toile",
+   "page_cm": [
+    17,
+    24
+   ],
+   "dimensions": [
+    17.6,
+    24.6,
+    2.1
+   ],
+   "triangles": 1376,
+   "pose": "table",
+   "fbx": "fbx/SM_livre_botanique_beton.fbx",
+   "fbx_anime": "fbx/SK_livre_botanique_beton.fbx",
+   "glb": "glb/livre_botanique_beton.glb",
+   "vignette": "vignettes/livre_botanique_beton.webp",
+   "animations": [
+    {
+     "nom": "Ouvrir_Debut",
+     "fbx": "fbx/A_livre_botanique_beton_Ouvrir_Debut.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Ouvrir_Fin",
+     "fbx": "fbx/A_livre_botanique_beton_Ouvrir_Fin.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Lecture_Debut",
+     "fbx": "fbx/A_livre_botanique_beton_Lecture_Debut.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "Lecture_Fin",
+     "fbx": "fbx/A_livre_botanique_beton_Lecture_Fin.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "PageSuivante_Debut",
+     "fbx": "fbx/A_livre_botanique_beton_PageSuivante_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PageSuivante_Fin",
+     "fbx": "fbx/A_livre_botanique_beton_PageSuivante_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Debut",
+     "fbx": "fbx/A_livre_botanique_beton_PagePrecedente_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Fin",
+     "fbx": "fbx/A_livre_botanique_beton_PagePrecedente_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Debut",
+     "fbx": "fbx/A_livre_botanique_beton_Fermer_Debut.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Fin",
+     "fbx": "fbx/A_livre_botanique_beton_Fermer_Fin.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    }
+   ],
+   "matieres": {
+    "couverture": "textures/botanique_beton/T_livre_botanique_beton_couverture.png",
+    "garde": "textures/botanique_beton/T_livre_botanique_beton_garde.png",
+    "tranche": "textures/botanique_beton/T_livre_botanique_beton_tranche.png",
+    "page_gauche": "textures/botanique_beton/T_livre_botanique_beton_garde_page.png",
+    "page_droite": "textures/botanique_beton/T_livre_botanique_beton_p01.png",
+    "feuille_recto": "textures/botanique_beton/T_livre_botanique_beton_p01.png",
+    "feuille_verso": "textures/botanique_beton/T_livre_botanique_beton_p02.png",
+    "signet": "#4f7a52"
+   },
+   "contenu": "contenu/botanique_beton.json",
+   "textures_pages": [
+    "textures/botanique_beton/T_livre_botanique_beton_p01.png",
+    "textures/botanique_beton/T_livre_botanique_beton_p02.png",
+    "textures/botanique_beton/T_livre_botanique_beton_p03.png",
+    "textures/botanique_beton/T_livre_botanique_beton_p04.png",
+    "textures/botanique_beton/T_livre_botanique_beton_p05.png",
+    "textures/botanique_beton/T_livre_botanique_beton_p06.png",
+    "textures/botanique_beton/T_livre_botanique_beton_p07.png",
+    "textures/botanique_beton/T_livre_botanique_beton_p08.png",
+    "textures/botanique_beton/T_livre_botanique_beton_p09.png",
+    "textures/botanique_beton/T_livre_botanique_beton_p10.png",
+    "textures/botanique_beton/T_livre_botanique_beton_p11.png",
+    "textures/botanique_beton/T_livre_botanique_beton_p12.png"
+   ],
+   "ecrans": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "livre_contes_grue",
+   "nom": "Les contes de la grue",
+   "type": "livre",
+   "titre": "Les contes de la grue",
+   "auteur": "Basile Orveau",
+   "genre": "Contes",
+   "resume": "Une vieille grue de chantier voit tout d’en haut. Le soir, elle raconte. Trois histoires.",
+   "reliure": "relie",
+   "page_cm": [
+    16,
+    23
+   ],
+   "dimensions": [
+    16.6,
+    23.6,
+    2.9
+   ],
+   "triangles": 1376,
+   "pose": "table",
+   "fbx": "fbx/SM_livre_contes_grue.fbx",
+   "fbx_anime": "fbx/SK_livre_contes_grue.fbx",
+   "glb": "glb/livre_contes_grue.glb",
+   "vignette": "vignettes/livre_contes_grue.webp",
+   "animations": [
+    {
+     "nom": "Ouvrir_Debut",
+     "fbx": "fbx/A_livre_contes_grue_Ouvrir_Debut.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Ouvrir_Fin",
+     "fbx": "fbx/A_livre_contes_grue_Ouvrir_Fin.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Lecture_Debut",
+     "fbx": "fbx/A_livre_contes_grue_Lecture_Debut.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "Lecture_Fin",
+     "fbx": "fbx/A_livre_contes_grue_Lecture_Fin.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "PageSuivante_Debut",
+     "fbx": "fbx/A_livre_contes_grue_PageSuivante_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PageSuivante_Fin",
+     "fbx": "fbx/A_livre_contes_grue_PageSuivante_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Debut",
+     "fbx": "fbx/A_livre_contes_grue_PagePrecedente_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Fin",
+     "fbx": "fbx/A_livre_contes_grue_PagePrecedente_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Debut",
+     "fbx": "fbx/A_livre_contes_grue_Fermer_Debut.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Fin",
+     "fbx": "fbx/A_livre_contes_grue_Fermer_Fin.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    }
+   ],
+   "matieres": {
+    "couverture": "textures/contes_grue/T_livre_contes_grue_couverture.png",
+    "garde": "textures/contes_grue/T_livre_contes_grue_garde.png",
+    "tranche": "textures/contes_grue/T_livre_contes_grue_tranche.png",
+    "page_gauche": "textures/contes_grue/T_livre_contes_grue_garde_page.png",
+    "page_droite": "textures/contes_grue/T_livre_contes_grue_p01.png",
+    "feuille_recto": "textures/contes_grue/T_livre_contes_grue_p01.png",
+    "feuille_verso": "textures/contes_grue/T_livre_contes_grue_p02.png",
+    "signet": "#c9973f"
+   },
+   "contenu": "contenu/contes_grue.json",
+   "textures_pages": [
+    "textures/contes_grue/T_livre_contes_grue_p01.png",
+    "textures/contes_grue/T_livre_contes_grue_p02.png",
+    "textures/contes_grue/T_livre_contes_grue_p03.png",
+    "textures/contes_grue/T_livre_contes_grue_p04.png",
+    "textures/contes_grue/T_livre_contes_grue_p05.png",
+    "textures/contes_grue/T_livre_contes_grue_p06.png",
+    "textures/contes_grue/T_livre_contes_grue_p07.png",
+    "textures/contes_grue/T_livre_contes_grue_p08.png",
+    "textures/contes_grue/T_livre_contes_grue_p09.png",
+    "textures/contes_grue/T_livre_contes_grue_p10.png",
+    "textures/contes_grue/T_livre_contes_grue_p11.png",
+    "textures/contes_grue/T_livre_contes_grue_p12.png"
+   ],
+   "ecrans": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "livre_histoire_ville",
+   "nom": "Une histoire de la ville",
+   "type": "livre",
+   "titre": "Une histoire de la ville",
+   "auteur": "Archives municipales",
+   "genre": "Histoire",
+   "resume": "Du petit port aux tours de verre : une chronologie inventée, à remplacer par la vraie histoire du jeu.",
+   "reliure": "relie",
+   "page_cm": [
+    19,
+    26
+   ],
+   "dimensions": [
+    19.6,
+    26.6,
+    3.7
+   ],
+   "triangles": 1376,
+   "pose": "table",
+   "fbx": "fbx/SM_livre_histoire_ville.fbx",
+   "fbx_anime": "fbx/SK_livre_histoire_ville.fbx",
+   "glb": "glb/livre_histoire_ville.glb",
+   "vignette": "vignettes/livre_histoire_ville.webp",
+   "animations": [
+    {
+     "nom": "Ouvrir_Debut",
+     "fbx": "fbx/A_livre_histoire_ville_Ouvrir_Debut.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Ouvrir_Fin",
+     "fbx": "fbx/A_livre_histoire_ville_Ouvrir_Fin.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": false
+    },
+    {
+     "nom": "Lecture_Debut",
+     "fbx": "fbx/A_livre_histoire_ville_Lecture_Debut.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "Lecture_Fin",
+     "fbx": "fbx/A_livre_histoire_ville_Lecture_Fin.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true
+    },
+    {
+     "nom": "PageSuivante_Debut",
+     "fbx": "fbx/A_livre_histoire_ville_PageSuivante_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PageSuivante_Fin",
+     "fbx": "fbx/A_livre_histoire_ville_PageSuivante_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Debut",
+     "fbx": "fbx/A_livre_histoire_ville_PagePrecedente_Debut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "PagePrecedente_Fin",
+     "fbx": "fbx/A_livre_histoire_ville_PagePrecedente_Fin.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Debut",
+     "fbx": "fbx/A_livre_histoire_ville_Fermer_Debut.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    },
+    {
+     "nom": "Fermer_Fin",
+     "fbx": "fbx/A_livre_histoire_ville_Fermer_Fin.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": false
+    }
+   ],
+   "matieres": {
+    "couverture": "textures/histoire_ville/T_livre_histoire_ville_couverture.png",
+    "garde": "textures/histoire_ville/T_livre_histoire_ville_garde.png",
+    "tranche": "textures/histoire_ville/T_livre_histoire_ville_tranche.png",
+    "page_gauche": "textures/histoire_ville/T_livre_histoire_ville_garde_page.png",
+    "page_droite": "textures/histoire_ville/T_livre_histoire_ville_p01.png",
+    "feuille_recto": "textures/histoire_ville/T_livre_histoire_ville_p01.png",
+    "feuille_verso": "textures/histoire_ville/T_livre_histoire_ville_p02.png",
+    "signet": "#1f5f8b"
+   },
+   "contenu": "contenu/histoire_ville.json",
+   "textures_pages": [
+    "textures/histoire_ville/T_livre_histoire_ville_p01.png",
+    "textures/histoire_ville/T_livre_histoire_ville_p02.png",
+    "textures/histoire_ville/T_livre_histoire_ville_p03.png",
+    "textures/histoire_ville/T_livre_histoire_ville_p04.png",
+    "textures/histoire_ville/T_livre_histoire_ville_p05.png",
+    "textures/histoire_ville/T_livre_histoire_ville_p06.png",
+    "textures/histoire_ville/T_livre_histoire_ville_p07.png",
+    "textures/histoire_ville/T_livre_histoire_ville_p08.png",
+    "textures/histoire_ville/T_livre_histoire_ville_p09.png",
+    "textures/histoire_ville/T_livre_histoire_ville_p10.png",
+    "textures/histoire_ville/T_livre_histoire_ville_p11.png",
+    "textures/histoire_ville/T_livre_histoire_ville_p12.png"
+   ],
+   "ecrans": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  }
+ ]
+}

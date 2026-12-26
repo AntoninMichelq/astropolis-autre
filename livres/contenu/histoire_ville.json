@@ -1,0 +1,111 @@
+{
+ "id": "livre_histoire_ville",
+ "titre": "Une histoire de la ville",
+ "auteur": "Archives municipales",
+ "genre": "Histoire",
+ "resume": "Du petit port aux tours de verre : une chronologie inventée, à remplacer par la vraie histoire du jeu.",
+ "chapitres": [
+  {
+   "page": 2,
+   "titre": "Avant-propos"
+  },
+  {
+   "page": 3,
+   "titre": "I. Le port"
+  },
+  {
+   "page": 5,
+   "titre": "II. Les ateliers"
+  },
+  {
+   "page": 7,
+   "titre": "III. La grande coupure"
+  },
+  {
+   "page": 8,
+   "titre": "IV. Les tours"
+  },
+  {
+   "page": 10,
+   "titre": "V. Aujourd’hui"
+  },
+  {
+   "page": 11,
+   "titre": "Repères"
+  }
+ ],
+ "pages": [
+  {
+   "numero": 1,
+   "texture": "textures/histoire_ville/T_livre_histoire_ville_p01.png",
+   "texte": "Une histoire de la ville\nArchives municipales\nHistoire",
+   "illustration": false
+  },
+  {
+   "numero": 2,
+   "texture": "textures/histoire_ville/T_livre_histoire_ville_p02.png",
+   "texte": "Avant-propos\nUne ville ne naît pas un jour précis. Elle commence par un endroit où l’on s’arrête, puis par un endroit où l’on reste, et un matin quelqu’un lui donne un nom.\nLes archives conservent des plans, des factures, des disputes et des photos floues. Rien de cela ne raconte la ville à soi seul. Ce livre essaie de les faire parler ensemble.\nLà où les documents se contredisent, nous avons gardé les deux versions. C’est souvent entre elles que se trouve la vérité.",
+   "illustration": false
+  },
+  {
+   "numero": 3,
+   "texture": "textures/histoire_ville/T_livre_histoire_ville_p03.png",
+   "texte": "I. Le port\nAu début, il n’y a qu’une anse à l’abri du vent et une rangée de cabanes. On y répare des bateaux. On y vend du poisson, de la corde et des nouvelles.\nLe premier plan connu tient sur une feuille de cahier. On y lit trois mots : quai, puits, chez Marthe. Personne n’a jamais su qui était Marthe, mais la rue porte encore son nom.\nLe port grandit sans que personne ne le décide. Une cabane s’appuie sur une autre, puis une troisième, et cela fait une rue.",
+   "illustration": false
+  },
+  {
+   "numero": 4,
+   "texture": "textures/histoire_ville/T_livre_histoire_ville_p04.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 5,
+   "texture": "textures/histoire_ville/T_livre_histoire_ville_p05.png",
+   "texte": "II. Les ateliers\nAvec le chemin de fer arrivent les ateliers. On y fabrique des moteurs, des radios, des machines à coudre. Les cheminées dépassent bientôt les clochers.\nOn travaille beaucoup, on dort peu, on habite tout près. Les cours intérieures deviennent des places, les places deviennent des quartiers.\nC’est l’époque du premier métro. Le jour de l’ouverture, dix mille personnes le prennent pour aller nulle part, juste pour voir.",
+   "illustration": false
+  },
+  {
+   "numero": 6,
+   "texture": "textures/histoire_ville/T_livre_histoire_ville_p06.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 7,
+   "texture": "textures/histoire_ville/T_livre_histoire_ville_p07.png",
+   "texte": "III. La grande coupure\nUn soir d’hiver, l’électricité s’arrête. Pas une rue, pas un quartier : toute la ville, pendant neuf jours.\nLes archives sont presque muettes sur les causes. Elles sont bavardes sur la suite. On cuisine dans les cours. On descend les personnes âgées sur des chaises. On accroche des lanternes aux fenêtres pour guider les passants.\nQuand le courant revient, beaucoup laissent leur lanterne. La tradition est restée : une fois par an, la ville s’éteint une heure, et l’on sort regarder les étoiles.",
+   "illustration": false
+  },
+  {
+   "numero": 8,
+   "texture": "textures/histoire_ville/T_livre_histoire_ville_p08.png",
+   "texte": "IV. Les tours\nPuis la ville monte. Le terrain manque, le verre arrive, les ascenseurs deviennent rapides. En vingt ans, la ligne d’horizon change plus qu’en deux siècles.\nOn relie les tours par des passerelles. D’abord pour les pompiers, ensuite pour tout le monde. Certains habitants disent passer des semaines entières sans toucher la rue.\nEn bas, les vieux ateliers deviennent des cafés, des studios, des boutiques. Les cheminées restent. On y a mis des cigognes, puis des antennes, puis de nouveau des cigognes.",
+   "illustration": false
+  },
+  {
+   "numero": 9,
+   "texture": "textures/histoire_ville/T_livre_histoire_ville_p09.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 10,
+   "texture": "textures/histoire_ville/T_livre_histoire_ville_p10.png",
+   "texte": "V. Aujourd’hui\nLa ville compte plus de fenêtres que d’habitants, et plus d’histoires que de fenêtres.\nElle a ses défauts. Elle est bruyante, elle est chère, elle promet trop. Elle a aussi ses miracles ordinaires : un inconnu qui tient une porte, un jardin sur un parking, une rame de nuit qui attend trente secondes de plus.\nLes archives sont ouvertes du mardi au samedi. Si vous possédez une photo, une lettre ou un plan, apportez-les. L’histoire suivante commence peut-être dans votre tiroir.",
+   "illustration": false
+  },
+  {
+   "numero": 11,
+   "texture": "textures/histoire_ville/T_livre_histoire_ville_p11.png",
+   "texte": "Repères\nAn 0 : Premières cabanes sur l’anse\nAn 48 : Le puits devient une place\nAn 112 : Arrivée du chemin de fer\nAn 131 : Ouverture de la ligne 1\nAn 158 : La grande coupure\nAn 170 : Première tour, onze étages\nAn 189 : La Passerelle rouge\nAn 204 : Ligne 4, sans conducteur",
+   "illustration": false
+  },
+  {
+   "numero": 12,
+   "texture": "textures/histoire_ville/T_livre_histoire_ville_p12.png",
+   "texte": "Composé aux archives, sous la lampe du fond.\nLes erreurs sont d’époque.",
+   "illustration": false
+  }
+ ]
+}

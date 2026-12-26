@@ -1,0 +1,123 @@
+{
+ "id": "livre_manuel_mk7",
+ "titre": "Drone de livraison MK-7",
+ "auteur": "Ateliers Corvane",
+ "genre": "Manuel technique",
+ "resume": "Le manuel d’utilisation d’un petit drone de livraison têtu. Révision 4, corrigée par l’atelier.",
+ "chapitres": [
+  {
+   "page": 2,
+   "titre": "0. À lire en premier"
+  },
+  {
+   "page": 3,
+   "titre": "1. Vue d’ensemble"
+  },
+  {
+   "page": 4,
+   "titre": "2. Mise en route"
+  },
+  {
+   "page": 5,
+   "titre": "3. Voyant d’état"
+  },
+  {
+   "page": 6,
+   "titre": "4. Le voyant violet"
+  },
+  {
+   "page": 7,
+   "titre": "5. Chargement"
+  },
+  {
+   "page": 8,
+   "titre": "6. En vol"
+  },
+  {
+   "page": 9,
+   "titre": "7. Pannes courantes"
+  },
+  {
+   "page": 10,
+   "titre": "8. Entretien"
+  },
+  {
+   "page": 11,
+   "titre": "9. Carnet d’entretien"
+  }
+ ],
+ "pages": [
+  {
+   "numero": 1,
+   "texture": "textures/manuel_mk7/T_livre_manuel_mk7_p01.png",
+   "texte": "Drone de livraison MK-7\nAteliers Corvane\nManuel technique",
+   "illustration": false
+  },
+  {
+   "numero": 2,
+   "texture": "textures/manuel_mk7/T_livre_manuel_mk7_p02.png",
+   "texte": "0. À lire en premier\nMerci d’avoir choisi le MK-7. Ce manuel explique la mise en route, le chargement, le vol et l’entretien.\nGardez les mains, les cheveux et les écharpes loin des hélices.\nMasse à vide : 2,4 kg\nCharge maximale : 1,8 kg\nAutonomie : 32 min\nVitesse : 45 km/h\nVent maximal : 35 km/h\nBruit : 58 dB",
+   "illustration": false
+  },
+  {
+   "numero": 3,
+   "texture": "textures/manuel_mk7/T_livre_manuel_mk7_p03.png",
+   "texte": "1. Vue d’ensemble\n• Hélice repliable (4)\n• Moteur et bras articulé (4)\n• Batterie, sous le capot arrière\n• Caméra de navigation\n• Pince de chargement\n• Voyant d’état",
+   "illustration": false
+  },
+  {
+   "numero": 4,
+   "texture": "textures/manuel_mk7/T_livre_manuel_mk7_p04.png",
+   "texte": "2. Mise en route\n• Dépliez les quatre bras jusqu’au clic. Il y a quatre clics. S’il en manque un, recommencez.\n• Glissez la batterie, étiquette vers le haut.\n• Posez le drone sur un sol plat et dégagé.\n• Appuyez deux secondes sur le bouton central.\n• Attendez le voyant bleu fixe avant de décoller.\nN’allumez jamais le MK-7 en le tenant à la main.",
+   "illustration": false
+  },
+  {
+   "numero": 5,
+   "texture": "textures/manuel_mk7/T_livre_manuel_mk7_p05.png",
+   "texte": "3. Voyant d’état\nBleu fixe : Prêt\nVert clignotant : En vol\nOrange fixe : Batterie sous 20 %\nRouge fixe : Défaut moteur\nViolet : Voir la page suivante\nUn voyant éteint alors que le drone vole indique une ampoule grillée. C’est gênant, mais ce n’est pas grave. Remplacez la pièce au prochain entretien.",
+   "illustration": false
+  },
+  {
+   "numero": 6,
+   "texture": "textures/manuel_mk7/T_livre_manuel_mk7_p06.png",
+   "texte": "4. Le voyant violet\nLe voyant violet n’était pas prévu.\nIl apparaît quand le MK-7 a déjà fait un trajet plus de cent fois et qu’il pense connaître un meilleur chemin.\nVous pouvez refuser : appuyez une fois sur le bouton central. Le drone suivra l’itinéraire demandé, un peu plus lentement que d’habitude.\nVous pouvez accepter : appuyez deux fois. Note de l’atelier : il a raison dans 94 % des cas. Nous avons cessé de chercher à corriger ce comportement.",
+   "illustration": false
+  },
+  {
+   "numero": 7,
+   "texture": "textures/manuel_mk7/T_livre_manuel_mk7_p07.png",
+   "texte": "5. Chargement\nCentrez le colis sous la pince. Un colis décentré de plus de 3 cm réduit l’autonomie d’un quart.\nInterdits : liquides non fermés, animaux, gâteaux d’anniversaire à plus d’un étage.",
+   "illustration": false
+  },
+  {
+   "numero": 8,
+   "texture": "textures/manuel_mk7/T_livre_manuel_mk7_p08.png",
+   "texte": "6. En vol\nAltitude de croisière : 40 m. Le MK-7 évite seul les câbles, les façades et les oiseaux.\nIl n’évite pas toujours les cerfs-volants. Le dimanche, préférez les avenues.\nEn cas de perte de signal, il monte de 10 m, attend 30 secondes, puis revient à son point de départ. Ne courez pas derrière lui.\nS’il pleut, il ralentit. S’il neige, il refuse de partir, et cette fois il a toujours raison.",
+   "illustration": false
+  },
+  {
+   "numero": 9,
+   "texture": "textures/manuel_mk7/T_livre_manuel_mk7_p09.png",
+   "texte": "7. Pannes courantes\nIl ne démarre pas : Batterie à l’envers\nIl penche : Un bras mal déplié\nIl vibre : Hélice ébréchée : la changer\nIl siffle : Ruban coincé dans un moteur\nIl boude : Voir chapitre 4\nPour toute autre panne, coupez l’alimentation, retirez la batterie et apportez le drone à l’atelier.",
+   "illustration": false
+  },
+  {
+   "numero": 10,
+   "texture": "textures/manuel_mk7/T_livre_manuel_mk7_p10.png",
+   "texte": "8. Entretien\nChaque jour. Essuyez la caméra avec un chiffon sec.\nChaque semaine. Vérifiez les hélices une par une, du bout du doigt, batterie retirée.\nChaque mois. Une goutte d’huile sur chaque articulation.\nChaque année. Passage à l’atelier. Certains clients lui apportent un petit ruban à cette occasion. Ce n’est pas obligatoire, mais c’est apprécié.",
+   "illustration": false
+  },
+  {
+   "numero": 11,
+   "texture": "textures/manuel_mk7/T_livre_manuel_mk7_p11.png",
+   "texte": "9. Carnet d’entretien\nDate : Opération : Visa",
+   "illustration": false
+  },
+  {
+   "numero": 12,
+   "texture": "textures/manuel_mk7/T_livre_manuel_mk7_p12.png",
+   "texte": "Document MK7-FR, révision 4.\nBatteries usagées : à rapporter à l’atelier, jamais à la poubelle.",
+   "illustration": false
+  }
+ ]
+}

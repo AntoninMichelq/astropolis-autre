@@ -1,0 +1,115 @@
+{
+ "id": "livre_poemes_balcon",
+ "titre": "Poèmes pour un balcon",
+ "auteur": "Élio Sanderac",
+ "genre": "Poésie",
+ "resume": "Neuf poèmes courts écrits au quatrième étage, entre un basilic et une chaise pliante.",
+ "chapitres": [
+  {
+   "page": 2,
+   "titre": "Mesure"
+  },
+  {
+   "page": 4,
+   "titre": "Voisine"
+  },
+  {
+   "page": 5,
+   "titre": "Inventaire du soir"
+  },
+  {
+   "page": 6,
+   "titre": "Grue"
+  },
+  {
+   "page": 7,
+   "titre": "Basilic"
+  },
+  {
+   "page": 8,
+   "titre": "Insomnie"
+  },
+  {
+   "page": 9,
+   "titre": "Déménagement"
+  },
+  {
+   "page": 11,
+   "titre": "Nouveau balcon"
+  }
+ ],
+ "pages": [
+  {
+   "numero": 1,
+   "texture": "textures/poemes_balcon/T_livre_poemes_balcon_p01.png",
+   "texte": "Poèmes pour un balcon\nÉlio Sanderac\nPoésie",
+   "illustration": false
+  },
+  {
+   "numero": 2,
+   "texture": "textures/poemes_balcon/T_livre_poemes_balcon_p02.png",
+   "texte": "Mesure\nUn mètre vingt sur trois.\nJ’y mets une chaise,\nun pot de basilic,\net tout l’ouest.",
+   "illustration": false
+  },
+  {
+   "numero": 3,
+   "texture": "textures/poemes_balcon/T_livre_poemes_balcon_p03.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 4,
+   "texture": "textures/poemes_balcon/T_livre_poemes_balcon_p04.png",
+   "texte": "Voisine\nElle étend ses draps le jeudi.\nPendant une heure\nj’habite au bord\nd’une mer blanche.\nPluie\nElle frappe à toutes les vitres\nsans jamais demander\nquelqu’un.",
+   "illustration": false
+  },
+  {
+   "numero": 5,
+   "texture": "textures/poemes_balcon/T_livre_poemes_balcon_p05.png",
+   "texte": "Inventaire du soir\nDeux scooters,\nune dispute qui finit en rire,\nl’odeur d’un oignon,\nquelqu’un qui apprend le piano\net recommence,\net recommence,\net y arrive.",
+   "illustration": false
+  },
+  {
+   "numero": 6,
+   "texture": "textures/poemes_balcon/T_livre_poemes_balcon_p06.png",
+   "texte": "Grue\nAu bout de la rue\nelle a pêché toute la journée.\nCe soir, au bout du fil,\nelle tient la lune\net ne sait plus\noù la poser.",
+   "illustration": false
+  },
+  {
+   "numero": 7,
+   "texture": "textures/poemes_balcon/T_livre_poemes_balcon_p07.png",
+   "texte": "Basilic\nJe t’oublie trois jours,\ntu fais le mort.\nUn verre d’eau,\net te voilà debout,\nvexé,\nmagnifique.",
+   "illustration": false
+  },
+  {
+   "numero": 8,
+   "texture": "textures/poemes_balcon/T_livre_poemes_balcon_p08.png",
+   "texte": "Insomnie\nTrois heures.\nEn face, une fenêtre allumée.\nJe lève la main.\nUne ombre lève la main.\nNous ne nous connaîtrons jamais,\nmais nous sommes deux.",
+   "illustration": false
+  },
+  {
+   "numero": 9,
+   "texture": "textures/poemes_balcon/T_livre_poemes_balcon_p09.png",
+   "texte": "Déménagement\nJ’ai tout descendu :\nles livres, la chaise, le basilic.\nIl reste sur la rambarde\nla trace ronde d’une tasse.\nJe la laisse\npour qu’on sache\noù est la bonne place.",
+   "illustration": false
+  },
+  {
+   "numero": 10,
+   "texture": "textures/poemes_balcon/T_livre_poemes_balcon_p10.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 11,
+   "texture": "textures/poemes_balcon/T_livre_poemes_balcon_p11.png",
+   "texte": "Nouveau balcon\nUn mètre dix sur deux.\nL’est, cette fois.\nIl va falloir\napprendre\nà se lever tôt.",
+   "illustration": false
+  },
+  {
+   "numero": 12,
+   "texture": "textures/poemes_balcon/T_livre_poemes_balcon_p12.png",
+   "texte": "Ce livre tient dans une poche de manteau.\nIl a été écrit pour cela.",
+   "illustration": false
+  }
+ ]
+}

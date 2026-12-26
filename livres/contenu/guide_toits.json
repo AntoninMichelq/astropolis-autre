@@ -1,0 +1,115 @@
+{
+ "id": "livre_guide_toits",
+ "titre": "Le guide des toits",
+ "auteur": "Collectif Vertige",
+ "genre": "Guide de la ville",
+ "resume": "Huit terrasses, passerelles et jardins suspendus à voir au moins une fois, et comment s’y tenir.",
+ "chapitres": [
+  {
+   "page": 2,
+   "titre": "Avant de monter"
+  },
+  {
+   "page": 4,
+   "titre": "1. La Serre du 14"
+  },
+  {
+   "page": 5,
+   "titre": "3. La Passerelle rouge"
+  },
+  {
+   "page": 6,
+   "titre": "5. Le Terrain"
+  },
+  {
+   "page": 8,
+   "titre": "7. La Laverie haute"
+  },
+  {
+   "page": 9,
+   "titre": "Lire le ciel"
+  },
+  {
+   "page": 10,
+   "titre": "Quatre itinéraires"
+  },
+  {
+   "page": 11,
+   "titre": "Vos notes"
+  }
+ ],
+ "pages": [
+  {
+   "numero": 1,
+   "texture": "textures/guide_toits/T_livre_guide_toits_p01.png",
+   "texte": "Le guide des toits\nCollectif Vertige\nGuide de la ville",
+   "illustration": false
+  },
+  {
+   "numero": 2,
+   "texture": "textures/guide_toits/T_livre_guide_toits_p02.png",
+   "texte": "Avant de monter\nUne ville a deux plans. Celui des rues, que tout le monde connaît. Et celui des toits, que l’on apprend une échelle après l’autre.\nCe guide ne parle que de lieux ouverts au public. Pas de barrière à sauter, pas de serrure à forcer. La plus belle vue ne vaut pas une chute.\n• Chaussures à semelle souple, lacets rentrés.\n• Vent : au-dessus de 40 km/h, on redescend.\n• Bruit : quelqu’un dort juste sous vos pieds.\n• Déchets : tout ce qui monte redescend avec vous.",
+   "illustration": false
+  },
+  {
+   "numero": 3,
+   "texture": "textures/guide_toits/T_livre_guide_toits_p03.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 4,
+   "texture": "textures/guide_toits/T_livre_guide_toits_p04.png",
+   "texte": "1. La Serre du 14\n14e étage · ouvert de 8 h à 20 h · gratuit\nQuarante bacs de légumes tenus par les habitants de l’immeuble. On y entre par la buanderie, ce qui surprend toujours un peu.\nVenez le samedi matin : on y échange des plants, des graines et des avis très arrêtés sur l’arrosage des tomates.\n2. Le Bassin\n9e étage · ouvert l’été · 3 pièces\nUn ancien réservoir devenu piscine. Vingt mètres, une seule ligne, et le ciel au-dessus. Le soir, l’eau garde la chaleur du jour.",
+   "illustration": false
+  },
+  {
+   "numero": 5,
+   "texture": "textures/guide_toits/T_livre_guide_toits_p05.png",
+   "texte": "3. La Passerelle rouge\nEntre les tours Est et Ouest · toujours ouverte\nSoixante-deux pas exactement. Elle bouge un peu, c’est prévu. Au milieu, une plaque de verre laisse voir la rue, onze étages plus bas.\nLes habitués ne regardent pas en bas. Les habitués mentent.\n4. Le Cinéma des antennes\n7e étage · vendredi, à la tombée de la nuit\nUn drap tendu entre deux antennes, des transats dépareillés. Apportez une couverture. Le film est toujours une surprise, même pour l’équipe qui l’organise.",
+   "illustration": false
+  },
+  {
+   "numero": 6,
+   "texture": "textures/guide_toits/T_livre_guide_toits_p06.png",
+   "texte": "5. Le Terrain\n6e étage · réservation sur l’ardoise\nUn terrain de basket grillagé, posé sur un parking. La règle locale : un ballon perdu dans la rue vaut une tournée de limonade.\n6. Les Ruches\n12e étage · visite le dimanche\nSix ruches bleues et un apiculteur bavard. Le miel change de goût selon les saisons : tilleul en juin, lierre en octobre. En août, il a un petit goût de goudron que personne n’explique.",
+   "illustration": false
+  },
+  {
+   "numero": 7,
+   "texture": "textures/guide_toits/T_livre_guide_toits_p07.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 8,
+   "texture": "textures/guide_toits/T_livre_guide_toits_p08.png",
+   "texte": "7. La Laverie haute\n10e étage · 6 h à minuit · 2 pièces\nLa seule laverie de la ville où l’on sèche son linge avec vue sur le port. Les étendoirs forment un petit labyrinthe de draps blancs.\nOn y tombe amoureux plus souvent qu’ailleurs, d’après la gérante, qui tient un compte.\n8. Le Phare\n31e étage · dernier ascenseur à 23 h\nCe n’est pas un vrai phare. C’est un restaurant abandonné dont le plateau tourne encore, très lentement. Un tour complet dure une heure. Asseyez-vous et laissez faire la ville.",
+   "illustration": false
+  },
+  {
+   "numero": 9,
+   "texture": "textures/guide_toits/T_livre_guide_toits_p09.png",
+   "texte": "Lire le ciel\nSur un toit, la météo n’est plus une conversation. C’est un collègue.\nLes fumées penchent : le vent se lève, attachez vos chapeaux.\nLes pigeons se posent tous : la pluie est à dix minutes.\nLe métal claque : la température tombe vite.\nL’horizon devient net : profitez-en, il pleuvra demain.\nEt si l’orage gronde, il n’y a qu’une seule consigne : on descend, tout de suite, par l’escalier.",
+   "illustration": false
+  },
+  {
+   "numero": 10,
+   "texture": "textures/guide_toits/T_livre_guide_toits_p10.png",
+   "texte": "Quatre itinéraires\nLe facile. La Serre du 14, puis le Bassin. Une heure, un seul escalier.\nLe rouge. La Passerelle, aller et retour, à l’aube. Trente minutes et un café.\nLe gourmand. Les Ruches, la Serre, puis le marché en bas de la tour Est pour acheter du pain.\nLe grand tour. Les huit adresses dans l’ordre. Comptez une journée entière, et finissez au Phare quand les fenêtres s’allument.",
+   "illustration": false
+  },
+  {
+   "numero": 11,
+   "texture": "textures/guide_toits/T_livre_guide_toits_p11.png",
+   "texte": "Vos notes",
+   "illustration": false
+  },
+  {
+   "numero": 12,
+   "texture": "textures/guide_toits/T_livre_guide_toits_p12.png",
+   "texte": "Une adresse a fermé ? Une autre a ouvert ?\nÉcrivez-le dans la marge et prêtez ce guide à quelqu’un.",
+   "illustration": false
+  }
+ ]
+}

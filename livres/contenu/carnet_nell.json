@@ -1,0 +1,115 @@
+{
+ "id": "livre_carnet_nell",
+ "titre": "Carnet de Nell",
+ "auteur": "Nell",
+ "genre": "Carnet intime",
+ "resume": "Un carnet perdu au dépôt : des croquis, des listes et la carte d’un passage que personne n’utilise.",
+ "chapitres": [
+  {
+   "page": 2,
+   "titre": "Lundi"
+  },
+  {
+   "page": 3,
+   "titre": "Mercredi"
+  },
+  {
+   "page": 4,
+   "titre": "Vendredi"
+  },
+  {
+   "page": 5,
+   "titre": "Samedi"
+  },
+  {
+   "page": 7,
+   "titre": "Samedi, suite"
+  },
+  {
+   "page": 8,
+   "titre": "Dimanche"
+  },
+  {
+   "page": 9,
+   "titre": "Mardi"
+  },
+  {
+   "page": 10,
+   "titre": "Jeudi"
+  }
+ ],
+ "pages": [
+  {
+   "numero": 1,
+   "texture": "textures/carnet_nell/T_livre_carnet_nell_p01.png",
+   "texte": "Carnet de Nell\nNell\nCarnet intime",
+   "illustration": false
+  },
+  {
+   "numero": 2,
+   "texture": "textures/carnet_nell/T_livre_carnet_nell_p02.png",
+   "texte": "Lundi\nNouveau carnet. L’ancien a pris l’eau, comme mes chaussures.\nRègle numéro un : écrire tous les jours.\nRègle numéro deux : ne pas s’en vouloir si je rate un jour.\nTrois jours que je livre dans le quartier des Ateliers et je me perds encore. Les rues n’ont pas de nom, elles ont des surnoms. « Tu prends la Tordue, puis la rue des Radios. » D’accord. Merci.\nÀ faire :\n– réparer la chaîne du vélo\n– acheter des chaussettes\n– trouver qui joue du saxophone à 6 h du matin",
+   "illustration": false
+  },
+  {
+   "numero": 3,
+   "texture": "textures/carnet_nell/T_livre_carnet_nell_p03.png",
+   "texte": "Mercredi\nRaté mardi. Voir règle deux.\nJ’ai trouvé le saxophone ! C’est le monsieur du pressing. Il joue pendant que les machines chauffent. Il dit que la vapeur rend le son plus rond. Je crois qu’il invente, mais j’y retourne demain.",
+   "illustration": false
+  },
+  {
+   "numero": 4,
+   "texture": "textures/carnet_nell/T_livre_carnet_nell_p04.png",
+   "texte": "Vendredi\nUne livraison étrange. Une boîte à chaussures, très légère, adresse écrite au crayon : « Au bout du passage ».\nQuel passage ? Personne ne sait. La boulangère a haussé les épaules. Le gardien du parking a dit « ah, ça » et il a changé de sujet.\nJ’ai secoué la boîte (pardon). Ça fait un petit bruit de papier.\nJe la garde pour la nuit. Elle est posée sur la chaise et j’ai l’impression qu’elle me regarde.",
+   "illustration": false
+  },
+  {
+   "numero": 5,
+   "texture": "textures/carnet_nell/T_livre_carnet_nell_p05.png",
+   "texte": "Samedi\nTROUVÉ.\nDerrière la laverie, entre les deux compteurs, il y a une porte peinte de la même couleur que le mur. On passe devant sans la voir. Je suis passée devant cent fois.\nElle n’est pas fermée à clé. Elle colle juste un peu.",
+   "illustration": false
+  },
+  {
+   "numero": 6,
+   "texture": "textures/carnet_nell/T_livre_carnet_nell_p06.png",
+   "texte": "",
+   "illustration": true
+  },
+  {
+   "numero": 7,
+   "texture": "textures/carnet_nell/T_livre_carnet_nell_p07.png",
+   "texte": "Samedi, suite\nLe passage traverse tout le pâté de maisons. Au milieu, une cour avec un grand mur couvert de boîtes aux lettres. Des centaines. De toutes les couleurs, de toutes les tailles. Il y en a une en forme de théière.\nUne femme arrosait les plantes. Elle a pris la boîte à chaussures comme si elle l’attendait depuis longtemps.\nDedans, il y avait des lettres. Des lettres sans adresse.\n« Les gens écrivent des choses qu’ils ne savent pas à qui envoyer », a-t-elle dit. « Il faut bien les mettre quelque part. »",
+   "illustration": false
+  },
+  {
+   "numero": 8,
+   "texture": "textures/carnet_nell/T_livre_carnet_nell_p08.png",
+   "texte": "Dimanche\nJ’y pense tout le temps.\nElle s’appelle Oriane. Elle ne lit pas les lettres. Elle les range par temps qu’il faisait quand elles sont arrivées. Pluie. Grand soleil. Brouillard. Une boîte entière pour la neige, avec trois lettres dedans.\nJe lui ai demandé si quelqu’un venait les chercher, parfois.\n« Celles pour soi-même, oui. Au bout de quelques années. »",
+   "illustration": false
+  },
+  {
+   "numero": 9,
+   "texture": "textures/carnet_nell/T_livre_carnet_nell_p09.png",
+   "texte": "Mardi\nEncore un lundi raté. Voir règle deux, toujours.\nJ’ai fabriqué une boîte. En bois de cagette, avec un toit pour la pluie. Je l’ai peinte en vert et j’ai débordé partout.\nOriane m’a donné un crochet, troisième rangée, à côté de la théière.",
+   "illustration": false
+  },
+  {
+   "numero": 10,
+   "texture": "textures/carnet_nell/T_livre_carnet_nell_p10.png",
+   "texte": "Jeudi\nJ’ai écrit ma lettre. Je ne dirai pas ici ce qu’il y a dedans, parce que ce carnet, je suis capable de le perdre.\nIl pleuvait un peu, avec du soleil en même temps. Oriane a hésité longtemps. Elle a fini par écrire une nouvelle étiquette : « Les deux ».\nEn sortant, j’ai laissé la porte un tout petit peu ouverte. Pas assez pour qu’on la voie. Juste assez si on cherche.",
+   "illustration": false
+  },
+  {
+   "numero": 11,
+   "texture": "textures/carnet_nell/T_livre_carnet_nell_p11.png",
+   "texte": "Si tu as trouvé ce carnet :\n1. Tu peux tout lire, c’est trop tard de toute façon.\n2. Rapporte-le au dépôt, casier 27.\n3. Ou bien va voir derrière la laverie. Entre les deux compteurs. Pousse un peu, elle colle.\nNell",
+   "illustration": false
+  },
+  {
+   "numero": 12,
+   "texture": "textures/carnet_nell/T_livre_carnet_nell_p12.png",
+   "texte": "",
+   "illustration": false
+  }
+ ]
+}

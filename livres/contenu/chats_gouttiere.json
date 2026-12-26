@@ -1,0 +1,123 @@
+{
+ "id": "livre_chats_gouttiere",
+ "titre": "Petite encyclopédie des chats de gouttière",
+ "auteur": "Prunelle Astier",
+ "genre": "Documentaire illustré",
+ "resume": "Six chats du quartier, leur caractère, leur territoire et l’art de leur dire bonjour.",
+ "chapitres": [
+  {
+   "page": 2,
+   "titre": "Comment les reconnaître"
+  },
+  {
+   "page": 3,
+   "titre": "Moteur"
+  },
+  {
+   "page": 4,
+   "titre": "Minuit"
+  },
+  {
+   "page": 5,
+   "titre": "Le Notaire"
+  },
+  {
+   "page": 6,
+   "titre": "Biscotte"
+  },
+  {
+   "page": 7,
+   "titre": "Pixel"
+  },
+  {
+   "page": 8,
+   "titre": "Madame Suie"
+  },
+  {
+   "page": 9,
+   "titre": "Dire bonjour"
+  },
+  {
+   "page": 10,
+   "titre": "Langage de la queue"
+  },
+  {
+   "page": 11,
+   "titre": "Aider sans adopter"
+  }
+ ],
+ "pages": [
+  {
+   "numero": 1,
+   "texture": "textures/chats_gouttiere/T_livre_chats_gouttiere_p01.png",
+   "texte": "Petite encyclopédie des chats de gouttière\nPrunelle Astier\nDocumentaire illustré",
+   "illustration": false
+  },
+  {
+   "numero": 2,
+   "texture": "textures/chats_gouttiere/T_livre_chats_gouttiere_p02.png",
+   "texte": "Comment les reconnaître\nUn chat de gouttière n’est pas un chat perdu. C’est un chat qui a choisi un quartier entier au lieu d’un salon.\nPour l’identifier, observez trois choses : la queue, qui dit son humeur, les oreilles, qui disent la vôtre, et l’heure, car chacun a ses horaires.\nNe courez jamais derrière un chat. Asseyez-vous. S’il est intéressé, il fera semblant de passer par là.",
+   "illustration": false
+  },
+  {
+   "numero": 3,
+   "texture": "textures/chats_gouttiere/T_livre_chats_gouttiere_p03.png",
+   "texte": "Moteur\nRoux · parking du marché · du matin au soir\nIl dort sur les capots encore chauds et connaît les horaires de tous les livreurs. Son ronronnement s’entend à travers une vitre fermée.\nAime le diesel, les cartons, le lundi.\nDéteste les voitures électriques, trop tièdes.",
+   "illustration": false
+  },
+  {
+   "numero": 4,
+   "texture": "textures/chats_gouttiere/T_livre_chats_gouttiere_p04.png",
+   "texte": "Minuit\nNoire · toits de la rue des Radios · la nuit\nOn ne voit d’elle que deux yeux, puis plus rien. Trois familles pensent être sa famille. Aucune ne connaît l’existence des deux autres.\nAime la pluie fine, les fenêtres ouvertes.\nDéteste qu’on l’appelle Noiraude.",
+   "illustration": false
+  },
+  {
+   "numero": 5,
+   "texture": "textures/chats_gouttiere/T_livre_chats_gouttiere_p05.png",
+   "texte": "Le Notaire\nGris et blanc · escaliers du tribunal · 9 h à 17 h\nIl porte une cravate blanche naturelle et s’assoit toujours sur la troisième marche. Les avocats le saluent avant une audience importante.\nAime l’ordre, le jambon.\nDéteste les pigeons, par principe.",
+   "illustration": false
+  },
+  {
+   "numero": 6,
+   "texture": "textures/chats_gouttiere/T_livre_chats_gouttiere_p06.png",
+   "texte": "Biscotte\nCrème · boulangerie de l’angle · dès 5 h\nElle surveille la première fournée derrière la vitre. Elle n’a jamais rien volé. Elle regarde, simplement, jusqu’à ce que quelqu’un craque.\nAime la brioche, les tabliers.\nDéteste le jour de fermeture.",
+   "illustration": false
+  },
+  {
+   "numero": 7,
+   "texture": "textures/chats_gouttiere/T_livre_chats_gouttiere_p07.png",
+   "texte": "Pixel\nTricolore · salle d’arcade · quand ça sonne\nIl s’installe sur les machines, là où l’écran chauffe. Une légende dit qu’il porte chance au joueur dont il recouvre le score.\nAime les néons, les câbles.\nDéteste perdre sa place.",
+   "illustration": false
+  },
+  {
+   "numero": 8,
+   "texture": "textures/chats_gouttiere/T_livre_chats_gouttiere_p08.png",
+   "texte": "Madame Suie\nGris foncé · chaufferie du 14 · en hiver\nLa doyenne. Personne ne sait son âge. Les autres chats s’écartent quand elle traverse la cour, et elle traverse la cour très lentement.\nAime le silence, le radiateur du fond.\nDéteste à peu près tout le reste.",
+   "illustration": false
+  },
+  {
+   "numero": 9,
+   "texture": "textures/chats_gouttiere/T_livre_chats_gouttiere_p09.png",
+   "texte": "Dire bonjour\n• Accroupissez-vous, sans vous pencher au-dessus de lui.\n• Tendez un doigt, à hauteur de son nez.\n• Attendez. C’est la partie difficile.\n• S’il frotte sa joue, c’est oui. S’il regarde ailleurs, c’est peut-être. S’il s’en va, c’est non.\n• Clignez lentement des yeux. En langage de chat, cela veut dire : je ne suis pas pressé.",
+   "illustration": false
+  },
+  {
+   "numero": 10,
+   "texture": "textures/chats_gouttiere/T_livre_chats_gouttiere_p10.png",
+   "texte": "Langage de la queue\nUne queue droite avec le bout recourbé est un point d’interrogation. La réponse attendue est presque toujours : oui, j’ai quelque chose à manger.",
+   "illustration": false
+  },
+  {
+   "numero": 11,
+   "texture": "textures/chats_gouttiere/T_livre_chats_gouttiere_p11.png",
+   "texte": "Aider sans adopter\nUne gamelle d’eau propre, à l’ombre, vaut mieux qu’un bol de lait : la plupart des chats adultes le digèrent mal.\nEn hiver, un carton posé au sec avec une couverture de laine peut suffire. Avant de démarrer une voiture, tapez sur le capot. Moteur vous remerciera, à sa manière.\nEt si un chat semble blessé, appelez un vétérinaire ou une association. C’est un travail pour quelqu’un dont c’est le métier.",
+   "illustration": false
+  },
+  {
+   "numero": 12,
+   "texture": "textures/chats_gouttiere/T_livre_chats_gouttiere_p12.png",
+   "texte": "Aucun chat n’a été dérangé pour ce livre.\nL’autrice, elle, l’a été plusieurs fois.",
+   "illustration": false
+  }
+ ]
+}
