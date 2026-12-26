@@ -35,6 +35,8 @@ test('modes, catégories et lieux', () => {
   assert.ok(passe(porte, { mode: 'batiments', cat: 'porte', texte: 'hopital' }) && !passe(porte, { mode: 'batiments', cat: 'batiment' }));
   const banc = fusionner({ id: 'banc', nom: 'Banc', cat: 'exterieur', lieux: ['mobilier_urbain'] });
   assert.ok(passe(banc, { mode: 'exterieur', cat: 'mobilier_urbain', texte: 'mobilier urbain' }) && !passe(banc, { mode: 'meubles' }));
+  const canette = fusionner({ id: 'c', nom: 'Canette', cat: 'produit', lieux: ['boissons'] });
+  assert.ok(passe(canette, { mode: 'produits', cat: 'boissons' }) && !passe(canette, { mode: 'objets' }));
   assert.ok(passe(fusionner(lit, { lieux: ['salon'] }), { cat: 'salon' }));
   assert.deepEqual(CATEGORIES.filter(([k]) => MODES.filter(([, , c]) => c.includes(k)).length !== 1), []);
   assert.equal(modeDe('inconnue'), 'fichiers');
@@ -73,9 +75,10 @@ test('le catalogue livré est complet', () => {
     if (a.modele) assert.ok(table('corps')[a.modele], a.modele);
     for (const m of a.mobiles || []) assert.ok(['rotation', 'translation'].includes(m.type) && m.axe.length === 3, `${a.id} : pièce ${m.nom}`);
     if (!a.paquet) continue;
-    if (!a.planche) assert.ok(table(a.paquet)[a.id] && a.unreal.length && a.lieux.length, a.id);
+    if (!a.planche) assert.ok(table(a.paquet)[a.id] && (a.attente || a.unreal.length) && a.lieux.length, a.id);
     else assert.equal(a.unreal.length, a.corps.length, `${a.id} : un FBX par corps`);
     if (a.planche) for (const s of a.corps) assert.ok(table(a.paquet)[`${s}_${a.id}`], `${s}_${a.id}`);
+    for (const v of a.variantes) if (v.texture) assert.ok(table(a.paquet)[v.texture], v.texture);
     assert.ok(c.planches[a.feuille] * 12 > a.variantes.at(-1).case, a.id);
     assert.ok(c.planches[a.une[0]] * 12 > a.une[1], a.id);
   }

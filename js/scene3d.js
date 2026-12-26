@@ -4,6 +4,7 @@ import { assembler } from './fiches.js';
 const THREE = window.THREE;
 
 const CONTOUR = new THREE.MeshBasicMaterial({ color: '#191a24', side: THREE.BackSide });
+CONTOUR.toneMapped = false;
 CONTOUR.onBeforeCompile = (s) => {
   s.vertexShader = s.vertexShader.replace('#include <project_vertex>',
     '#include <project_vertex>\nvec3 nC=normalize(normalMatrix*normal);mvPosition.xyz+=nC*(-mvPosition.z)*.0009;gl_Position=projectionMatrix*mvPosition;');
@@ -17,12 +18,35 @@ function degrade() {
   return t;
 }
 
+/** Studio clair, reflété par les matières réalistes (produits, aliments). */
+function studio(rendu) {
+  const s = new THREE.Scene(), boite = new THREE.BoxGeometry();
+  const poser = (force, [x, y, z], [l, h, p], side = THREE.FrontSide) => {
+    const m = new THREE.Mesh(boite, new THREE.MeshBasicMaterial({ color: new THREE.Color(force, force, force), side }));
+    m.position.set(x, y, z); m.scale.set(l, h, p); s.add(m);
+  };
+  poser(0.55, [0, 0, 0], [10, 6, 10], THREE.BackSide);
+  poser(6, [0, 2.9, 0], [5, 0.1, 3]);
+  poser(3, [-4.9, 0.5, 1], [0.1, 3, 3]);
+  poser(3, [4.9, 0.5, -1], [0.1, 3, 2]);
+  const g = new THREE.PMREMGenerator(rendu), t = g.fromScene(s, 0.03).texture;
+  g.dispose(); boite.dispose();
+  return t;
+}
+
+function aTextures(objet) {
+  let oui = false;
+  objet.traverse((n) => { oui ||= !!n.material?.map; });
+  return oui;
+}
+
 export class Scene3D {
   constructor(canvas) {
     this.canvas = canvas;
     this.rendu = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     this.rendu.setClearColor(0, 0);
     this.rendu.outputEncoding = THREE.sRGBEncoding;
+    this.rendu.toneMapping = THREE.ACESFilmicToneMapping; // seulement pour les matières réalistes, les autres ont toneMapped à false
     this.scene = new THREE.Scene();
     this.cam = new THREE.PerspectiveCamera(20, 1, 0.05, 40);
     this.monde = new THREE.Group();
@@ -32,6 +56,7 @@ export class Scene3D {
     this.cache = new Map();
     this.paquets = new Map();
     this.adresses = new Map(); // modèle vers paquet
+    this.matieres = new Map(); // modèle vers la matière que change chaque version
     this.lecteur = new THREE.GLTFLoader();
     this.lecteur.setMeshoptDecoder(window.MeshoptDecoder);
     this.tour = 0;
@@ -42,13 +67,18 @@ export class Scene3D {
     new ResizeObserver(() => this.#mesurer()).observe(canvas.parentElement);
   }
 
-  /** pieces : [{modele, couleurs, asset}] ; seul : cache le corps et cadre la pièce ; objet : meuble ou bâtiment, le corps se tient à côté.
+  /** pieces : [{modele, couleurs, texture, asset}] ; texture : nom d'une image du même paquet ; seul : cache le corps et cadre la pièce ; objet : meuble ou bâtiment, le corps se tient à côté.
       Renvoie le nombre d'échecs, ou null si dépassé. */
   async montrer({ sexe, pieces, seul = false, objet: aCote = false, garderVue = false }) {
     const tour = ++this.tour;
     const noms = [...(seul ? [] : [`corps_${sexe}`]), ...pieces.map((p) => p.modele)];
-    pieces.forEach((p) => this.adresses.set(p.modele, p.asset.paquet));
+    for (const p of pieces) {
+      this.adresses.set(p.modele, p.asset.paquet);
+      if (p.asset.matiere) this.matieres.set(p.modele, p.asset.matiere);
+    }
+    const images = Promise.allSettled(pieces.map((p) => p.texture && this.#etiquette(p.modele, p.texture)));
     const lus = await Promise.allSettled(noms.map((n) => this.#lire(n)));
+    const etiquettes = await images;
     if (tour !== this.tour) return null;
     this.monde.clear();
     const debut = noms.length - pieces.length;
@@ -63,6 +93,7 @@ export class Scene3D {
       const piece = pieces[i - debut];
       objet.visible = !piece || visibles.includes(piece.asset);
       if (piece) this.#teindre(objet, piece.couleurs, cles);
+      if (piece?.texture) this.#habiller(objet, piece.asset.matiere, etiquettes[i - debut].value);
       else objet.traverse((n) => { if (/^(tete|corps_)/.test(n.name)) n.visible = !cache.has(n.name); });
     });
     if (aCote) this.#mettreACote(seul ? null : this.monde.children[0], chargees);
@@ -71,7 +102,7 @@ export class Scene3D {
     if (!garderVue) { [this.angle, this.hauteur] = this.depart; this.zoom = 1; }
     this.#menage();
     this.demander();
-    return lus.filter((r) => r.status !== 'fulfilled').length;
+    return [...lus, ...etiquettes].filter((r) => r.status !== 'fulfilled').length;
   }
 
   /** Ouvre ou ferme les pièces mobiles de l'objet affiché. mobiles : [{nom, type, axe, min, max, libre, ouvrir}] ; libre tourne sans fin, ouvrir: false reste en place. */
@@ -157,15 +188,50 @@ export class Scene3D {
     return tout.slice(4 + n + place[0], 4 + n + place[0] + place[1]);
   }
 
+  /** Image rangée dans le paquet du modèle, sous le nom « modèle/version ». */
+  async #etiquette(modele, nom) {
+    this.adresses.set(nom, this.adresses.get(modele));
+    const image = await createImageBitmap(new Blob([await this.#octets(nom)], { type: 'image/webp' }));
+    const t = new THREE.CanvasTexture(image);
+    t.flipY = false; t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    return t;
+  }
+
+  #habiller(objet, matiere, texture) {
+    if (!texture) return;
+    objet.traverse((n) => {
+      if (!n.isMesh || n.material.userData.nom !== matiere) return;
+      n.material.map?.dispose();
+      n.material.map = texture;
+      n.material.needsUpdate = true;
+    });
+  }
+
   #lire(nom) {
     let p = this.cache.get(nom);
     if (p) { this.cache.delete(nom); this.cache.set(nom, p); return p; }
     p = this.#octets(nom)
       .then((b) => new Promise((ok, ko) => this.lecteur.parse(b, '', ok, ko)))
-      .then((g) => this.#preparer(g.scene));
+      .then((g) => (this.matieres.has(nom) || aTextures(g.scene) ? this.#soigner(g.scene) : this.#preparer(g.scene)));
     p.catch(() => this.cache.delete(nom));
     this.cache.set(nom, p);
     return p;
+  }
+
+  /** Modèle réaliste : il garde ses matières et ses textures, sans contour, avec un studio qui se reflète dessus. */
+  #soigner(objet) {
+    this.studio ||= studio(this.rendu);
+    objet.traverse((n) => {
+      if (!n.isMesh) return;
+      const m = n.material;
+      n.frustumCulled = false;
+      m.envMap = this.studio; m.envMapIntensity = 0.55;
+      if (m.transparent) m.depthWrite = false;
+      if (m.map) m.map.anisotropy = 4;
+      m.userData.nom = m.name; m.userData.zone = null;
+    });
+    return objet;
   }
 
   #preparer(objet) {
@@ -174,7 +240,7 @@ export class Scene3D {
     for (const n of maillages) {
       const nom = n.material.name;
       n.frustumCulled = false;
-      const m = new THREE.MeshToonMaterial({ gradientMap: this.degrade, vertexColors: !!n.geometry.attributes.color, side: n.material.side, color: n.material.color.clone() });
+      const m = new THREE.MeshToonMaterial({ gradientMap: this.degrade, vertexColors: !!n.geometry.attributes.color, side: n.material.side, color: n.material.color.clone(), toneMapped: false });
       if (n.material.emissive) { m.emissive.copy(n.material.emissive); m.emissiveIntensity = n.material.emissiveIntensity; }
       if (n.material.transparent) { m.transparent = true; m.opacity = n.material.opacity; m.depthWrite = false; }
       m.userData.zone = /^zone_[123]$/.test(nom) ? nom[5] - 1 : nom === 'doublure' ? 'doublure' : null;
@@ -207,7 +273,7 @@ export class Scene3D {
     if (!corps || !assets.length || objet === corps) return;
     this.monde.updateMatrixWorld(true);
     const boite = new THREE.Box3().expandByObject(objet), haut = boite.max.y - boite.min.y;
-    objet.position.y = { plafond: Math.max(0, 2.5 - haut), mur: Math.max(0, 1.5 - haut / 2), table: 0.75 }[assets[0].pose] || 0;
+    objet.position.y = { plafond: Math.max(0, 2.5 - haut), mur: Math.max(0, 1.5 - haut / 2), table: 0.75, tablette: 1.1 }[assets[0].pose] || 0;
     corps.position.x = boite.min.x - 0.5;
   }
 
@@ -226,7 +292,7 @@ export class Scene3D {
       if (this.cache.size <= 24) break;
       if (utiles.has(nom)) continue;
       this.cache.delete(nom);
-      p.then((o) => o.traverse((n) => { if (n.isMesh && n.material !== CONTOUR) { n.geometry.dispose(); n.material.dispose(); } }), () => {});
+      p.then((o) => o.traverse((n) => { if (n.isMesh && n.material !== CONTOUR) { n.geometry.dispose(); for (const c of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap']) n.material[c]?.dispose(); n.material.dispose(); } }), () => {});
     }
   }
 

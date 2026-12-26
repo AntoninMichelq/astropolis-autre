@@ -1,11 +1,11 @@
 // Compresse les GLB des habits et les range par paquets de quelques modèles dans modeles/*.bin.
 // Usage : node outils/modeles.mjs <dossier du projet> [--leger <dossier de sortie>]
-// Lit le catalogue.json de habits/, meubles/, exterieur/ et portes/.
+// Lit le catalogue.json de habits/, meubles/, exterieur/, portes/ et produits/. Les étiquettes des produits suivent leur modèle, sous le nom « modèle/version ».
 // --leger : habits environ 40 % plus légers (moins de triangles, positions sur 12 bits, ombrage sur 32 niveaux) pour
 // l'inventaire claude.ai, limité à 256 Mio. La sortie par défaut, modeles/, sert au site public.
 // Paquet (gzip) : longueur de la table (4 octets), table JSON { nom: [début, longueur] }, puis les GLB.
 import { NodeIO } from '@gltf-transform/core';
-import { KHRONOS_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
+import { KHRONOS_EXTENSIONS, EXTMeshoptCompression, EXTTextureWebP } from '@gltf-transform/extensions';
 import { weld, prune, dedup, meshopt, simplify } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import fs from 'node:fs';
@@ -21,7 +21,10 @@ export function repartir(modeles, objets = []) {
   const parCat = new Map();
   const ranger = (cat, glb) => parCat.set(cat, [...(parCat.get(cat) || []), glb]);
   for (const m of modeles) ranger(m.emplacement, Object.fromEntries(m.corps.map((s) => [`${s}_${m.id}`, `habits/${m.glb[s]}`])));
-  for (const m of objets) ranger(m.type, { [m.id]: `${m.dossier}/${m.glb}` });
+  for (const m of objets) ranger(m.type, {
+    [m.id]: [`${m.dossier}/${m.glb}`, m.variantes?.some((v) => v.texture) && m.matiere_variante],
+    ...Object.fromEntries((m.variantes || []).filter((v) => v.texture).map((v) => [`${m.id}/${v.id}`, `${m.dossier}/${v.texture}`])),
+  });
   const paquets = { corps: { corps_femme: 'habits/glb/corps_femme.glb', corps_homme: 'habits/glb/corps_homme.glb' } };
   for (const [cat, liste] of parCat) {
     const taille = objets.some((m) => m.type === cat) ? PAR_PAQUET_OBJETS : PAR_PAQUET;
@@ -46,21 +49,35 @@ function garderPivots(doc) {
   for (const n of doc.getRoot().listNodes()) if (n.getMesh()) { n.addChild(doc.createNode().setMesh(n.getMesh())); n.setMesh(null); }
 }
 
+/** L'image de l'étiquette vient de la version choisie : celle du modèle ferait double emploi. */
+function sansEtiquette(doc, matiere) {
+  for (const m of doc.getRoot().listMaterials()) if (m.getName() === matiere) m.setBaseColorTexture(null);
+}
+
 async function compresser({ source, liste, sortie, cache, leger: version }) {
   await Promise.all([MeshoptEncoder.ready, MeshoptSimplifier.ready]);
-  const io = new NodeIO().registerExtensions([...KHRONOS_EXTENSIONS, EXTMeshoptCompression]).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
+  const io = new NodeIO().registerExtensions([...KHRONOS_EXTENSIONS, EXTMeshoptCompression, EXTTextureWebP]).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
   for (const [paquet, contenu] of liste) {
     const table = {}, morceaux = [];
     let debut = 0;
-    for (const [nom, fichier] of Object.entries(contenu)) {
+    for (const [nom, valeur] of Object.entries(contenu)) {
+      const [fichier, etiquette] = [valeur].flat(); // etiquette : matière dont l'image change avec la version
+      if (fichier.endsWith('.webp')) {
+        const image = fs.readFileSync(path.join(source, fichier));
+        table[nom] = [debut, image.length];
+        morceaux.push(image);
+        debut += image.length;
+        continue;
+      }
       const leger = version && fichier.startsWith('habits/'); // les meubles sont déjà légers
       const entree = path.join(source, fichier), garde = path.join(cache, `${nom}.glb`);
       if (!fs.existsSync(garde) || fs.statSync(garde).mtimeMs < fs.statSync(entree).mtimeMs) {
         const doc = await io.read(entree);
         doc.setLogger({ debug() {}, info() {}, warn() {}, error: console.error });
         if (leger) arrondirCouleurs(doc, 32);
+        if (etiquette) sansEtiquette(doc, etiquette);
         if (!fichier.startsWith('habits/')) garderPivots(doc);
-        await doc.transform(dedup({ propertyTypes: ['Accessor', 'Mesh', 'Texture'] }), weld(), prune({ keepLeaves: true }),
+        await doc.transform(dedup({ propertyTypes: ['Accessor', 'Mesh', 'Texture'] }), weld(), prune({ keepLeaves: true, keepAttributes: !!etiquette }),
           ...(leger ? [simplify({ simplifier: MeshoptSimplifier, ratio: 0.5, error: 0.0008, lockBorder: true })] : []), meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: leger ? 12 : 14 }));
         fs.writeFileSync(garde, await io.writeBinary(doc));
       }
@@ -89,7 +106,7 @@ if (!isMainThread) {
   fs.mkdirSync(sortie, { recursive: true });
   fs.mkdirSync(cache, { recursive: true });
   const lire = (d) => { const f = path.join(source, d, 'catalogue.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)).modeles : []; };
-  const paquets = Object.entries(repartir(lire('habits'), ['meubles', 'exterieur', 'portes'].flatMap((dossier) => lire(dossier).map((m) => ({ ...m, dossier })))));
+  const paquets = Object.entries(repartir(lire('habits'), ['meubles', 'exterieur', 'portes', 'produits'].flatMap((dossier) => lire(dossier).map((m) => ({ ...m, dossier })))));
   const changes = [];
   await Promise.all(Array.from({ length: COEURS }, (_, k) => new Promise((ok, ko) => {
     const w = new Worker(import.meta.filename, { workerData: { source, sortie, cache, leger, liste: paquets.filter((_, i) => i % COEURS === k) } });

@@ -21,7 +21,8 @@ IMAGES = SITE / "images"
 UNREAL = SITE.parent / "astropolis-unreal"  # copie de travail de la branche « unreal », hors du site
 EXPORTS = {".fbx", ".png", ".py"}  # ce qui sert dans Unreal, copié tel quel ; les .blend sont trop gros pour GitHub
 CASE, COLONNES, LIGNES = 160, 12, 40  # au-delà de 40 lignes, une planche pèse trop en mémoire sur téléphone
-OBJETS = ("meubles", "exterieur", "portes")  # dossiers au même format de catalogue
+OBJETS = ("meubles", "exterieur", "portes", "produits")  # dossiers au même format de catalogue
+EN_ATTENTE = {"produit", "aliment"}  # leurs FBX iront dans un second repo, pas sur la branche unreal
 PAR_PAQUET, PAR_PAQUET_OBJETS = 6, 24  # mêmes valeurs que dans outils/modeles.mjs
 
 
@@ -114,10 +115,15 @@ def objets(planches):
             "style": m.get("style") or "", "pose": m.get("pose") or "sol", "dimensions": m["dimensions"], "triangles": m["triangles"],
             "paquet": f"{cat}_{rang[cat] // PAR_PAQUET_OBJETS + 1:03d}", "une": [une, case_une, 1], "feuille": feuille,
             "fichiers": [f"{dossier}/{f}" for f in (m["fbx"], m.get("fbx_anime"), *(x["fbx"] for x in m.get("animations", [])), m["glb"]) if f],
-            "variantes": [{"id": v["id"], "nom": v["nom"], "couleurs": v["couleurs"], "case": debut + i}
+            "variantes": [{"id": v["id"], "nom": v["nom"], "couleurs": v["couleurs"], "case": debut + i,
+                           **({"texture": f"{m['id']}/{v['id']}"} if v.get("texture") else {})}
                           for i, v in enumerate(m["variantes"])],
         })
-        for champ, cle in (("marque", "marque"), ("logo", "logo_visible")):
+        if any("texture" in v for v in out[-1]["variantes"]):
+            out[-1]["matiere"] = m["matiere_variante"]
+        if cat == "produit":
+            out[-1]["liens"] = [["Voir le rayon et prendre les articles", "https://antoninmichelq.github.io/astropolis-autre/produits/"]]
+        for champ, cle in (("marque", "marque"), ("logo", "logo_visible"), ("prix", "prix"), ("contenance", "contenance")):
             if m.get(cle):
                 out[-1][champ] = m[cle]
         if m.get("mobiles"):
@@ -144,14 +150,22 @@ def livres():
     return out
 
 
+def lire_marques(chemin):
+    brut = json.loads(chemin.read_text())
+    return brut if isinstance(brut, list) else brut["marques"]
+
+
 def marques():
     """Marques fictives des marques.json de chaque dossier : la liste pour les fiches, et un asset par marque avec ses logos."""
     liste, assets = [], []
     sources = [(d, m) for d in ("habits", *OBJETS) if (RACINE / d / "marques.json").exists()
-               for m in json.loads((RACINE / d / "marques.json").read_text())["marques"]]
+               for m in lire_marques(RACINE / d / "marques.json")]
     for dossier, m in sources:
         if any(m["id"] == x["id"] for x in liste):
             continue  # marque partagée entre deux dossiers
+        if not m.get("logo_png"):  # marque sans logo séparé : seulement dans la liste des fiches
+            liste.append({"id": m["id"], "nom": m["nom"], "phrase": m.get("phrase") or m["univers"], "pour": dossier})
+            continue
         logo = Image.open(RACINE / dossier / m["logo_png"]).convert("RGBA")
         logo.thumbnail((256, 256), Image.LANCZOS)
         fond = Image.new("RGB", (320, 320), "white")
@@ -254,16 +268,18 @@ def main():
                 raise SystemExit(f"Tenue {t['id']} : {piece} / {coloris} n'existe pas")
     tout = assets + meubles + livres() + corps + logos + autres()
     for a in tout:
-        exports = exporter(a)
+        exports = [] if a["cat"] in EN_ATTENTE else exporter(a)
         if exports:
             a["unreal"] = exports
+        elif a["cat"] in EN_ATTENTE:
+            a["attente"] = True
     ids = [a["id"] for a in tout]
     assert len(ids) == len(set(ids)), "identifiants en double"
     with open(SITE / "donnees/catalogue.json", "w") as f:
         f.write('{"planches":' + json.dumps(lignes) + ',\n"marques":' + json.dumps(liste_marques, ensure_ascii=False) + ',\n"tenues":[\n')
         f.write(",\n".join(json.dumps(t, ensure_ascii=False, separators=(",", ":")) for t in tenues) + '],\n"assets":[\n')
         f.write(",\n".join(json.dumps(a, ensure_ascii=False, separators=(",", ":")) for a in tout) + "]}\n")
-    print(len(tout), "assets, dont", len(assets), "habits,", len(meubles), "meubles, bâtiments et objets d'extérieur, et", sum(len(a["variantes"]) for a in assets + meubles), "coloris")
+    print(len(tout), "assets, dont", len(assets), "habits,", len(meubles), "objets (meubles, extérieur, portes, produits), et", sum(len(a["variantes"]) for a in assets + meubles), "coloris")
 
 
 main()
