@@ -86,7 +86,7 @@ export class Scene3D {
     const poser = (part, tours = 0) => {
       for (const m of pieces) {
         const { position, quaternion } = m.noeud.userData.repos;
-        const but = m.libre ? tours : (m.max || m.min) * part;
+        const but = m.libre ? tours : (Math.abs(m.min || 0) > Math.abs(m.max || 0) ? m.min : m.max || 0) * part;
         if (m.type === 'translation') m.noeud.position.copy(position).addScaledVector(m.vers, but);
         else m.noeud.quaternion.setFromAxisAngle(m.vers, but * Math.PI / 180).multiply(quaternion);
       }
