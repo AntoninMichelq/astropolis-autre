@@ -39,13 +39,13 @@ npm test                                               # vérifie que chaque fic
 
 Les FBX, les textures et l'add-on Blender sont sur la branche [`unreal`](https://github.com/AntoninMichelq/astropolis-autre/tree/unreal), car ils pèsent trop lourd pour le site. Chaque fiche a ses boutons de téléchargement.
 
-1. Importer d'abord `corps/SK_Femme_Corps.fbx` ou `corps/SK_Homme_Corps.fbx` comme Skeletal Mesh. Il crée le squelette.
-2. Importer les habits du même corps en choisissant ce squelette, avec « Import Morph Targets » activé.
-3. Assembler les pièces sur le corps avec un Leader Pose Component.
+Le script de [`import/`](https://github.com/AntoninMichelq/astropolis-autre/blob/unreal/import/LISEZMOI.md) importe tout, pose les couleurs et contrôle chaque asset. Son mode d'emploi commence par un essai de 24 assets.
+
+Pour habiller un corps dans le jeu, assembler les pièces avec un Leader Pose Component.
 
 Les règles d'affichage (parties du corps à cacher, morph targets à activer) sont dans `assembler()`, dans `js/fiches.js`.
 Les coloris sont des couleurs à mettre sur les matériaux `zone_1`, `zone_2` et `zone_3` : elles sont dans `donnees/catalogue.json`.
-Ces fichiers ont été réouverts dans Blender, mais pas encore essayés dans Unreal.
+Les fichiers ont été réouverts dans Blender et le script essayé sur une imitation d'Unreal, mais rien n'a encore été essayé dans Unreal.
 
 ## Organisation
 
