@@ -1,8 +1,13 @@
 # Fichiers pour Unreal Engine 5.9
 
-- `corps/` : les deux corps à habiller, à importer en premier (Skeletal Mesh). Ils créent le squelette.
-- `habits/<catégorie>/<femme ou homme>/` : un FBX par habit. À importer avec le squelette du corps correspondant et « Import Morph Targets » activé.
+**Pour tout importer, suivre [import/LISEZMOI.md](import/LISEZMOI.md)** : un script règle l'import, pose les couleurs et contrôle chaque asset. Commencer par son essai de 24 assets.
+
+- `import/` : le script d'import, ses données et son mode d'emploi.
+- `corps/` : les deux corps à habiller. Ils créent les squelettes.
+- `habits/<catégorie>/<femme ou homme>/` : un FBX par habit.
+- `meubles/<lieu>/` : `SM_` pour le meuble fixe, `SK_` pour la version avec des parties mobiles.
+- `marques/` : logos des marques fictives.
 - `personnages/`, `textures/`, `outils/` : personnages complets, textures d'origine et add-on Blender.
 
-Les coloris (couleurs des matériaux zone_1, zone_2, zone_3) et les règles d'assemblage sont dans la branche `main` : `donnees/catalogue.json` et `js/fiches.js`.
-Ces fichiers ont été vérifiés dans Blender, pas encore dans Unreal.
+Les règles d'assemblage des habits sont aussi dans la branche `main` : `donnees/catalogue.json` et `js/fiches.js`.
+Ces fichiers ont été vérifiés dans Blender et le script sur une imitation d'Unreal, pas encore dans Unreal.

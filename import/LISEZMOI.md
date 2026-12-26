@@ -1,0 +1,31 @@
+# Importer Astropolis dans Unreal Engine 5.9
+
+Il faut le dossier `import/` (ce dossier) et les FBX de la branche `unreal` du repo.
+
+1. Dans Unreal, Edit > Plugins : activer **Python Editor Script Plugin** et **Editor Scripting Utilities**, puis redémarrer.
+2. Ouvrir un niveau vide.
+3. En bas de l'écran, dans la barre de commande (mode « Cmd »), lancer l'essai avec les vrais chemins :
+
+   `py "C:/astropolis/import/importer_astropolis.py" essai "C:/astropolis"`
+
+   24 assets, pris dans chaque sorte, s'importent, sont contrôlés et se posent en ligne dans le niveau.
+4. Si l'essai donne « 0 avec défaut » et que l'aspect te va, lancer dans l'ordre `habits`, `persos`, `meubles`, puis `coloris` à la place de `essai`.
+5. S'il y a des défauts, envoyer le fichier `Saved/Astropolis/bilan_essai.json` du projet. Pour comparer avec l'ancien importeur, supprimer le dossier Astropolis du Content Browser et ajouter `ancien` à la fin de la commande.
+
+On peut arrêter et relancer : ce qui est déjà importé est sauté. Ajouter `lod` à la fin crée des versions allégées des habits et des persos pour la distance.
+
+## Ce que le script règle
+
+- Un seul squelette pour toutes les femmes, un seul pour tous les hommes : une animation sert à tous les habits.
+- Une matière par couleur, partagée (619 au total), au lieu d'une copie par objet.
+- Les textures des deux persos, que les FBX ne contiennent pas.
+- Les points d'accroche des meubles, recréés si l'import les oublie.
+
+## Données pour le jeu
+
+`donnees_unreal.json` donne pour chaque asset ses coloris, ses parties à cacher, ses morph targets et, pour les meubles, les os qui bougent avec leur axe et leurs limites, déjà dans le repère d'Unreal (centimètres, degrés).
+L'axe des rotations suit la formule de FQuat (axe, angle).
+
+## Ajouter de nouveaux assets
+
+Relancer `outils/audit.py` sur les FBX, puis `outils/preparer_donnees.py`, puis `outils/essai_import.py`.
