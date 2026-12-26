@@ -101,6 +101,10 @@ class EditorAssetLibrary(Obj):
     @classmethod
     def save_directory(cls,directory_path,only_if_is_dirty=True,recursive=True):return True
     @classmethod
+    def set_metadata_tag(cls,object,tag,value):object.__dict__.setdefault("_tags",{})[tag]=value
+    @classmethod
+    def get_metadata_tag(cls,object,tag):return object.__dict__.get("_tags",{}).get(tag,"")
+    @classmethod
     def rename_loaded_asset(cls,source_asset,destination_asset_path):
         k=next(k for k,v in D.items() if v is source_asset);D[destination_asset_path]=D.pop(k);return True
 @impl

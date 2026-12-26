@@ -4,8 +4,11 @@
 Dans Unreal, barre de commande en bas (mode « Cmd ») :
     py "C:/chemin/unreal/importer_astropolis.py" essai "C:/chemin/des/fbx"
 
-Commandes, à lancer dans cet ordre :
-    essai      44 assets pris dans chaque sorte, posés en ligne dans le niveau ouvert
+Commandes :
+    essai      44 assets pris dans chaque sorte, posés en ligne dans le niveau ouvert. À lancer en premier.
+    stable     tout ce qui est terminé, à la suite : habits, persos, meubles, exterieur, portes, livres, coloris
+
+Ou une sorte à la fois, dans cet ordre :
     habits     les deux corps et tous les habits
     meubles    tous les meubles et appareils
     exterieur  tous les objets de rue
@@ -21,9 +24,10 @@ Options après le dossier des FBX :
     refaire    réimporte aussi ce qui existe déjà
     ancien     utilise l'ancien importeur FBX au lieu d'Interchange, si l'essai montre des erreurs
 
-Un asset déjà importé est sauté : on peut arrêter et relancer.
+Un asset déjà importé est sauté : on peut arrêter et relancer. Si son FBX a changé depuis, il est réimporté.
 Le bilan est écrit dans Saved/Astropolis/bilan_<commande>.json et résumé dans le journal (Output Log).
 """
+import hashlib
 import json
 import os
 import sys
@@ -33,7 +37,9 @@ import unreal
 RACINE = "/Game/Astropolis"
 MATIERES = RACINE + "/Matieres"
 ICI = os.path.dirname(os.path.abspath(__file__))
-COMMANDES = ("essai", "habits", "meubles", "exterieur", "portes", "livres", "interieurs", "persos", "coloris", "verifier")
+STABLE = ("habits", "persos", "meubles", "exterieur", "portes", "livres", "coloris")
+COMMANDES = ("essai", "stable", "habits", "meubles", "exterieur", "portes", "livres", "interieurs", "persos", "coloris", "verifier")
+TRACE = "AstropolisFbx"  # empreinte du FBX, gardée sur l'asset pour voir s'il a changé
 CVAR = "Interchange.FeatureFlags.Import.FBX"
 ECART = 0.5  # cm, écart accepté sur les tailles et les positions
 LAMPES = 12  # lumières au plus par pièce ; les petites sont déjà rendues par les matières lumineuses
@@ -556,8 +562,20 @@ def lancer(commande, dossier, reglages):
     return finir(bilan)
 
 
+def empreinte(chemin):
+    h = hashlib.md5()
+    with open(chemin, "rb") as f:
+        for bloc in iter(lambda: f.read(1 << 20), b""):
+            h.update(bloc)
+    return h.hexdigest()
+
+
 def traiter(fiche, fbx, commande, donnees, bilan, ancien, refaire, lod):
     mesh = charger(fiche)
+    trace = empreinte(fbx[fiche["nom"]]) if fiche["nom"] in fbx else ""
+    if mesh and trace and not refaire and lib.get_metadata_tag(mesh, TRACE) != trace:
+        refaire = True
+        bilan["fbx_changes"] = bilan.get("fbx_changes", 0) + 1
     if commande != "verifier" and (mesh is None or refaire):
         if fiche["nom"] not in fbx:
             bilan["fbx_introuvables"].append(fiche["nom"])
@@ -579,7 +597,10 @@ def traiter(fiche, fbx, commande, donnees, bilan, ancien, refaire, lod):
             bilan["prises_creees"] += prises(mesh, fiche)
         elif lod and fiche["genre"] in ("habits", "persos"):
             unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem).regenerate_lod(mesh, 3)
-        lib.save_directory(fiche["dossier"], True, False)
+        lib.set_metadata_tag(mesh, TRACE, trace)
+        if not isinstance(mesh, unreal.StaticMesh):  # un premier import crée ou complète aussi le squelette
+            lib.save_loaded_asset(mesh.get_editor_property("skeleton"))
+        lib.save_loaded_asset(mesh)
         return controler(mesh, fiche, donnees) + (["matière inconnue : %s" % inconnus] if inconnus else [])
     if commande != "verifier":
         bilan["deja_la"] += 1
@@ -606,6 +627,13 @@ def principal(arguments):
         unreal.log_error("Astropolis : commande attendue, une parmi " + ", ".join(COMMANDES))
         return None
     commande = arguments[0]
+    if commande == "stable":
+        bilans = {}
+        for c in STABLE:
+            bilans[c] = principal([c] + arguments[1:])
+            if bilans[c] is None or "arrete_a" in bilans[c]:
+                break
+        return bilans
     dossier = arguments[1] if len(arguments) > 1 else os.path.dirname(ICI)
     return lancer(commande, dossier, arguments[2:])
 

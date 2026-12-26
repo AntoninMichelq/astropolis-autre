@@ -24,6 +24,9 @@ for p,n,mot in(('echelle',sm,'taille'),('cles',ha,'morph'),('armature',sk,'os en
 F.PANNES={}
 if 'tout' in sys.argv:
     F.D.clear();M._instances.clear();M._meres.clear()
-    for c in('habits','persos','meubles','exterieur','portes','livres','interieurs','coloris','verifier'):r=go(c,A);assert not r['defauts'] and not r['fbx_introuvables']
+    r=go('stable',A);assert tuple(r)==M.STABLE and all(not x['defauts'] and not x['fbx_introuvables'] for x in r.values())
+    assert not any(f['genre']=='interieurs' and M.charger(f) for f in E['assets'].values())
+    for c in('interieurs','verifier'):r=go(c,A);assert not r['defauts'] and not r['fbx_introuvables']
     r=go('habits',A);assert r['importes']==0
+    f=E['assets'][sm];M.lib.set_metadata_tag(M.charger(f),M.TRACE,'ancien');r=go(f['genre'],A);assert r['importes']==r['fbx_changes']==1 and not r['defauts']
 print('TOUT EST BON')
