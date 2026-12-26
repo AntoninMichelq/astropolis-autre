@@ -1,0 +1,150 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #15171f); --ink: light-dark(#15171f, #f2f3f7); --sub: light-dark(#5b6070, #a5aabb);
+  --case: light-dark(#eceef2, #4b5268); --champ: light-dark(#f3f4f7, #242835); --bord: light-dark(#d9dce4, #383d4d);
+  --acc: light-dark(#0b7f8c, #35d0dc); --sur-acc: light-dark(#ffffff, #10131a); --ciel: light-dark(#a9d3f2, #56648f);
+  --a_voir: light-dark(#a3a9b8, #7d8499); --valide: light-dark(#0b8f86, #35d0bd); --refaire: light-dark(#d6452b, #ff8a6b); --jeu: light-dark(#2f5fc4, #86aaff);
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+html, body { height: 100% }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.4 Barlow, system-ui, sans-serif; overflow: hidden; -webkit-tap-highlight-color: transparent }
+button, input, select, textarea { font: inherit; color: inherit }
+button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation }
+button:disabled { opacity: .4; cursor: default }
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px }
+h1, h2 { font-family: "Barlow Semi Condensed", Barlow, sans-serif; font-weight: 700; line-height: 1.05; margin: 0 }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+input:not([type=checkbox], [type=color], [type=file]), select, textarea { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid transparent; border-radius: 8px; background: var(--champ) }
+textarea { min-height: 88px; resize: vertical }
+
+#page { height: 100%; display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) }
+header { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 14px 16px 6px; align-items: center }
+h1 { font-size: 22px }
+#etat { grid-row: 2; grid-column: 1 / -1; margin: 2px 0 0; font-size: 14px; color: var(--sub) }
+#etat.alerte { color: var(--refaire); font-weight: 600 }
+.outils { grid-area: 1 / 2; display: flex; gap: 6px }
+.outils button:not(.rond), .plein, .doux { min-height: 44px; padding: 0 14px; border-radius: 8px; font-weight: 600; background: var(--champ) }
+.outils button.plein:not(.rond), .plein { background: var(--ink); color: var(--bg) }
+.outils button[aria-pressed=true]:not(.rond) { background: var(--acc); color: var(--sur-acc) }
+.rond { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none }
+
+#categories { display: flex; overflow-x: auto; padding: 4px 8px; scrollbar-width: none; border-bottom: 1px solid var(--bord) }
+#categories button { flex: none; min-height: 44px; padding: 0 9px; font: 600 17px/1 "Barlow Semi Condensed", Barlow, sans-serif; color: var(--sub); box-shadow: inset 0 0 var(--bg); white-space: nowrap }
+#categories small { font: 500 13px Barlow, sans-serif; margin-left: 5px }
+#categories [aria-current=true] { color: var(--ink); box-shadow: inset 0 -3px var(--acc) }
+
+main { overflow-y: auto; padding: 0 16px 96px; overscroll-behavior: contain }
+#barre { padding: 12px 0 }
+#statuts { display: grid; grid-template-columns: repeat(4, auto); gap: 0 4px }
+#statuts .jauge { grid-column: 1 / -1; display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; background: var(--champ) }
+.jauge i { background: var(--c) }
+#statuts button { min-height: 44px; text-align: left; font-size: 14px; color: var(--sub); padding-top: 4px }
+#statuts b { display: block; font: 700 22px/1 "Barlow Semi Condensed", Barlow, sans-serif; color: var(--ink) }
+#statuts [aria-pressed=true] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 3px; text-underline-offset: 4px }
+.point { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 5px }
+#filtres { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px }
+#recherche { grid-column: 1 / -1 }
+
+#grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px 8px }
+.carte { position: relative; text-align: center; font-size: 14px; line-height: 1.2; display: grid; align-content: start; gap: 5px; justify-items: center }
+.carte .case { width: 100% }
+.case { position: relative; aspect-ratio: 1; border-radius: 10px; background: var(--case); overflow: hidden; display: grid; place-items: center }
+.case .mini { width: 88%; aspect-ratio: 1 }
+.mini { display: block; background-repeat: no-repeat }
+.case img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0 }
+.case .mot { font: 600 15px/1.1 "Barlow Semi Condensed", Barlow, sans-serif; padding: 8px; color: var(--ink) }
+.case .st { position: absolute; left: 7px; bottom: 7px; width: 13px; height: 13px; margin: 0; border: 2px solid var(--case) }
+.case .nb { position: absolute; right: 7px; bottom: 5px; font-size: 13px; font-weight: 600; color: light-dark(#4d5262, #e6e8ef) }
+.case .fav { position: absolute; right: 6px; top: 6px; width: 18px; height: 18px; fill: var(--acc); stroke: none }
+.carte[aria-current=true] .case, .carte[aria-pressed=true] .case { box-shadow: inset 0 0 0 3px var(--acc) }
+.carte[aria-pressed=true] .case::after { content: "✓"; position: absolute; left: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: var(--sur-acc); font-weight: 700; line-height: 24px }
+.pile { display: grid; grid-template-columns: 1fr 1fr; width: 92%; align-self: center }
+.pile .mini { width: 100% }
+.vide { grid-column: 1 / -1; padding: 32px 0; color: var(--sub) }
+.vide button { display: block; margin-top: 12px }
+
+#fiche { position: fixed; inset: 0; z-index: 2; background: var(--bg); overflow-y: auto; overscroll-behavior: contain }
+#vue { position: relative; height: 44%; min-height: 250px; background: var(--ciel); overflow: hidden }
+#cadre { position: absolute; inset: 8px 0 62px }
+#vue:has(#vues:empty) #cadre { bottom: 8px }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -4px }
+#photo { width: 100%; height: 100%; object-fit: contain }
+#charge { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; padding: 8px 16px; border-radius: 20px; background: #ffffffe6; color: #15171f; pointer-events: none }
+#vue button { background: #ffffffd9; color: #15171f }
+#fermer { position: absolute; right: 12px; top: 12px }
+#passer { position: absolute; left: 12px; top: 12px; display: flex; gap: 8px }
+#vues { position: absolute; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap-reverse; gap: 8px }
+.duo { display: flex; background: #ffffffd9; border-radius: 22px }
+#vue .duo button { min-height: 44px; padding: 0 13px; border-radius: 22px; font-weight: 600; font-size: 15px; background: none }
+#vue .duo [aria-pressed=true] { background: #15171f; color: #fff }
+
+#champs { padding: 14px 16px 90px; display: grid; gap: 16px }
+#champs h2 { font-size: 20px; margin-bottom: 8px }
+.titre { display: flex; gap: 8px; align-items: center }
+#c-nom { font: 700 24px/1.1 "Barlow Semi Condensed", Barlow, sans-serif; background: none; padding-inline: 0; border-bottom: 1px solid var(--bord); border-radius: 0 }
+#favori[aria-pressed=true] svg { fill: var(--acc); stroke: var(--acc) }
+.choix { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px }
+.choix button { min-height: 46px; border-radius: 8px; background: var(--champ); font-weight: 600 }
+.choix [aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--c) }
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+label > span, .etiquette { display: block; font-size: 14px; color: var(--sub); margin-bottom: 4px }
+.coches { display: flex; gap: 18px }
+.coches label { display: flex; align-items: center; gap: 8px; min-height: 44px }
+input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--acc) }
+.coloris { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 8px }
+.coloris button { font-size: 13px; line-height: 1.15; display: grid; gap: 4px; align-content: start; overflow-wrap: anywhere }
+.coloris .case { border-radius: 8px; width: 100% }
+.coloris [aria-pressed=true] .case { box-shadow: inset 0 0 0 3px var(--acc) }
+.coloris .cache { opacity: .4 }
+.edition { margin-top: 12px; display: grid; gap: 10px }
+.teintes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+input[type=color] { width: 100%; height: 48px; padding: 3px; border: 1px solid var(--bord); border-radius: 8px; background: none }
+.rang { display: flex; flex-wrap: wrap; gap: 8px }
+.danger { color: var(--refaire) }
+ul { list-style: none; margin: 0; padding: 0 }
+#champs li { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--bord); padding: 6px 0; font-size: 15px; overflow-wrap: anywhere }
+#champs li span { flex: 1 }
+#champs li small { color: var(--sub); font-size: 14px }
+.slot { display: grid; grid-template-columns: 52px minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; align-items: center; margin-bottom: 8px }
+.slot .case { border-radius: 8px }
+.slot .etiquette { grid-column: 2 / -1; margin: 0 }
+.slot .case { grid-row: span 2 }
+.slot select { padding-inline: 8px }
+#champs p { margin: 0; color: var(--sub); font-size: 15px }
+
+#lot { position: fixed; z-index: 1; inset: auto 0 0; background: var(--ink); color: var(--bg); padding: 12px 16px max(12px, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+#lot strong { flex: 1 0 100% }
+#lot select { flex: 1 1 90px; width: auto; background: var(--bg); color: var(--ink) }
+#lot button { min-height: 44px; padding: 0 12px; border-radius: 8px; font-weight: 600; background: var(--bg); color: var(--ink) }
+dialog { width: min(460px, calc(100vw - 32px)); max-height: 90%; border: 0; border-radius: 14px; padding: 20px; background: var(--bg); color: var(--ink) }
+dialog::backdrop { background: #0a0c12a6 }
+dialog form { display: grid; gap: 14px }
+dialog h2 { font-size: 26px }
+#mot { position: fixed; z-index: 5; left: 50%; bottom: 24px; translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); background: #15171f; color: #fff; border-radius: 22px; padding: 10px 18px; opacity: 0; pointer-events: none; transition: opacity .2s; box-shadow: 0 0 0 1px #ffffff40 }
+#mot.vu { opacity: 1 }
+
+@media (min-width: 640px) {
+  .outils { grid-row: 1 / 3 }
+  h1 { font-size: 32px }
+  #filtres { grid-template-columns: minmax(0, 1fr) 170px 150px }
+  #recherche { grid-column: auto }
+  .choix { grid-template-columns: repeat(4, 1fr) }
+  #lot strong { flex: 0 0 auto; margin-right: auto }
+  #lot select { flex: 0 1 160px }
+}
+@media (min-width: 900px) {
+  #page { grid-template: auto minmax(0, 1fr) / 210px minmax(0, 1fr) }
+  #page.ouverte { grid-template-columns: 210px minmax(0, 1fr) minmax(360px, 420px) }
+  header { grid-column: 1 / -1; padding: 18px 24px 14px; border-bottom: 1px solid var(--bord) }
+  #categories { display: block; overflow-y: auto; border: 0; border-right: 1px solid var(--bord); padding: 12px }
+  #categories button { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; border-radius: 8px }
+  #categories [aria-current=true] { background: var(--champ); box-shadow: none }
+  main { padding: 0 24px 96px }
+  #grille { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)) }
+  #fiche { position: static; border-left: 1px solid var(--bord) }
+  .choix { grid-template-columns: repeat(2, 1fr) }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }

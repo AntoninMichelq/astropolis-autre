@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { fusionner, passe, compter, assembler, CATEGORIES } from '../js/fiches.js';
+
+const base = { id: 'haut_x', nom: 'Été', cat: 'haut', style: 'sport', corps: ['femme'], variantes: [{ id: 'noir', nom: 'Noir', couleurs: ['#000000', '#111111', '#222222'] }] };
+
+test('une fiche modifiée se pose sur l’asset sans le changer', () => {
+  const a = fusionner(base, { nom: 'Débardeur', coloris: { noir: { nom: 'Encre' }, perso_1: { ajout: true, nom: 'Rouge', couleurs: ['#ff0000', '#000000', '#000000'] } } });
+  assert.equal(a.nom, 'Débardeur');
+  assert.deepEqual(a.variantes.map((v) => v.nom), ['Encre', 'Rouge']);
+  assert.equal(base.variantes[0].nom, 'Noir');
+});
+
+test('un coloris modifié puis disparu du catalogue ne revient pas à moitié', () => {
+  assert.equal(fusionner(base, { coloris: { ancien: { nom: 'Vieux' } } }).variantes.length, 1);
+});
+
+test('recherche sans accents, statuts et assets retirés', () => {
+  const a = fusionner(base);
+  assert.ok(passe(a, { texte: 'ete noir' }));
+  assert.ok(!passe(a, { statut: 'valide' }));
+  const r = fusionner(base, { retire: true });
+  assert.ok(!passe(r));
+  assert.ok(passe(r, { cat: 'retires' }));
+  assert.equal(compter([a, r]).a_voir, 2);
+});
+
+test('règles d’assemblage des habits', () => {
+  const haut = { id: 'h', planche: 'haut', cache: ['corps_buste'], cachePar: ['v'] };
+  const veste = { id: 'v', planche: 'veste', manches: true, cache: ['corps_bras'] };
+  const ceinture = { id: 'c', planche: 'accessoire', sous: 'taille' };
+  const seul = assembler([haut, ceinture]);
+  assert.equal(seul.cles.rentre, 1);
+  assert.equal(seul.cles.sans_veste, 1);
+  const deux = assembler([haut, veste, ceinture]);
+  assert.deepEqual(deux.visibles.map((a) => a.id), ['v', 'c']);
+  assert.ok(!deux.cache.has('corps_buste'));
+  assert.deepEqual([deux.cles.sous_veste, deux.cles.sous_manches, deux.cles.sous_capuche, deux.cles.rentre_sous_veste], [1, 1, 0, 1]);
+});
+
+test('le catalogue livré est complet', () => {
+  const c = JSON.parse(fs.readFileSync(new URL('../donnees/catalogue.json', import.meta.url)));
+  const ici = (f) => fs.existsSync(new URL(`../${f}`, import.meta.url));
+  for (const a of c.assets) {
+    assert.ok(CATEGORIES.some(([k]) => k === a.cat), `${a.id} : catégorie ${a.cat} sans nom`);
+    if (a.image) assert.ok(ici(a.image), a.image);
+    if (a.modele) assert.ok(ici('modeles/corps.bin'), a.modele);
+    if (a.planche) assert.ok(ici(`modeles/${a.id}.bin`), a.id);
+  }
+});

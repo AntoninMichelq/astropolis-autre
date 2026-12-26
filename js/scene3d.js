@@ -1,0 +1,239 @@
+/* Visionneuse 3D : montre une pièce seule, portée, ou une tenue entière. THREE vient de lib/three.min.js. */
+import { assembler } from './fiches.js';
+
+const THREE = window.THREE;
+
+const CONTOUR = new THREE.MeshBasicMaterial({ color: '#191a24', side: THREE.BackSide });
+CONTOUR.onBeforeCompile = (s) => {
+  s.vertexShader = s.vertexShader.replace('#include <project_vertex>',
+    '#include <project_vertex>\nvec3 nC=normalize(normalMatrix*normal);mvPosition.xyz+=nC*(-mvPosition.z)*.0009;gl_Position=projectionMatrix*mvPosition;');
+};
+const lineaire = (hex) => new THREE.Color(hex).convertSRGBToLinear();
+
+function degrade() {
+  const t = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255]), 4, 1);
+  t.magFilter = t.minFilter = THREE.NearestFilter;
+  t.needsUpdate = true;
+  return t;
+}
+
+export class Scene3D {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.rendu = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+    this.rendu.setClearColor(0, 0);
+    this.rendu.outputEncoding = THREE.sRGBEncoding;
+    this.scene = new THREE.Scene();
+    this.cam = new THREE.PerspectiveCamera(20, 1, 0.05, 40);
+    this.monde = new THREE.Group();
+    this.jour = new THREE.DirectionalLight('#fff8ee', 0.62);
+    this.scene.add(this.monde, new THREE.AmbientLight('#cfd2f2', 0.56), this.jour, this.jour.target);
+    this.degrade = degrade();
+    this.cache = new Map();
+    this.paquets = new Map();
+    this.tour = 0;
+    this.angle = -0.35; this.hauteur = 0.05; this.zoom = 1;
+    this.centre = new THREE.Vector3(0, 0.9, 0); this.taille = new THREE.Vector3(0.6, 1.8, 0.4);
+    this.#gestes();
+    new ResizeObserver(() => this.#mesurer()).observe(canvas.parentElement);
+  }
+
+  /** pieces : [{modele, couleurs, asset}] ; seul : cache le corps et cadre la pièce. Renvoie le nombre d'échecs, ou null si dépassé. */
+  async montrer({ sexe, pieces, seul = false, garderVue = false }) {
+    const tour = ++this.tour;
+    const noms = [...(seul ? [] : [`corps_${sexe}`]), ...pieces.map((p) => p.modele)];
+    const lus = await Promise.allSettled(noms.map((n) => this.#lire(n)));
+    if (tour !== this.tour) return null;
+    this.monde.clear();
+    const debut = noms.length - pieces.length;
+    const chargees = pieces.filter((_, i) => lus[debut + i].status === 'fulfilled').map((p) => p.asset);
+    const { visibles, cles, cache } = assembler(chargees);
+    lus.forEach((r, i) => {
+      if (r.status !== 'fulfilled') return;
+      const objet = r.value;
+      objet.userData.nom = noms[i];
+      this.monde.add(objet);
+      const piece = pieces[i - debut];
+      objet.visible = !piece || visibles.includes(piece.asset);
+      if (piece) this.#teindre(objet, piece.couleurs, cles);
+      else objet.traverse((n) => { if (/^(tete|corps_)/.test(n.name)) n.visible = !cache.has(n.name); });
+    });
+    this.#cadrer();
+    if (!garderVue) { this.angle = -0.35; this.hauteur = 0.05; this.zoom = 1; }
+    this.#menage();
+    this.demander();
+    return lus.filter((r) => r.status !== 'fulfilled').length;
+  }
+
+  /** Change les couleurs sans recharger. */
+  recolorer(modele, couleurs) {
+    const o = this.monde.children.find((x) => x.userData.nom === modele);
+    if (o) { this.#teindre(o, couleurs); this.demander(); }
+  }
+
+  /** Vignette carrée d'une pièce seule, fond transparent. */
+  photo(modele, cote = 160) {
+    const objet = this.monde.children.find((x) => x.userData.nom === modele);
+    if (!objet) return null;
+    const vue = [this.angle, this.hauteur, this.zoom, this.centre, this.taille];
+    const visibles = this.monde.children.map((o) => [o, o.visible]);
+    for (const o of this.monde.children) o.visible = o === objet;
+    this.angle = -0.35; this.hauteur = 0.05; this.zoom = 1;
+    this.#cadrer();
+    this.rendu.setPixelRatio(1);
+    this.rendu.setSize(cote * 2, cote * 2, false);
+    this.#placer(1);
+    this.rendu.render(this.scene, this.cam);
+    const c = document.createElement('canvas');
+    c.width = c.height = cote;
+    c.getContext('2d').drawImage(this.canvas, 0, 0, cote, cote);
+    for (const [o, v] of visibles) o.visible = v;
+    [this.angle, this.hauteur, this.zoom, this.centre, this.taille] = vue;
+    this.#mesurer();
+    return c.toDataURL('image/webp', 0.8);
+  }
+
+  tourner(a) { this.angle += a; this.demander(); }
+  demander() { this.image ||= requestAnimationFrame(() => this.#dessiner()); }
+
+  /** Un paquet contient le GLB femme puis le GLB homme ; la longueur de chacun est dans son en-tête. */
+  async #octets(nom) {
+    const [, id, sexe] = /^(corps)_(femme|homme)$/.exec(nom) || [0, nom.slice(6), nom.slice(0, 5)];
+    if (!this.paquets.has(id)) {
+      const p = fetch(`modeles/${id}.bin`).then((r) => {
+        if (!r.ok) throw new Error(`${id} : ${r.status}`);
+        return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      });
+      p.catch(() => this.paquets.delete(id));
+      this.paquets.set(id, p);
+      if (this.paquets.size > 12) this.paquets.delete(this.paquets.keys().next().value);
+    }
+    const tout = await this.paquets.get(id);
+    const premier = new DataView(tout).getUint32(8, true);
+    return sexe === 'homme' && premier < tout.byteLength ? tout.slice(premier) : tout.slice(0, premier);
+  }
+
+  #lire(nom) {
+    let p = this.cache.get(nom);
+    if (p) { this.cache.delete(nom); this.cache.set(nom, p); return p; }
+    p = this.#octets(nom)
+      .then((b) => new Promise((ok, ko) => new THREE.GLTFLoader().parse(b, '', ok, ko)))
+      .then((g) => this.#preparer(g.scene));
+    p.catch(() => this.cache.delete(nom));
+    this.cache.set(nom, p);
+    return p;
+  }
+
+  #preparer(objet) {
+    const maillages = [];
+    objet.traverse((n) => { if (n.isMesh) maillages.push(n); });
+    for (const n of maillages) {
+      const nom = n.material.name;
+      n.frustumCulled = false;
+      const m = new THREE.MeshToonMaterial({ gradientMap: this.degrade, vertexColors: true, side: n.material.side, color: n.material.color.clone() });
+      m.userData.zone = /^zone_[123]$/.test(nom) ? nom[5] - 1 : nom === 'doublure' ? 'doublure' : null;
+      n.material = m;
+      if (nom === 'encre') continue;
+      const c = new THREE.Mesh(n.geometry, CONTOUR);
+      c.frustumCulled = false;
+      c.morphTargetInfluences = n.morphTargetInfluences;
+      c.morphTargetDictionary = n.morphTargetDictionary;
+      n.add(c);
+    }
+    return objet;
+  }
+
+  #teindre(objet, couleurs, cles) {
+    objet.traverse((n) => {
+      if (!n.isMesh || n.material === CONTOUR) return;
+      if (cles && n.morphTargetDictionary) {
+        for (const [k, i] of Object.entries(n.morphTargetDictionary)) n.morphTargetInfluences[i] = cles[k] || 0;
+      }
+      const z = n.material.userData.zone;
+      if (z === 'doublure') n.material.color.copy(lineaire(couleurs[0]).multiplyScalar(0.62));
+      else if (z !== null) n.material.color.copy(lineaire(couleurs[z]));
+    });
+  }
+
+  #cadrer() {
+    const boite = new THREE.Box3();
+    this.monde.updateMatrixWorld(true);
+    for (const o of this.monde.children) if (o.visible) boite.expandByObject(o);
+    if (boite.isEmpty()) return;
+    this.centre = boite.getCenter(new THREE.Vector3());
+    this.taille = boite.getSize(new THREE.Vector3());
+  }
+
+  #menage() {
+    const utiles = new Set(this.monde.children.map((o) => o.userData.nom));
+    for (const [nom, p] of this.cache) {
+      if (this.cache.size <= 24) break;
+      if (utiles.has(nom)) continue;
+      this.cache.delete(nom);
+      p.then((o) => o.traverse((n) => { if (n.isMesh && n.material !== CONTOUR) { n.geometry.dispose(); n.material.dispose(); } }), () => {});
+    }
+  }
+
+  #mesurer() {
+    const { clientWidth: l, clientHeight: h } = this.canvas.parentElement;
+    if (!l || !h) return;
+    this.rendu.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+    this.rendu.setSize(l, h, false);
+    this.largeur = l;
+    this.aspect = l / h;
+    this.#dessiner();
+  }
+
+  #placer(aspect) {
+    const { x, y, z } = this.taille;
+    const large = Math.hypot(x, z);
+    const h = Math.max(y, large / aspect) * 1.14 / this.zoom;
+    const d = h / 2 / Math.tan(this.cam.fov * Math.PI / 360) + large / 2;
+    const a = this.angle, e = this.hauteur, c = this.centre;
+    this.cam.aspect = aspect;
+    this.cam.position.set(c.x + Math.sin(a) * Math.cos(e) * d, c.y + Math.sin(e) * d, c.z + Math.cos(a) * Math.cos(e) * d);
+    this.cam.lookAt(c);
+    this.cam.updateProjectionMatrix();
+    this.jour.position.set(c.x + Math.sin(a - 0.55) * 3, c.y + 2.6, c.z + Math.cos(a - 0.55) * 3);
+    this.jour.target.position.copy(c);
+  }
+
+  #dessiner() {
+    cancelAnimationFrame(this.image);
+    this.image = 0;
+    if (!this.aspect) return;
+    this.#placer(this.aspect);
+    this.rendu.render(this.scene, this.cam);
+  }
+
+  /* Un doigt tourne, deux doigts ou la molette zooment, les flèches tournent. */
+  #gestes() {
+    const c = this.canvas, doigts = new Map();
+    let ecart = 0;
+    const borner = (z) => Math.max(0.7, Math.min(5, z));
+    const fin = (e) => { doigts.delete(e.pointerId); ecart = 0; };
+    c.addEventListener('pointerdown', (e) => { doigts.set(e.pointerId, [e.clientX, e.clientY]); try { c.setPointerCapture(e.pointerId); } catch { /* pointeur déjà levé */ } });
+    c.addEventListener('pointermove', (e) => {
+      const p = doigts.get(e.pointerId);
+      if (!p) return;
+      const dx = e.clientX - p[0], dy = e.clientY - p[1];
+      doigts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (doigts.size === 2) {
+        const [a, b] = [...doigts.values()], l = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (ecart) this.zoom = borner(this.zoom * l / ecart);
+        ecart = l;
+      } else {
+        this.angle -= dx / Math.min(this.largeur, 520) * 4;
+        this.hauteur = Math.max(-0.5, Math.min(1.2, this.hauteur + dy * 0.004));
+      }
+      this.demander();
+    });
+    c.addEventListener('pointerup', fin);
+    c.addEventListener('pointercancel', fin);
+    c.addEventListener('wheel', (e) => { e.preventDefault(); this.zoom = borner(this.zoom * Math.exp(-e.deltaY * 0.0012)); this.demander(); }, { passive: false });
+    c.addEventListener('keydown', (e) => {
+      const a = { ArrowLeft: 0.25, ArrowRight: -0.25 }[e.key];
+      if (a) { this.tourner(a); e.preventDefault(); e.stopPropagation(); }
+    });
+  }
+}

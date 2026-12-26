@@ -1,0 +1,16 @@
+{
+  "name": "astropolis-autre",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "http-server -c-1 -p 8080 .",
+    "donnees": "python3 outils/construire.py",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.1.0",
+    "@gltf-transform/extensions": "^4.1.0",
+    "@gltf-transform/functions": "^4.1.0",
+    "http-server": "^14.1.1"
+  }
+}

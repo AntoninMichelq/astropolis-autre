@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventaire Astropolis</title>
+<meta name="claude:search" content="Inventaire de tous les assets du jeu Astropolis : habits, chaussures, accessoires, personnages, textures, références et fichiers. On parcourt une grille façon inventaire de jeu, on fait tourner chaque pièce en 3D, on modifie sa fiche (nom, statut, catégorie, coloris, notes) et on compose des tenues. Fond clair ou nuit, cases grises et accent turquoise. Autres noms : gestionnaire d'assets, asset manager, catalogue.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="page">
+  <header>
+    <h1>Inventaire Astropolis</h1>
+    <p id="etat" role="status">Chargement de l’inventaire…</p>
+    <div class="outils">
+      <button id="annuler" class="rond" aria-label="Annuler la dernière modification" disabled><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button id="choisir" aria-pressed="false">Sélectionner</button>
+      <button id="ajouter" class="plein">Ajouter</button>
+    </div>
+  </header>
+  <nav id="categories" aria-label="Catégories"></nav>
+  <main>
+    <div id="barre">
+      <div id="statuts" role="group" aria-label="Filtrer par statut"></div>
+      <div id="filtres">
+        <input id="recherche" type="search" placeholder="Chercher un nom, un coloris, une note" aria-label="Chercher" autocomplete="off">
+        <select id="f-corps" aria-label="Corps"><option value="">Tous les corps</option><option value="femme">Femme</option><option value="homme">Homme</option></select>
+        <select id="f-style" aria-label="Style"></select>
+      </div>
+    </div>
+    <div id="grille"></div>
+  </main>
+  <aside id="fiche" aria-label="Fiche" hidden>
+    <div id="vue">
+      <div id="cadre">
+        <canvas id="scene" tabindex="0" aria-label="Aperçu 3D, à faire tourner"></canvas>
+        <img id="photo" alt="" hidden>
+      </div>
+      <p id="charge" hidden>Chargement du modèle…</p>
+      <button id="fermer" class="rond" aria-label="Fermer la fiche"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div id="passer">
+        <button class="rond" data-pas="-1" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="rond" data-pas="1" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div id="vues"></div>
+    </div>
+    <div id="champs"></div>
+  </aside>
+</div>
+<form id="lot" hidden aria-label="Modifier la sélection"></form>
+<dialog id="creer"><form id="f-creer"></form></dialog>
+<div id="mot" role="status"></div>
+<script src="lib/three.min.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
