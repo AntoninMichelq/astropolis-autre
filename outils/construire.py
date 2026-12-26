@@ -22,7 +22,7 @@ UNREAL = SITE.parent / "astropolis-unreal"  # copie de travail de la branche « 
 EXPORTS = {".fbx", ".png", ".py"}  # ce qui sert dans Unreal, copié tel quel ; les .blend sont trop gros pour GitHub
 CASE, COLONNES, LIGNES = 160, 12, 40  # au-delà de 40 lignes, une planche pèse trop en mémoire sur téléphone
 OBJETS = ("meubles", "exterieur")  # dossiers au même format de catalogue
-PAR_PAQUET, PAR_PAQUET_OBJETS = 6, 12  # mêmes valeurs que dans outils/modeles.mjs
+PAR_PAQUET, PAR_PAQUET_OBJETS = 6, 24  # mêmes valeurs que dans outils/modeles.mjs
 
 
 class Planches:

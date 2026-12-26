@@ -13,7 +13,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads';
 
-const PAR_PAQUET = 6, PAR_PAQUET_OBJETS = 12; // mêmes valeurs que dans outils/construire.py
+const PAR_PAQUET = 6, PAR_PAQUET_OBJETS = 24; // mêmes valeurs que dans outils/construire.py
 const COEURS = 4;
 
 /** Répartit les modèles, catégorie par catégorie, dans l'ordre du catalogue : un ajout ne change que le dernier paquet. */
