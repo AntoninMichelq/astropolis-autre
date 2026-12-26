@@ -160,3 +160,4 @@ dialog h2 { font-size: 26px }
   .choix { grid-template-columns: repeat(2, 1fr) }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+#champs p a { color: inherit }

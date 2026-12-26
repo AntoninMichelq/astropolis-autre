@@ -57,6 +57,8 @@ def planche(feuille):
 
 def habits(planches):
     source = json.loads((RACINE / "habits/catalogue.json").read_text())
+    refaits = RACINE / "habits/scripts/refaits.json"  # FBX publiés à passer au correctif avant l'import
+    a_corriger = set(json.loads(refaits.read_text())["fbx_a_corriger_avec_le_correctif"]) if refaits.exists() else set()
     assets, rang = [], {}
     for m in source["modeles"]:
         cat = m["emplacement"]
@@ -82,6 +84,8 @@ def habits(planches):
             a["marque"] = m["marque"]
         if m.get("logo_visible"):
             a["logo"] = True
+        if any(f in a_corriger for f in m["fbx"].values()):
+            a["correctif"] = True
         for champ, cle in (("couvre", "couvre_chaussures"), ("epais", "epais"), ("capuche", "capuche"),
                            ("manches", "manches"), ("tailleLarge", "taille_large"), ("cachePar", "cache_par")):
             if m.get(cle):

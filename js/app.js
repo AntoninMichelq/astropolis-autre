@@ -7,6 +7,7 @@ const magasin = new Magasin();
 const ETOILE = '<path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z"/>';
 /** Les fichiers pour Unreal sont sur une branche à part du repo : ils pèsent trop lourd pour le site. */
 const UNREAL = 'https://raw.githubusercontent.com/AntoninMichelq/astropolis-autre/unreal/';
+const CORRECTIF = 'https://github.com/AntoninMichelq/astropolis-autre/tree/unreal/habits/correctif';
 const SEXES = [['femme', 'Femme'], ['homme', 'Homme']];
 
 let catalogue = { planches: {}, tenues: [], assets: [] };
@@ -217,7 +218,7 @@ function champsAsset(a) {
     <button id="favori" class="rond" data-action="favori" aria-pressed="${!!a.favori}" aria-label="Favori"><svg viewBox="0 0 24 24">${ETOILE}</svg></button></div>
   <div class="choix" role="group" aria-label="Statut">${STATUTS.map(([k, n]) => `<button data-mettre="${k}" style="--c:var(--${k})" aria-pressed="${a.statut === k}"><i class="point"></i>${n}</button>`).join('')}</div>
   ${a.liens ? `<div class="rang">${a.liens.map(([texte, url]) => `<a class="doux" href="${esc(url)}" target="_blank" rel="noopener">${esc(texte)}</a>`).join('')}</div>` : ''}
-  ${a.unreal ? `<section><h2>Pour Unreal</h2><ul>${a.unreal.map(([f, t]) => `<li><span>${esc(f.split('/').at(-1))} <small>${poids(t)}</small></span><a class="doux" href="${UNREAL}${f.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">Télécharger</a></li>`).join('')}</ul></section>` : ''}
+  ${a.unreal ? `<section><h2>Pour Unreal</h2><ul>${a.unreal.map(([f, t]) => `<li><span>${esc(f.split('/').at(-1))} <small>${poids(t)}</small></span><a class="doux" href="${UNREAL}${f.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">Télécharger</a></li>`).join('')}</ul>${a.correctif ? `<p>Avant l’import, passer ce haut au <a href="${CORRECTIF}" target="_blank" rel="noopener">correctif des hauts</a>. Sinon, le bas peut le traverser sous une veste.</p>` : ''}</section>` : ''}
   ${v ? `<section><h2>Coloris</h2><div class="coloris">${a.variantes.map((x) => `<button data-coloris="${esc(x.id)}" aria-pressed="${x === v}" class="${x.masque ? 'cache' : ''}"><span class="case">${mini(a, x, sexe)}</span>${esc(x.nom)}</button>`).join('')}</div>
     <div class="edition"><label><span>Nom du coloris</span><input id="c-coloris" data-variante="nom" value="${esc(v.nom)}" maxlength="40"></label>
       <div class="teintes">${['Principale', 'Secondaire', 'Accent'].slice(0, v.couleurs.length).map((n, i) => `<label><span>${n}</span><input type="color" id="c-teinte-${i}" data-teinte="${i}" value="${esc(v.couleurs[i])}"></label>`).join('')}</div>
