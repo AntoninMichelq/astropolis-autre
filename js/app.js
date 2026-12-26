@@ -1,4 +1,4 @@
-import { STATUTS, CATEGORIES, MODES, LIEUX, STYLES, STYLES_DECO, nomStyle, modeDe, parLieu, libelle, emplacement, nomEmplacement, fusionner, passe, compter, estCouleur } from './fiches.js';
+import { STATUTS, CATEGORIES, MODES, STYLES, STYLES_DECO, nomStyle, modeDe, parLieu, lieuxDe, libelle, emplacement, nomEmplacement, fusionner, passe, compter, estCouleur } from './fiches.js';
 import { Magasin } from './magasin.js';
 
 const $ = (id) => document.getElementById(id);
@@ -87,16 +87,17 @@ const pile = (t) => `<span class="pile">${t.pieces.filter(([p]) => parId.has(p))
 
 /* ---------- liste ---------- */
 
-const TOUJOURS = ['habits', 'meubles', 'batiments']; // modes montrés même vides
+const TOUJOURS = ['habits', 'meubles', 'batiments', 'exterieur']; // modes montrés même vides
 const boutons = (lignes, attribut, choisi) => lignes.map(([k, nom, nb]) =>
   `<button data-${attribut}="${esc(k)}" aria-current="${k === choisi}">${esc(nom)}<small>${nb}</small></button>`).join('');
 
-/** Onglets d'un mode : ses catégories, ou les lieux pour les meubles et les bâtiments. */
+/** Onglets d'un mode : ses catégories, ou les lieux pour les meubles, les bâtiments et l'extérieur. */
 function onglets(mode) {
   const l = assets.filter((a) => passe(a, { mode }));
   const n = new Map();
   for (const a of l) for (const k of parLieu(a.cat) ? a.lieux : [a.cat]) n.set(k, (n.get(k) || 0) + 1);
-  const connus = [...CATEGORIES, ...LIEUX];
+  const [, , [premiere]] = MODES.find(([k]) => k === mode);
+  const connus = parLieu(premiere) ? lieuxDe(premiere) : CATEGORIES;
   const cles = [...connus.map(([k]) => k).filter((k) => n.has(k)), ...[...n.keys()].filter((k) => !connus.some(([c]) => c === k))];
   const lignes = cles.map((k) => [k, libelle(connus, k), n.get(k)]);
   if (mode === 'habits') lignes.push(['tenues', 'Tenues', tenues.length]);
@@ -206,15 +207,16 @@ function champsAsset(a) {
   const visiblesV = a.variantes?.filter((x) => !x.masque).length;
   const infos = [a.dimensions && `${a.dimensions.join(' × ')} cm (largeur, profondeur, hauteur)`, a.triangles && `${a.triangles.toLocaleString('fr-FR')} triangles`].filter(Boolean).join(', ');
   const enLieux = parLieu(a.cat), styles = enLieux ? STYLES_DECO : STYLES;
-  const lieux = [...LIEUX, ...a.lieux.filter((l) => !LIEUX.some(([k]) => k === l)).map((l) => [l, libelle([], l)])];
+  const lieux = [...lieuxDe(a.cat), ...a.lieux.filter((l) => !lieuxDe(a.cat).some(([k]) => k === l)).map((l) => [l, libelle([], l)])];
   const marque = catalogue.marques?.find((m) => m.id === a.marque);
-  const marques = (catalogue.marques || []).filter((m) => m === marque || (m.pour || 'habits') === (enLieux ? 'meubles' : modeDe(a.cat)));
+  const marques = (catalogue.marques || []).filter((m) => m === marque || (enLieux ? ['meubles', 'exterieur'].includes(m.pour) : (m.pour || 'habits') === modeDe(a.cat)));
   const exportes = new Set((a.unreal || []).map(([f]) => f.split('/').at(-1)));
   const autres = a.fichiers.filter((f) => !exportes.has(f.split('/').at(-1)));
   return `
   <div class="titre"><input id="c-nom" data-champ="nom" value="${esc(a.nom)}" aria-label="Nom" maxlength="80">
     <button id="favori" class="rond" data-action="favori" aria-pressed="${!!a.favori}" aria-label="Favori"><svg viewBox="0 0 24 24">${ETOILE}</svg></button></div>
   <div class="choix" role="group" aria-label="Statut">${STATUTS.map(([k, n]) => `<button data-mettre="${k}" style="--c:var(--${k})" aria-pressed="${a.statut === k}"><i class="point"></i>${n}</button>`).join('')}</div>
+  ${a.liens ? `<div class="rang">${a.liens.map(([texte, url]) => `<a class="doux" href="${esc(url)}" target="_blank" rel="noopener">${esc(texte)}</a>`).join('')}</div>` : ''}
   ${a.unreal ? `<section><h2>Pour Unreal</h2><ul>${a.unreal.map(([f, t]) => `<li><span>${esc(f.split('/').at(-1))} <small>${poids(t)}</small></span><a class="doux" href="${UNREAL}${f.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">Télécharger</a></li>`).join('')}</ul></section>` : ''}
   ${v ? `<section><h2>Coloris</h2><div class="coloris">${a.variantes.map((x) => `<button data-coloris="${esc(x.id)}" aria-pressed="${x === v}" class="${x.masque ? 'cache' : ''}"><span class="case">${mini(a, x, sexe)}</span>${esc(x.nom)}</button>`).join('')}</div>
     <div class="edition"><label><span>Nom du coloris</span><input id="c-coloris" data-variante="nom" value="${esc(v.nom)}" maxlength="40"></label>
@@ -226,7 +228,7 @@ function champsAsset(a) {
     <label><span>Style</span><select id="c-style" data-champ="style">${options(styles.some(([k]) => k === a.style) ? styles : [...styles, [a.style, nomStyle(a.style)]], a.style)}</select></label></div>
   ${marques.length ? `<label><span>Marque</span><select id="c-marque" data-champ="marque">${options([['', 'Aucune'], ...marques.map((m) => [m.id, m.nom])], a.marque)}</select></label>
   ${marque ? `<div class="marque"><img src="${esc(adresse(marque.logo))}" alt="Logo ${esc(marque.nom)}"><p>${esc(marque.phrase)}${a.logo ? '<br>Le logo est visible sur le modèle.' : ''}</p></div>` : ''}` : ''}
-  ${enLieux ? `<div><span class="etiquette">Où le placer</span><div class="coches">${lieux.map(([k, n]) => `<label><input type="checkbox" data-lieu-asset="${esc(k)}" ${a.lieux.includes(k) ? 'checked' : ''}>${esc(n)}</label>`).join('')}</div></div>`
+  ${enLieux ? `<div><span class="etiquette">${a.cat === 'exterieur' ? 'Familles' : 'Où le placer'}</span><div class="coches">${lieux.map(([k, n]) => `<label><input type="checkbox" data-lieu-asset="${esc(k)}" ${a.lieux.includes(k) ? 'checked' : ''}>${esc(n)}</label>`).join('')}</div></div>`
     : modeDe(a.cat) === 'habits' || a.corps.length ? `<div><span class="etiquette">Pour qui</span><div class="coches">${SEXES.map(([k, n]) => `<label><input type="checkbox" id="c-corps-${k}" data-corps="${k}" ${a.corps.includes(k) ? 'checked' : ''}>${n}</label>`).join('')}</div></div>` : ''}
   <label><span>Étiquettes, séparées par des virgules</span><input id="c-tags" data-champ="tags" value="${esc(a.tags.join(', '))}"></label>
   <label><span>Notes</span><textarea id="c-notes" data-champ="notes" placeholder="Ce qu’il faut corriger, où l’utiliser…">${esc(a.notes)}</textarea></label>
@@ -274,7 +276,7 @@ function dessinerVues(a) {
   const base = bases.get(a.id);
   $('vues').innerHTML = a.planche ? duo([['seul', 'Pièce'], ['porte', 'Portée']], porte ? 'porte' : 'seul', 'vue')
     + (base.corps.length > 1 ? duo(SEXES, sexe, 'sexe') : '')
-    : a.paquet ? duo([['seul', a.cat === 'batiment' ? 'Bâtiment' : 'Meuble'], ['porte', 'À côté d’un perso']], porte ? 'porte' : 'seul', 'vue')
+    : a.paquet ? duo([['seul', { batiment: 'Bâtiment', exterieur: 'Objet' }[a.cat] || 'Meuble'], ['porte', 'À côté d’un perso']], porte ? 'porte' : 'seul', 'vue')
       + (base.mobiles ? `<div class="duo"><button data-mobiles aria-pressed="${enMouvement}">${verbeMobiles(base.mobiles)[+enMouvement]}</button></div>` : '') : '';
 }
 
@@ -490,7 +492,7 @@ async function creer(e) {
   }
   const chemin = $('n-fichier').value.trim(), id = `ajout_${cle}`;
   const ok = ecrire([['fiches', id, {
-    ajout: true, nom, cat: $('n-cat').value, style: $('n-style').value, corps: [], ...(parLieu($('n-cat').value) && LIEUX.some(([k]) => k === filtres.cat) ? { lieux: [filtres.cat] } : {}), fichiers: chemin ? [chemin] : [], ...(image ? { image } : {}), maj: Date.now(),
+    ajout: true, nom, cat: $('n-cat').value, style: $('n-style').value, corps: [], ...(parLieu($('n-cat').value) && lieuxDe($('n-cat').value).some(([k]) => k === filtres.cat) ? { lieux: [filtres.cat] } : {}), fichiers: chemin ? [chemin] : [], ...(image ? { image } : {}), maj: Date.now(),
   }]]);
   bouton.disabled = false; bouton.textContent = 'Créer';
   if (ok) { $('creer').close(); ouvrir('asset', id); }

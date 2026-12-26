@@ -31,8 +31,8 @@ npm test                                               # vérifie que chaque fic
 
 `construire.py` range aussi les fichiers pour Unreal dans `../astropolis-unreal`, copie de travail de la branche `unreal` : les y enregistrer et les envoyer avant le site.
 
-- Les habits viennent de `habits/catalogue.json`, les meubles et bâtiments de `meubles/catalogue.json`.
-- Les modes (Habits, Meubles, Bâtiments…) et leurs catégories sont dans `js/fiches.js`.
+- Les habits viennent de `habits/catalogue.json`, les meubles et bâtiments de `meubles/catalogue.json`, les objets d'extérieur de `exterieur/catalogue.json`.
+- Les modes (Habits, Meubles, Bâtiments, Extérieur…) et leurs catégories sont dans `js/fiches.js`.
 - Les autres assets sont listés à la main dans `outils/autres.json`, les tenues de départ dans `outils/tenues.json`.
 
 ## Importer dans Unreal Engine 5.9

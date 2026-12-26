@@ -1,6 +1,6 @@
 // Compresse les GLB des habits et les range par paquets de quelques modèles dans modeles/*.bin.
 // Usage : node outils/modeles.mjs <dossier du projet> [--leger <dossier de sortie>]
-// Lit habits/catalogue.json et meubles/catalogue.json.
+// Lit le catalogue.json de habits/, meubles/ et exterieur/.
 // --leger : habits environ 40 % plus légers (moins de triangles, positions sur 12 bits, ombrage sur 32 niveaux) pour
 // l'inventaire claude.ai, limité à 256 Mio. La sortie par défaut, modeles/, sert au site public.
 // Paquet (gzip) : longueur de la table (4 octets), table JSON { nom: [début, longueur] }, puis les GLB.
@@ -21,7 +21,7 @@ export function repartir(modeles, objets = []) {
   const parCat = new Map();
   const ranger = (cat, glb) => parCat.set(cat, [...(parCat.get(cat) || []), glb]);
   for (const m of modeles) ranger(m.emplacement, Object.fromEntries(m.corps.map((s) => [`${s}_${m.id}`, `habits/${m.glb[s]}`])));
-  for (const m of objets) ranger(m.type, { [m.id]: `meubles/${m.glb}` });
+  for (const m of objets) ranger(m.type, { [m.id]: `${m.dossier}/${m.glb}` });
   const paquets = { corps: { corps_femme: 'habits/glb/corps_femme.glb', corps_homme: 'habits/glb/corps_homme.glb' } };
   for (const [cat, liste] of parCat) {
     const taille = objets.some((m) => m.type === cat) ? PAR_PAQUET_OBJETS : PAR_PAQUET;
@@ -89,7 +89,7 @@ if (!isMainThread) {
   fs.mkdirSync(sortie, { recursive: true });
   fs.mkdirSync(cache, { recursive: true });
   const lire = (d) => { const f = path.join(source, d, 'catalogue.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)).modeles : []; };
-  const paquets = Object.entries(repartir(lire('habits'), lire('meubles')));
+  const paquets = Object.entries(repartir(lire('habits'), ['meubles', 'exterieur'].flatMap((dossier) => lire(dossier).map((m) => ({ ...m, dossier })))));
   const changes = [];
   await Promise.all(Array.from({ length: COEURS }, (_, k) => new Promise((ok, ko) => {
     const w = new Worker(import.meta.filename, { workerData: { source, sortie, cache, leger, liste: paquets.filter((_, i) => i % COEURS === k) } });
