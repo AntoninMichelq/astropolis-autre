@@ -64,7 +64,7 @@ uniform samplerCube env; uniform vec3 envPos, bMin, bMax; uniform sampler2D imag
   uniform sampler2D carte;
 #endif
 #ifdef ARTICLE
-  uniform sampler2D etiquette; uniform vec3 fond;
+  uniform sampler2D etiquette, orm, relief; uniform vec3 fond;
 #endif
 centroid in vec3 vP, vN, vL, vC; centroid in vec2 vT, vU; flat in vec4 vM; flat in vec4 vI; flat in float vS;
 out vec4 sortie;
@@ -77,6 +77,10 @@ void main() {
   if (miroir > .5 && vP.y < .004) discard;
   bool face = gl_FrontFacing; if (miroir > .5) face = !face;
   vec3 v = normalize(cameraPosition - vP), n = normalize(vN);
+  #if defined(VITRE) && (defined(MEUBLE) || defined(ARTICLE))
+    if (!face) discard; // une vitre a deux faces : une seule couche suffit
+    vec3 plan = normalize(cross(dFdx(vP), dFdy(vP))); if (dot(plan, v) < 0.) plan = -plan; if (dot(n, plan) < .85) n = plan; // vitre plate aux bords arrondis
+  #endif
   #ifdef CARTE
     if (!face) discard;
   #else
@@ -91,7 +95,10 @@ void main() {
     if (vI.y > .5 && vS < 2.5) { vec4 t = texture(fils, vec3(vT * vec2(.12, .5), 6.)); n = tourner(n, (t.ba - .5) * 1.1); c *= t.r * 1.59; ru = .4; }
   #elif defined(ARTICLE)
     #ifdef ETIQUETTE
-      c = lin(texture(etiquette, vT).rgb) * fond;
+      c = lin(texture(etiquette, vT).rgb) * fond; vec4 t = texture(orm, vT); ru = clamp(t.g, .08, 1.); me = t.b; c *= mix(1., t.r, .6);
+      #ifdef RELIEF
+        vec4 r = texture(relief, vT); n = tourner(n, vec2(r.r - .5, .5 - r.g) * 2.);
+      #endif
     #else
       c = fond;
     #endif
@@ -124,7 +131,7 @@ void main() {
   vec3 col = dif * (1. - S * (1. - me)) + E * S * envForce;
   vec3 h = normalize(v + D); float al = max(ru * ru, .02), nh = max(dot(n, h), 0.), dd = nh * nh * (al * al - 1.) + 1.; col += lv * fo * min(al * al / (dd * dd) * .25, 6.) * max(dot(n, D), 0.) * mix(F0, vec3(1.), .04) * occ * .55;
   if (em > 0.) col = vS < -.5 ? c * em * 1.5 : mix(c, vec3(1.), .06) * em * 1.0;
-  if (op < .99) { float fr = clamp(dot(S, vec3(.33)) * 1.6 + op, 0., 1.); sortie = vec4(col * op + E * S * envForce, fr); if (envForce < .01) sortie = vec4(0.); }
+  if (op < .99) { vec3 re = min(E, vec3(1.6)) * S * envForce; sortie = vec4(col * op * .35 + re, clamp(dot(S, vec3(.33)) + op * .5, 0., 1.)); if (envForce < .01) sortie = vec4(0.); }
   else sortie = vec4(col, 1.);
   sortie.rgb = min(sortie.rgb, vec3(9.));
 }`;

@@ -108,7 +108,7 @@ const tirer = () => { if (monde) vueFinale.fin.uniforms.balance.value.fromArray(
 /* ---- objet tenu en main */
 let tenu = null;
 const vise = new THREE.Vector3(), tour = new THREE.Quaternion(), angle = new THREE.Euler();
-function prendre(objet) { tenu = { objet, maillage: monde.prendre(objet), t: 0, dos: false }; tenu.p0 = tenu.maillage.position.clone(); tenu.q0 = tenu.maillage.quaternion.clone(); scene.add(tenu.maillage); demander(); }
+function prendre(objet) { tenu = { objet, maillage: monde.prendre(objet), t: 0, dos: false }; tenu.p0 = tenu.maillage.position.clone(); tenu.q0 = tenu.maillage.quaternion.clone(); scene.add(tenu.maillage); monde.auChangement = demander; demander(); }
 function reposer() { if (!tenu) return; scene.remove(tenu.maillage); monde?.reposer(tenu.objet); tenu = null; demander(); }
 /** Amène l'objet devant les yeux ; vrai tant qu'il bouge. */
 function tenir(dt) {
@@ -125,6 +125,7 @@ function dessiner(t) {
   const suite = mode === 'visite' && bouger(dt);
   mode === 'visite' ? placerVisite() : placerPlan();
   const bouge = tenir(dt);
+  if (mode === 'visite') monde.suivre(cam.position);
   tirer();
   if (mode === 'visite') {
     const v = tenu ? null : porteVisee(monde, moi), b = tenu || v ? null : monde.viser(cam);
@@ -157,7 +158,7 @@ async function ouvrir(id, direct) {
   const l = lieux.find((x) => x.id === id) || lieux[0], tour = ++tourCharge;
   for (const b of $('etagere').children) b.setAttribute('aria-current', b.dataset.id === l.id);
   $('etagere').querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: sobre || !monde ? 'auto' : 'smooth' });
-  $('nom').textContent = l.nom; $('detail').textContent = `${l.genre}, ${l.surface} m², ${l.livres ? `${l.livres.toLocaleString("fr")} livres à prendre en main` : `${l.meubles} meubles et objets`}`;
+  $('nom').textContent = l.nom; $('detail').textContent = `${l.genre}, ${l.surface} m², ${l.livres ? `${l.livres.toLocaleString("fr")} livres à prendre en main` : l.articles ? `${l.articles.toLocaleString("fr")} articles à prendre en main` : `${l.meubles} meubles et objets`}`;
   $('attente').hidden = false; $('visiter').disabled = true; $('alerte').hidden = true;
   try {
     const m = await charger(l.id, (k) => { if (tour === tourCharge) $('barre').style.transform = `scaleX(${k})`; });
@@ -213,7 +214,7 @@ function remplir() {
   }));
 }
 /* Prise de vue pour les vignettes et les contrôles : voir outils/photos_interieurs.mjs. */
-window.photo = { prendre(i) { prendre(monde.objets[i]); tenu.t = 1; tenir(0); tirer(); }, reposer, pret: () => !!monde && $('attente').hidden, poser(x, y, z, cx, cy, cz) { changer('visite'); cancelAnimationFrame(image); image = 0; cam.clearViewOffset(); cam.fov = 66; cam.near = .05; cam.far = 400; cam.position.set(x / 100, z / 100, -y / 100); cam.lookAt(cx / 100, cz / 100, -cy / 100); cam.updateProjectionMatrix(); tirer(); }, monde: () => monde, moi, vue, ouvrir, changer, rendre() { placerPlan(); tirer(); } };
+window.photo = { prendre(i) { prendre(monde.objets[i]); tenu.t = 1; tenir(0); tirer(); }, reposer, pret: () => !!monde && $('attente').hidden, poser(x, y, z, cx, cy, cz) { changer('visite'); cancelAnimationFrame(image); image = 0; cam.clearViewOffset(); cam.fov = 66; cam.near = .05; cam.far = 400; cam.position.set(x / 100, z / 100, -y / 100); cam.lookAt(cx / 100, cz / 100, -cy / 100); cam.updateProjectionMatrix(); monde.suivre(cam.position); tirer(); }, monde: () => monde, moi, vue, ouvrir, changer, rendre() { placerPlan(); tirer(); } };
 
 lieux = await (await fetch('lieux.json')).json();
 const genres = [...new Set(lieux.map((l) => l.genre))];

@@ -1,4 +1,5 @@
 [
 {"id": "bibliotheque", "nom": "Grande bibliothèque", "genre": "Culture", "surface": 208, "meubles": 101, "livres": 6470},
+{"id": "epicerie", "nom": "Épicerie Coin Vert", "genre": "Commerce", "surface": 109, "meubles": 58, "articles": 4459},
 {"id": "laverie", "nom": "Laverie automatique", "genre": "Services", "surface": 66, "meubles": 35}
 ]
