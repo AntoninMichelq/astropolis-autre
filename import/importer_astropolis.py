@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Astropolis : importe les habits, les meubles et les persos dans Unreal Engine 5.9, puis contrôle chaque asset.
+"""Astropolis : importe les habits, les meubles, les objets d'extérieur, les livres et les persos dans Unreal Engine 5.9, puis contrôle chaque asset.
 
 Dans Unreal, barre de commande en bas (mode « Cmd ») :
     py "C:/chemin/unreal/importer_astropolis.py" essai "C:/chemin/des/fbx"
 
 Commandes, à lancer dans cet ordre :
-    essai      24 assets pris dans chaque sorte, posés en ligne dans le niveau ouvert
+    essai      40 assets pris dans chaque sorte, posés en ligne dans le niveau ouvert
     habits     les deux corps et tous les habits
     meubles    tous les meubles et appareils
+    exterieur  tous les objets de rue
+    livres     les livres, leurs animations et leurs pages
     persos     les deux persos complets, avec leurs textures
     coloris    les matières de tous les autres coloris
     verifier   recontrôle ce qui est déjà importé, sans rien importer
@@ -29,7 +31,7 @@ import unreal
 RACINE = "/Game/Astropolis"
 MATIERES = RACINE + "/Matieres"
 ICI = os.path.dirname(os.path.abspath(__file__))
-COMMANDES = ("essai", "habits", "meubles", "persos", "coloris", "verifier")
+COMMANDES = ("essai", "habits", "meubles", "exterieur", "livres", "persos", "coloris", "verifier")
 CVAR = "Interchange.FeatureFlags.Import.FBX"
 ECART = 0.5  # cm, écart accepté sur les tailles et les positions
 PAQUET = 40  # nombre d'imports entre deux nettoyages de la mémoire
@@ -79,8 +81,8 @@ def matiere_mere(nom):
     sommets = noeud(unreal.MaterialExpressionVertexColor, -700, -80)
     ombre = noeud(unreal.MaterialExpressionLinearInterpolate, -450, -80, const_b=1.0)
     ok = []
-    if nom == "M_Astro_Texture":
-        texture = noeud(unreal.MaterialExpressionTextureSampleParameter2D, -700, -560, parameter_name="Texture")
+    if nom in ("M_Astro_Texture", "M_Astro_Page"):  # « Page » : image que le jeu change pendant la lecture
+        texture = noeud(unreal.MaterialExpressionTextureSampleParameter2D, -700, -560, parameter_name=nom[8:])
         teinte = noeud(unreal.MaterialExpressionMultiply, -450, -400)
         ok += [mel.connect_material_expressions(texture, "RGB", teinte, "A"),
                mel.connect_material_expressions(couleur, "", teinte, "B")]
@@ -117,8 +119,7 @@ def matiere_mere(nom):
 _meres, _instances, _fichiers = {}, {}, {}
 
 
-def importer_texture(nom):
-    dossier = RACINE + "/Personnages/Textures"
+def importer_texture(nom, dossier):
     if not lib.does_asset_exist(dossier + "/" + nom):
         if nom not in _fichiers:
             raise RuntimeError("texture %s.png introuvable" % nom)
@@ -138,7 +139,7 @@ def instance(cle, donnees):
     if lib.does_asset_exist(chemin):
         mi = lib.load_asset(chemin)
     else:
-        mere = "M_Astro_Texture" if v.get("texture") else "M_Astro_Verre" if v["opacite"] < 1 else "M_Astro"
+        mere = "M_Astro_Page" if v.get("page") else "M_Astro_Texture" if v.get("texture") else "M_Astro_Verre" if v["opacite"] < 1 else "M_Astro"
         if mere not in _meres:
             _meres[mere] = matiere_mere(mere)
         mi = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
@@ -150,7 +151,7 @@ def instance(cle, donnees):
         if v["opacite"] < 1:
             mel.set_material_instance_scalar_parameter_value(mi, "Opacite", v["opacite"])
         if v.get("texture"):
-            mel.set_material_instance_texture_parameter_value(mi, "Texture", importer_texture(v["texture"]))
+            mel.set_material_instance_texture_parameter_value(mi, mere[8:], importer_texture(v["texture"], v["dossier"]))
         mel.update_material_instance(mi)
         lib.save_loaded_asset(mi)
     _instances[cle] = mi
@@ -180,7 +181,7 @@ def nom_emplacement(s):
 
 # ---------------------------------------------------------------- import
 
-def options_interchange(squelette):
+def options_interchange(anime, squelette, animation):
     p = unreal.InterchangeGenericAssetsPipeline()
     regler(p, True, "use_source_name_for_asset")
     c = p.get_editor_property("common_meshes_properties")
@@ -201,7 +202,11 @@ def options_interchange(squelette):
     regler(m, True, "collision", "import_collision")
     regler(m, True, "import_collision_according_to_mesh_name")
     regler(m, True, "one_convex_hull_per_ucx")
-    regler(p.get_editor_property("animation_pipeline"), False, "import_animations")
+    a = p.get_editor_property("animation_pipeline")
+    regler(a, animation, "import_animations")
+    if animation:
+        regler(s, True, "import_only_animations")
+        regler(a, unreal.InterchangeAnimationRange.ANIMATED, "animation_range")
     mat = p.get_editor_property("material_pipeline")
     regler(mat, False, "import_materials")
     regler(mat.get_editor_property("texture_pipeline"), False, "import_textures")
@@ -210,18 +215,22 @@ def options_interchange(squelette):
     return pile, p  # p doit rester en vie jusqu'à la fin de l'import
 
 
-def options_anciennes(anime, squelette):
+def options_anciennes(anime, squelette, animation):
     o = unreal.FbxImportUI()
     regler(o, False, "automated_import_should_detect_type")
     regler(o, unreal.FBXImportType.FBXIT_SKELETAL_MESH if anime else unreal.FBXImportType.FBXIT_STATIC_MESH, "mesh_type_to_import")
     regler(o, anime, "import_as_skeletal")
-    regler(o, True, "import_mesh")
-    regler(o, False, "import_animations")
+    regler(o, not animation, "import_mesh")
+    regler(o, animation, "import_animations")
     regler(o, False, "create_physics_asset")
     regler(o, False, "import_materials")
     regler(o, False, "import_textures")
     if squelette:
         regler(o, squelette, "skeleton")
+    if animation:
+        regler(o, unreal.FBXImportType.FBXIT_ANIMATION, "mesh_type_to_import")
+        regler(o.get_editor_property("anim_sequence_import_data"), unreal.FBXAnimationLengthImportType.FBXALIT_ANIMATED_KEY, "animation_length")
+        return o, o
     d = o.get_editor_property("skeletal_mesh_import_data" if anime else "static_mesh_import_data")
     regler(d, unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS, "normal_import_method")
     regler(d, unreal.VertexColorImportOption.REPLACE, "vertex_color_import_option")
@@ -238,7 +247,8 @@ def options_anciennes(anime, squelette):
 
 
 def importer(fiche, chemin_fbx, squelette, ancien, refaire):
-    options, garde = options_anciennes(bool(fiche.get("os")), squelette) if ancien else options_interchange(squelette)
+    animation = "duree" in fiche
+    options, garde = (options_anciennes if ancien else options_interchange)(animation or bool(fiche.get("os")), squelette, animation)
     t = unreal.AssetImportTask()
     regler(t, chemin_fbx, "filename")
     regler(t, fiche["dossier"], "destination_path")
@@ -251,7 +261,7 @@ def importer(fiche, chemin_fbx, squelette, ancien, refaire):
     del garde
     mesh = charger(fiche)
     if mesh is None:  # importé sous un autre nom : on le renomme s'il n'y a pas de doute
-        type_ = unreal.SkeletalMesh if fiche.get("os") else unreal.StaticMesh
+        type_ = unreal.AnimSequence if animation else unreal.SkeletalMesh if fiche.get("os") else unreal.StaticMesh
         venus = [o for o in (lib.load_asset(str(c)) for c in t.get_editor_property("imported_object_paths")) if isinstance(o, type_)]
         if len(venus) == 1 and lib.rename_loaded_asset(venus[0], fiche["dossier"] + "/" + fiche["nom"]):
             mesh = charger(fiche)
@@ -291,10 +301,23 @@ def bonne_taille(b, fiche):
     return any(not loin(b.origin, x) and not loin(b.box_extent, y) for x, y in cas)
 
 
+def controler_animation(anim, fiche, donnees):
+    if not isinstance(anim, unreal.AnimSequence):
+        return ["mauvais type : " + type(anim).__name__]
+    e, modele = [], charger(donnees["assets"][fiche["squelette_de"]])
+    if abs(anim.get_play_length() - fiche["duree"]) > 0.02:
+        e.append("durée %.3f s au lieu de %.3f" % (anim.get_play_length(), fiche["duree"]))
+    if modele and anim.get_editor_property("skeleton") != modele.get_editor_property("skeleton"):
+        e.append("squelette différent de celui du livre")
+    return e
+
+
 def controler(mesh, fiche, donnees):
     """Compare l'asset d'Unreal à ce que contient le FBX. Renvoie la liste des écarts."""
     if mesh is None:
         return ["asset absent"]
+    if "duree" in fiche:
+        return controler_animation(mesh, fiche, donnees)
     e, anime = [], bool(fiche.get("os"))
     if anime != isinstance(mesh, unreal.SkeletalMesh):
         return ["mauvais type : " + type(mesh).__name__]
@@ -324,7 +347,7 @@ def controler(mesh, fiche, donnees):
                 if loin(sq.get_bone_transform(n, True).translation, os_[n]):
                     e.append("os mal placé : " + n)
         if fiche.get("squelette_de"):
-            corps = charger({"dossier": RACINE + "/Corps", "nom": fiche["squelette_de"]})
+            corps = charger(donnees["assets"][fiche["squelette_de"]])
             if corps and mesh.get_editor_property("skeleton") != corps.get_editor_property("skeleton"):
                 e.append("squelette différent de celui du corps")
     else:
@@ -332,7 +355,7 @@ def controler(mesh, fiche, donnees):
         n = sous.get_convex_collision_count(mesh) + sous.get_simple_collision_count(mesh)
         if n < fiche["collisions"]:
             e.append("collisions : %d au lieu de %d" % (n, fiche["collisions"]))
-        if not sous.has_vertex_colors(mesh):
+        if not fiche.get("sans_couleurs") and not sous.has_vertex_colors(mesh):
             e.append("couleurs de sommets absentes")
         for nom, pos in fiche.get("prises", {}).items():
             s = mesh.find_socket(nom)
@@ -362,8 +385,8 @@ def choisir(commande, donnees):
         return [A[n] for n in donnees["essai"]]
     if commande == "verifier":
         return [a for a in A.values() if lib.does_asset_exist(a["dossier"] + "/" + a["nom"])]
-    # les corps d'abord : ils créent les squelettes que les habits partagent
-    return sorted((a for a in A.values() if a["genre"] == commande), key=lambda a: not a.get("corps"))
+    # les corps d'abord, les animations à la fin : elles ont besoin des squelettes
+    return sorted((a for a in A.values() if a["genre"] == commande), key=lambda a: (not a.get("corps"), "duree" in a))
 
 
 def exposer(faits):
@@ -371,6 +394,8 @@ def exposer(faits):
     acteurs = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     x = 0.0
     for fiche in faits:
+        if "duree" in fiche:
+            continue
         demi = max(fiche["demi_taille"][0], 30)
         x += demi
         a = acteurs.spawn_actor_from_object(charger(fiche), unreal.Vector(x, 0, 0))
@@ -442,18 +467,20 @@ def traiter(fiche, fbx, commande, donnees, bilan, ancien, refaire, lod):
             return ["FBX introuvable"]
         squelette = None
         if fiche.get("squelette_de"):
-            corps = charger({"dossier": RACINE + "/Corps", "nom": fiche["squelette_de"]})
+            corps = charger(donnees["assets"][fiche["squelette_de"]])
             if corps is None:
-                return ["corps %s à importer d'abord" % fiche["squelette_de"]]
+                return ["%s à importer d'abord" % fiche["squelette_de"]]
             squelette = corps.get_editor_property("skeleton")
         mesh = importer(fiche, fbx[fiche["nom"]], squelette, ancien, refaire)
         if mesh is None:
             return ["import refusé, voir le journal"]
         bilan["importes"] += 1
-        inconnus = habiller(mesh, fiche, donnees)
+        inconnus = [] if "duree" in fiche else habiller(mesh, fiche, donnees)
+        for t in fiche.get("pages", []):
+            importer_texture(t, fiche["dossier"] + "/Textures")
         if isinstance(mesh, unreal.StaticMesh):
             bilan["prises_creees"] += prises(mesh, fiche)
-        elif lod and fiche["genre"] != "meubles":
+        elif lod and fiche["genre"] in ("habits", "persos"):
             unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem).regenerate_lod(mesh, 3)
         lib.save_directory(fiche["dossier"], True, False)
         return controler(mesh, fiche, donnees) + (["matière inconnue : %s" % inconnus] if inconnus else [])

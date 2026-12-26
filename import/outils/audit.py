@@ -1,6 +1,7 @@
 """Lit chaque FBX brut, sans l'importer, et note tout ce qui sert à Unreal.
 
 Usage : python3 -I audit.py <dossier des fbx> <fichier audit_*.json à écrire> [filtre]
+Les animations (A_*.fbx) sont lues par audit_animations.py.
 Demande le module Python bpy (4.2), pour son lecteur de FBX.
 """
 import sys,os,json,collections,warnings,numpy as np
@@ -95,6 +96,6 @@ def un(f):
     try:return f,lit(f)
     except Exception as e:return f,{'P':[f'illisible {type(e).__name__} {e}']}
 if __name__=='__main__':
-    d,sortie=sys.argv[1:3];F=[os.path.join(d,x) for x in sorted(os.listdir(d)) if x.endswith('.fbx') and (len(sys.argv)<4 or sys.argv[3] in x)]
+    d,sortie=sys.argv[1:3];F=[os.path.join(d,x) for x in sorted(os.listdir(d)) if x.endswith('.fbx') and not x.startswith('A_') and (len(sys.argv)<4 or sys.argv[3] in x)]
     with Pool(4) as p:R={os.path.basename(f):r for f,r in p.imap_unordered(un,F,4)}
     json.dump(R,open(sortie,'w'));print(len(R),'fichiers, avec alerte',sum(bool(r['P']) for r in R.values()))

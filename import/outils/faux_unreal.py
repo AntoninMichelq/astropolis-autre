@@ -44,7 +44,7 @@ class Obj:
     def set_editor_property(s,n,v,notify_mode=None):
         if n not in tout(s._n,'props'):raise Exception(f'{s._n}: Failed to find property {n}')
         s._p[n]=v
-SOUS=dict(common_meshes_properties='InterchangeGenericCommonMeshesProperties',common_skeletal_meshes_and_animations_properties='InterchangeGenericCommonSkeletalMeshesAndAnimationsProperties',mesh_pipeline='InterchangeGenericMeshPipeline',animation_pipeline='InterchangeGenericAnimationPipeline',material_pipeline='InterchangeGenericMaterialPipeline',texture_pipeline='InterchangeGenericTexturePipeline',skeletal_mesh_import_data='FbxSkeletalMeshImportData',static_mesh_import_data='FbxStaticMeshImportData')
+SOUS=dict(common_meshes_properties='InterchangeGenericCommonMeshesProperties',common_skeletal_meshes_and_animations_properties='InterchangeGenericCommonSkeletalMeshesAndAnimationsProperties',mesh_pipeline='InterchangeGenericMeshPipeline',animation_pipeline='InterchangeGenericAnimationPipeline',material_pipeline='InterchangeGenericMaterialPipeline',texture_pipeline='InterchangeGenericTexturePipeline',skeletal_mesh_import_data='FbxSkeletalMeshImportData',static_mesh_import_data='FbxStaticMeshImportData',anim_sequence_import_data='FbxAnimSequenceImportData')
 U=types.ModuleType('unreal');IMPL={}
 class Enum:
     def __init__(s,n):s.n=n
@@ -66,7 +66,7 @@ def impl(c):
         a=meth(c._n,m);assert a is not None,f'{c._n}.{m} absent du stub'
         mien=list(inspect.signature(g).parameters);assert mien==a[:len(mien)],(c._n,m,mien,a)
     IMPL[c._n]=c;return c
-D={};LOG=[];AUD={};PANNES={}
+D={};LOG=[];AUD={};PANNES={};ANIM={}
 def panne(k,n):return n in PANNES.get(k,())
 @impl
 class Vector(Obj):
@@ -129,7 +129,11 @@ def slots(noms,cl):
     o=[]
     for n in noms:s=mod(cl)();s._p.update(imported_material_slot_name=n,material_slot_name=n);o.append(s)
     return o
-SK={}
+@impl
+class AnimSequence(Obj):
+    def get_play_length(self):return self.d
+def squel(p):
+    op=p.get('options');return (op._p.get('skeleton') if op._n=='FbxImportUI' else op.pi[0]._p['common_skeletal_meshes_and_animations_properties']._p.get('skeleton')) if op else None
 @impl
 class AssetTools(Obj):
     def create_asset(self,asset_name,package_path,asset_class,factory):
@@ -139,6 +143,8 @@ class AssetTools(Obj):
             p=t._p;n=os.path.basename(p['filename'])[:-4];assert p['automated']
             if p['filename'].endswith('.png'):D[p['destination_path']+'/'+n]=mod('Texture2D')();continue
             if panne('refus',n):t._p['imported_object_paths']=[];continue
+            if n in ANIM:
+                o=AnimSequence();o.d=ANIM[n]*(2 if panne('duree',n) else 1);o._p['skeleton']=squel(p);assert squel(p);d=p['destination_path']+'/'+('autre' if panne('nom',n) else n);D[d]=o;t._p['imported_object_paths']=[d+'.x'];continue
             a=AUD[n+'.fbx'];ma=[m for m in a['mail'] if m['nom'][:4]!='UCX_'];ue=lambda q:(q[0],-q[1],q[2])
             lo=[min(m['min'][i] for m in ma) for i in range(3)];hi=[max(m['max'][i] for m in ma) for i in range(3)];c=ue([(x+y)/2 for x,y in zip(lo,hi)]);h=[(y-x)/2 for x,y in zip(lo,hi)]
             k=100 if panne('echelle',n) else 1;c=[k*x for x in c];h=[k*x for x in h];mt=sorted({x for m in ma for x in m['mats_utilises']})

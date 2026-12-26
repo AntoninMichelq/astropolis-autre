@@ -1,7 +1,7 @@
 """Écrit donnees_unreal.json, lu par importer_astropolis.py.
 
 Usage : python3 preparer_donnees.py <dossier des audits> <dossier du projet>
-Les audits (audit_habits.json, audit_meubles.json, audit_persos.json) viennent de audit.py, qui lit chaque FBX.
+Les audits (audit_habits.json, audit_meubles.json, audit_exterieur.json, audit_livres.json, audit_persos.json) viennent de audit.py, qui lit chaque FBX.
 """
 import json
 import math
@@ -11,7 +11,6 @@ from pathlib import Path
 AUDITS, PROJET, ICI = Path(sys.argv[1]), Path(sys.argv[2]), Path(__file__).resolve().parent.parent
 R = "/Game/Astropolis"
 habits = json.loads((PROJET / "habits/catalogue.json").read_text())
-meubles = json.loads((PROJET / "meubles/catalogue.json").read_text())
 lire = lambda n: json.loads((AUDITS / f"audit_{n}.json").read_text())
 MAT, ASSETS, SQUELETTES = {}, {}, {}
 
@@ -25,7 +24,7 @@ def hexa(lin):
     return "".join("%02x" % max(0, min(255, round(255 * (12.92 * x if x <= .0031308 else 1.055 * x ** (1 / 2.4) - .055)))) for x in lin)
 
 
-def matiere(couleur, rugosite, metal, lumiere, opacite, ombre, texture=None):
+def matiere(couleur, rugosite, metal, lumiere, opacite, ombre, texture=None, dossier=None, page=False):
     """Nom de la matière partagée ; elle est décrite une seule fois dans MAT."""
     cle = f"MI_{hexa(couleur)}_r{round(rugosite * 100):02d}_m{round(metal * 100):02d}"
     if lumiere:
@@ -35,11 +34,13 @@ def matiere(couleur, rugosite, metal, lumiere, opacite, ombre, texture=None):
     if ombre:
         cle += "_t"  # tissu : l'ombrage du fichier est brut, il faut l'éclaircir
     if texture:
-        cle = "MI_" + texture[2:]
+        cle = "MI_" + texture[2:] + ("_page" if page else "")
     MAT[cle] = {"couleur": [round(x, 4) for x in couleur], "rugosite": round(rugosite, 2), "metal": metal,
                 "lumiere": lumiere, "opacite": opacite, "ombre_min": ombre}
     if texture:
-        MAT[cle]["texture"] = texture
+        MAT[cle].update(texture=texture, dossier=f"{R}/{dossier}/Textures")
+        if page:
+            MAT[cle]["page"] = True
     return cle
 
 
@@ -123,14 +124,15 @@ for m in habits["modeles"]:
         if m["id"] == "bas_jupe_longue":  # même correction que sur le site : la hanche traversait la jupe
             f["cache"] = sorted({*f.get("cache", []), "corps_cuisses"})
         coloris(f, m["variantes"], .85, .45, True)
-A = lire("meubles")
 echange = lambda v, k=1: [round(v[0] * k, 3), round(v[2] * k, 3), round(v[1] * k, 3)]  # catalogue (Y en haut) vers Unreal
-for m in meubles["modeles"]:
+OBJETS = [(g, m) for g in ("meubles", "exterieur") for m in json.loads((PROJET / g / "catalogue.json").read_text())["modeles"]]
+A = {**lire("meubles"), **lire("exterieur")}
+for genre, m in OBJETS:
     for champ in ("fbx", "fbx_anime"):
         if not m.get(champ):
             continue
         nom = Path(m[champ]).stem
-        f = base(nom, "meubles", "Meubles/" + m["lieux"][0].capitalize(), A[nom + ".fbx"], 0)
+        f = base(nom, genre, f"{genre.capitalize()}/{m['lieux'][0].capitalize()}", A[nom + ".fbx"], 0)
         f.update(id=m["id"], titre=m["nom"], marque=m.get("marque"))
         coloris(f, m["variantes"], .6, 0, False)
         if champ == "fbx":
@@ -151,7 +153,24 @@ for T in ("Femme", "Homme"):
     for e in f["matieres"]:
         t = "T_Cheveux" if e == "M_Cheveux_Femme" else "T" + e[1:]
         if (PROJET / f"blender/persos/textures/{t}.png").exists():
-            f["matieres"][e] = matiere([1, 1, 1], .8, 0, 0, 1, 0, t)
+            f["matieres"][e] = matiere([1, 1, 1], .8, 0, 0, 1, 0, t, "Personnages")
+A = lire("livres")
+for m in json.loads((PROJET / "livres/catalogue.json").read_text())["livres"]:
+    sk, dossier = Path(m["fbx_anime"]).stem, "Livres/" + m["id"].removeprefix("livre_").capitalize()
+    for nom in (Path(m["fbx"]).stem, sk):
+        a = A[nom + ".fbx"]
+        f = base(nom, "livres", dossier, a, 0)
+        f.update(id=m["id"], titre=m["nom"], sans_couleurs=True)
+        for e, t in m["matieres"].items():
+            if e in f["matieres"] and not t.startswith("#"):  # le signet a une couleur, pas une texture
+                f["matieres"][e] = matiere([1, 1, 1], .8, 0, 0, 1, 0, Path(t).stem, dossier, e.startswith(("page_", "feuille_")))
+        if nom == sk:
+            f.update(os=positions(a["os"]), ecrans=m["ecrans"], pages=sorted({Path(t).stem for t in [*m["textures_pages"], *m["matieres"].values()] if t[0] != "#"}))
+        else:
+            f["collisions"] = sum(x["nom"].startswith("UCX_") for x in a["mail"])
+    for n in m["animations"]:
+        nom = Path(n["fbx"]).stem
+        ASSETS[nom] = {"nom": nom, "genre": "livres", "dossier": f"{R}/{dossier}", "duree": n["duree"], "boucle": n["boucle"], "squelette_de": sk}
 
 essai = ["SK_Femme_Corps", "SK_Homme_Corps", "SK_Femme_Sport", "SK_Homme_Sport"]
 for e in ("haut", "veste", "bas", "chaussures", "accessoire", "tete"):  # par emplacement, les modèles qui ont le plus de clés
@@ -163,12 +182,15 @@ for f in (max((x for x in M if x.get("mobiles")), key=lambda x: len(x["os"])),
           next(x for x in M if x.get("mobiles") and any(q["type"] == "translation" for q in x["mobiles"])),
           max((x for x in M if "prises" in x), key=lambda x: len(x["prises"])), max((x for x in M if "prises" in x), key=lambda x: x["collisions"]),
           next(x for x in M if "prises" in x and "verre" in x["emplacements"]), next(x for x in M if "prises" in x and "lumiere" in x["emplacements"]),
-          max(M, key=lambda x: x["triangles"])):
+          max(M, key=lambda x: x["triangles"]),
+          max((f for f in ASSETS.values() if f["genre"] == "exterieur" and f.get("mobiles")), key=lambda x: len(x["os"])),
+          ASSETS["SM_exterieur_banc_vague"], ASSETS["SM_exterieur_entree_metro"]):
     for n in (f["nom"], f["nom"].replace("SK_", "SM_", 1)):
-        if n not in essai:
+        if n in ASSETS and n not in essai:
             essai.append(n)
+essai += [n for n, f in ASSETS.items() if f["dossier"].endswith("/Dernier_metro")]
 (ICI / "donnees_unreal.json").write_text(json.dumps(
     {"version": 1, "essai": essai, "regles_cles": habits["regles_cles"], "regle_cache_par": habits["regle_cache_par"],
      "matieres": MAT, "squelettes": SQUELETTES, "assets": ASSETS}, ensure_ascii=False, separators=(",", ":")))
-print(len(ASSETS), "assets,", len(MAT), "matières,", len({m for f in ASSETS.values() for m in f["matieres"].values()}), "pour les coloris de départ, essai :", len(essai))
+print(len(ASSETS), "assets,", len(MAT), "matières,", len({m for f in ASSETS.values() for m in f.get("matieres", {}).values()}), "pour les coloris de départ, essai :", len(essai))
 print(essai)
