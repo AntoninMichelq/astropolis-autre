@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Portes d’Astropolis</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="portes.css">
+</head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="Vue 3D : une porte dans un mur. Avancez avec les flèches, regardez en glissant."></canvas>
+
+<span id="repere" hidden></span>
+<div id="invite" hidden><div id="choix"></div></div>
+
+<header>
+  <h1>Portes</h1>
+  <a href="../">Inventaire</a>
+</header>
+<fieldset id="etats"><legend class="cache">État de la porte</legend></fieldset>
+<p id="aide"></p>
+<div id="manche" aria-hidden="true"><i></i></div>
+
+<section id="panneau">
+  <div id="fiche">
+    <h2 id="nom"></h2>
+    <div id="coloris" role="group" aria-label="Coloris"></div>
+  </div>
+  <nav id="liste" aria-label="Choisir une porte"></nav>
+</section>
+<p id="message" role="status"></p>
+<script src="../lib/three.min.js"></script>
+<script src="../lib/GLTFLoader.js"></script>
+<script src="../lib/meshopt_decoder.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
