@@ -51,15 +51,16 @@ export function fusionner(base, fiche = {}) {
 const plat = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 /** Vrai si l'asset passe tous les filtres. `cat` : clé, 'tout', 'favoris' ou 'retires'. */
-export function passe(a, { cat = 'tout', texte = '', statut = '', style = '', corps = '' } = {}) {
+export function passe(a, { cat = 'tout', texte = '', statut = '', style = '', corps = '', famille = '' } = {}) {
   if (cat === 'retires') { if (!a.retire) return false; } else if (a.retire) return false;
   if (cat === 'favoris' && !a.favori) return false;
   if (!['tout', 'favoris', 'retires'].includes(cat) && a.cat !== cat) return false;
   if (statut && a.statut !== statut) return false;
   if (style && a.style !== style) return false;
+  if (famille && a.famille !== famille) return false;
   if (corps && !a.corps.includes(corps)) return false;
   if (!texte.trim()) return true;
-  const foin = plat([a.nom, a.id, libelle(CATEGORIES, a.cat), libelle(STYLES, a.style), a.notes, ...a.tags,
+  const foin = plat([a.nom, a.id, libelle(CATEGORIES, a.cat), libelle(STYLES, a.style), a.famille || '', a.notes, ...a.tags,
     ...(a.variantes || []).filter((v) => !v.masque).map((v) => v.nom)].join(' '));
   return plat(texte).split(/\s+/).filter(Boolean).every((mot) => foin.includes(mot));
 }

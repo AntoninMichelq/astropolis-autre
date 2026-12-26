@@ -5,14 +5,15 @@ const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const magasin = new Magasin();
 const ETOILE = '<path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z"/>';
-/** Dans l'artifact, les fichiers pour Unreal sont pris sur le site public ; ailleurs, ils sont à côté de la page. */
-const SITE = window.claude?.use ? 'https://antoninmichelq.github.io/astropolis-autre/' : '';
+/** Les fichiers pour Unreal sont sur une branche à part du repo : ils pèsent trop lourd pour le site. */
+const UNREAL = 'https://raw.githubusercontent.com/AntoninMichelq/astropolis-autre/unreal/';
 const SEXES = [['femme', 'Femme'], ['homme', 'Homme']];
 
 let catalogue = { planches: {}, tenues: [], assets: [] };
 let bases = new Map();
 let assets = [], parId = new Map(), tenues = [];
-let filtres = { cat: 'tout', texte: '', statut: '', style: '', corps: '' };
+let filtres = { cat: 'tout', texte: '', statut: '', style: '', corps: '', famille: '' };
+let affiches = 0;        // cartes déjà dessinées, la suite vient au défilement
 let ouvert = null;       // { type: 'asset' | 'tenue', id }
 let coloris = '';        // coloris affiché dans la fiche
 let sexe = 'femme', porte = false;
@@ -55,15 +56,20 @@ const varianteDe = (a, id) => a.variantes?.find((v) => v.id === id) || a.variant
 
 /* ---------- images ---------- */
 
-function mini(a, v, s) {
-  if (v?.photo) return `<img class="mini" src="${esc(adresse(v.photo))}" alt="">`;
-  const origine = bases.get(a.id)?.variantes;
-  const premier = origine && v?.id === origine[0].id;
-  const i = premier && s === 'homme' && a.caseHomme != null ? a.caseHomme : v?.case ?? origine?.[0].case;
-  const lignes = catalogue.planches[a.planche];
+function decoupe(feuille, i, a) {
+  const lignes = catalogue.planches[feuille];
   if (i == null || !lignes) return `<span class="mot">${esc(a.nom)}</span>`;
   const x = (i % 12) / 11 * 100, y = lignes > 1 ? Math.floor(i / 12) / (lignes - 1) * 100 : 0;
-  return `<span class="mini" style="background:url(images/planche_${esc(a.planche)}.webp) ${x}% ${y}%/1200% ${lignes * 100}%"></span>`;
+  return `<span class="mini" style="background:url(images/planche_${esc(feuille)}.webp) ${x}% ${y}%/1200% ${lignes * 100}%"></span>`;
+}
+
+/** Vignette d'un coloris. Le premier coloris a sa case dans une planche à part, plus légère, avec une vue par corps. */
+function mini(a, v, s) {
+  if (v?.photo) return `<img class="mini" src="${esc(adresse(v.photo))}" alt="">`;
+  const origine = bases.get(a.id);
+  if (!origine?.variantes || v && v.id !== origine.variantes[0].id && v.case != null) return decoupe(a.feuille, v?.case, a);
+  const [feuille, i, vues] = origine.une;
+  return decoupe(feuille, s === 'homme' && vues > 1 ? i + 1 : i, a);
 }
 
 const adresse = (i) => (/^(images\/|\/_blob\/|data:image\/)/.test(i) ? i : '');
@@ -109,7 +115,25 @@ function carte(a) {
     + (a.favori ? `<svg class="fav" viewBox="0 0 24 24">${ETOILE}</svg>` : '') + `</span>${esc(a.nom)}</button>`;
 }
 
-function dessinerGrille() {
+const PAGE = 90;
+
+/** Familles présentes dans la catégorie affichée : T-shirt, Jean, Doudoune… */
+function dessinerFamilles() {
+  const l = [...new Set(assets.filter((a) => passe(a, { ...filtres, famille: '' })).map((a) => a.famille).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
+  if (filtres.famille && !l.includes(filtres.famille)) l.unshift(filtres.famille);
+  $('f-famille').hidden = !l.length;
+  $('f-famille').innerHTML = options([['', 'Toutes les familles'], ...l.map((f) => [f, f])], filtres.famille);
+}
+
+function suite() {
+  const l = visibles();
+  if (filtres.cat === 'tenues' || affiches >= l.length) return;
+  $('grille').insertAdjacentHTML('beforeend', l.slice(affiches, affiches + PAGE).map(carte).join(''));
+  affiches += PAGE;
+}
+
+function dessinerGrille(debut = false) {
+  if (debut) affiches = PAGE;
   const enTenues = filtres.cat === 'tenues';
   $('barre').hidden = enTenues;
   const focus = document.activeElement?.closest?.('#grille [data-asset]')?.dataset.asset;
@@ -118,7 +142,7 @@ function dessinerGrille() {
       || '<div class="vide">Aucune tenue. Touche Ajouter pour en composer une.</div>';
   } else {
     const l = visibles();
-    $('grille').innerHTML = l.map(carte).join('')
+    $('grille').innerHTML = l.slice(0, affiches).map(carte).join('')
       || `<div class="vide">Rien ne correspond à ces filtres.<button class="doux" data-effacer>Effacer les filtres</button></div>`;
   }
   if (focus) $('grille').querySelector(`[data-asset="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
@@ -138,7 +162,7 @@ function dessinerLot() {
     <button type="button" data-lot="retire" ${off}>${filtres.cat === 'retires' ? 'Remettre' : 'Retirer'}</button>`;
 }
 
-function dessinerListe() { dessinerCategories(); dessinerStatuts(); dessinerGrille(); dessinerLot(); }
+function dessinerListe(debut = false) { dessinerCategories(); dessinerStatuts(); dessinerFamilles(); dessinerGrille(debut); dessinerLot(); }
 
 /* ---------- fiche ---------- */
 
@@ -149,14 +173,14 @@ function champsAsset(a) {
   const v = varianteDe(a, coloris);
   const categories = CATEGORIES.some(([k]) => k === a.cat) ? CATEGORIES : [...CATEGORIES, [a.cat, libelle(CATEGORIES, a.cat)]];
   const visiblesV = a.variantes?.filter((x) => !x.masque).length;
-  const infos = a.triangles ? `${Math.max(...Object.values(a.triangles)).toLocaleString('fr-FR')} triangles` : '';
-  const exportes = new Set((a.unreal || []).map(([f]) => f));
+  const infos = a.triangles ? `${a.triangles.toLocaleString('fr-FR')} triangles` : '';
+  const exportes = new Set((a.unreal || []).map(([f]) => f.split('/').at(-1)));
   const autres = a.fichiers.filter((f) => !exportes.has(f.split('/').at(-1)));
   return `
   <div class="titre"><input id="c-nom" data-champ="nom" value="${esc(a.nom)}" aria-label="Nom" maxlength="80">
     <button id="favori" class="rond" data-action="favori" aria-pressed="${!!a.favori}" aria-label="Favori"><svg viewBox="0 0 24 24">${ETOILE}</svg></button></div>
   <div class="choix" role="group" aria-label="Statut">${STATUTS.map(([k, n]) => `<button data-mettre="${k}" style="--c:var(--${k})" aria-pressed="${a.statut === k}"><i class="point"></i>${n}</button>`).join('')}</div>
-  ${a.unreal ? `<section><h2>Pour Unreal</h2><ul>${a.unreal.map(([f, t]) => `<li><span>${esc(f)} <small>${poids(t)}</small></span><a class="doux" href="${SITE}unreal/${encodeURIComponent(f)}" download target="_blank" rel="noopener">Télécharger</a></li>`).join('')}</ul></section>` : ''}
+  ${a.unreal ? `<section><h2>Pour Unreal</h2><ul>${a.unreal.map(([f, t]) => `<li><span>${esc(f.split('/').at(-1))} <small>${poids(t)}</small></span><a class="doux" href="${UNREAL}${f.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">Télécharger</a></li>`).join('')}</ul></section>` : ''}
   ${v ? `<section><h2>Coloris</h2><div class="coloris">${a.variantes.map((x) => `<button data-coloris="${esc(x.id)}" aria-pressed="${x === v}" class="${x.masque ? 'cache' : ''}"><span class="case">${mini(a, x, sexe)}</span>${esc(x.nom)}</button>`).join('')}</div>
     <div class="edition"><label><span>Nom du coloris</span><input id="c-coloris" data-variante="nom" value="${esc(v.nom)}" maxlength="40"></label>
       <div class="teintes">${['Principale', 'Secondaire', 'Accent'].map((n, i) => `<label><span>${n}</span><input type="color" id="c-teinte-${i}" data-teinte="${i}" value="${esc(v.couleurs[i])}"></label>`).join('')}</div>
@@ -179,15 +203,21 @@ function ajoutTenue(a) {
   return `<label><span>Mettre dans une tenue</span><select id="c-tenue" data-dans-tenue><option value="">Choisir une tenue</option>${l.map((t) => `<option value="${esc(t.id)}">${esc(t.nom)}, ${esc(t.sexe)}</option>`).join('')}</select></label>`;
 }
 
+function parFamille(liste, choisi) {
+  const groupes = Map.groupBy ? Map.groupBy(liste, (a) => a.famille || 'Autres') : new Map([['Modèles', liste]]);
+  return [...groupes].sort(([a], [b]) => a.localeCompare(b, 'fr'))
+    .map(([nom, l]) => `<optgroup label="${esc(nom)}">${options(l.map((a) => [a.id, a.nom]), choisi)}</optgroup>`).join('');
+}
+
 function champsTenue(t) {
   const habits = assets.filter((a) => a.planche && bases.get(a.id)?.corps.includes(t.sexe));
   const lieux = [...new Set(habits.map(emplacement))];
   return `<input id="c-nom" data-tenue-nom value="${esc(t.nom)}" aria-label="Nom de la tenue" maxlength="80">
   <section>${lieux.map((lieu) => {
     const p = t.pieces.find(([id]) => parId.get(id) && emplacement(parId.get(id)) === lieu), a = p && parId.get(p[0]);
-    const choix = habits.filter((x) => emplacement(x) === lieu && (!x.retire || x === a)).map((x) => [x.id, x.nom]);
+    const choix = habits.filter((x) => emplacement(x) === lieu && (!x.retire || x === a))
     return `<div class="slot"><span class="case">${a ? mini(a, varianteDe(a, p[1]), t.sexe) : ''}</span><span class="etiquette">${esc(nomEmplacement(lieu))}</span>
-      <select data-lieu="${esc(lieu)}" id="t-${esc(lieu)}" aria-label="${esc(nomEmplacement(lieu))}">${options([['', 'Rien'], ...choix], a?.id || '')}</select>
+      <select data-lieu="${esc(lieu)}" id="t-${esc(lieu)}" aria-label="${esc(nomEmplacement(lieu))}"><option value="">Rien</option>${parFamille(choix, a?.id)}</select>
       <select data-lieu-coloris="${esc(lieu)}" id="tc-${esc(lieu)}" aria-label="Coloris" ${a ? '' : 'disabled'}>${a ? options(a.variantes.filter((v) => !v.masque || v.id === p[1]).map((v) => [v.id, v.nom]), varianteDe(a, p[1]).id) : ''}</select></div>`;
   }).join('')}</section>
   <div class="rang"><button class="doux" data-action="copier-tenue">Dupliquer la tenue</button><button class="doux danger" data-action="supprimer-tenue">Supprimer la tenue</button></div>`;
@@ -472,6 +502,8 @@ function brancher() {
     const b = e.target.closest('[data-cat]');
     if (!b) return;
     filtres.cat = b.dataset.cat;
+    filtres.famille = '';
+    affiches = PAGE;
     if (selection) selection = new Set();
     if (filtres.cat === 'tenues') selection = null;
     const cible = `#c-${enHash(filtres.cat)}`;
@@ -481,16 +513,18 @@ function brancher() {
   });
   $('statuts').addEventListener('click', (e) => {
     const b = e.target.closest('[data-statut]');
-    if (b) { filtres.statut = filtres.statut === b.dataset.statut ? '' : b.dataset.statut; dessinerListe(); }
+    if (b) { filtres.statut = filtres.statut === b.dataset.statut ? '' : b.dataset.statut; dessinerListe(true); }
   });
-  $('recherche').addEventListener('input', (e) => { filtres.texte = e.target.value; dessinerStatuts(); dessinerGrille(); });
-  $('f-corps').addEventListener('change', (e) => { filtres.corps = e.target.value; if (filtres.corps) sexe = filtres.corps; dessinerListe(); });
-  $('f-style').addEventListener('change', (e) => { filtres.style = e.target.value; dessinerListe(); });
+  $('recherche').addEventListener('input', (e) => { filtres.texte = e.target.value; dessinerStatuts(); dessinerFamilles(); dessinerGrille(true); });
+  $('f-corps').addEventListener('change', (e) => { filtres.corps = e.target.value; if (filtres.corps) sexe = filtres.corps; dessinerListe(true); });
+  $('f-style').addEventListener('change', (e) => { filtres.style = e.target.value; dessinerListe(true); });
+  $('f-famille').addEventListener('change', (e) => { filtres.famille = e.target.value; dessinerListe(true); });
+  new IntersectionObserver((l) => { if (l.at(-1).isIntersecting) suite(); }, { root: document.querySelector('main'), rootMargin: '1200px' }).observe($('suite'));
   $('grille').addEventListener('click', (e) => {
     if (e.target.closest('[data-effacer]')) {
-      filtres = { cat: 'tout', texte: '', statut: '', style: '', corps: '' };
+      filtres = { cat: 'tout', texte: '', statut: '', style: '', corps: '', famille: '' };
       $('recherche').value = $('f-corps').value = $('f-style').value = '';
-      dessinerListe(); return;
+      dessinerListe(true); return;
     }
     const b = e.target.closest('.carte');
     if (!b) return;
@@ -629,6 +663,7 @@ async function demarrer(reprise) {
   brancher();
   $('f-corps').value = filtres.corps; $('f-style').value = filtres.style;
   window.claude?.hot?.snapshot?.(() => ({ filtres }));
+  affiches = PAGE;
   recalculer(); suivreHash(); dessinerEtat();
   let premier = true;
   magasin.addEventListener('change', () => {

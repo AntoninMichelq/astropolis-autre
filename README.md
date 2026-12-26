@@ -24,18 +24,20 @@ Une modification ne touche jamais `donnees/catalogue.json`. Elle se pose par-des
 
 ```
 npm run donnees -- /mnt/project-files                  # catalogue et images
-node outils/modeles.mjs /mnt/project-files/habits      # modèles 3D (seuls ceux qui ont changé)
+node outils/modeles.mjs /mnt/project-files/habits      # modèles 3D, compressés par paquets de 6
 npm test                                               # vérifie que chaque fichier est là
 ```
+
+`construire.py` range aussi les fichiers pour Unreal dans `../astropolis-unreal`, copie de travail de la branche `unreal` : les y enregistrer et les envoyer avant le site.
 
 - Les habits viennent de `habits/catalogue.json`.
 - Les autres assets sont listés à la main dans `outils/autres.json`, les tenues de départ dans `outils/tenues.json`.
 
 ## Importer dans Unreal Engine 5.9
 
-Le dossier `unreal/` contient les FBX, les textures et l'add-on Blender. Chaque fiche du site a ses boutons de téléchargement.
+Les FBX, les textures et l'add-on Blender sont sur la branche [`unreal`](https://github.com/AntoninMichelq/astropolis-autre/tree/unreal), car ils pèsent trop lourd pour le site. Chaque fiche a ses boutons de téléchargement.
 
-1. Importer d'abord `SK_Femme_Corps.fbx` ou `SK_Homme_Corps.fbx` comme Skeletal Mesh. Il crée le squelette.
+1. Importer d'abord `corps/SK_Femme_Corps.fbx` ou `corps/SK_Homme_Corps.fbx` comme Skeletal Mesh. Il crée le squelette.
 2. Importer les habits du même corps en choisissant ce squelette, avec « Import Morph Targets » activé.
 3. Assembler les pièces sur le corps avec un Leader Pose Component.
 
@@ -52,6 +54,6 @@ Ces fichiers ont été réouverts dans Blender, mais pas encore essayés dans Un
 | `js/scene3d.js` | visionneuse 3D |
 | `js/app.js` | interface |
 | `outils/` | préparation des données |
-| `images/`, `modeles/`, `donnees/`, `unreal/` | fichiers produits par `outils/` |
+| `images/`, `modeles/`, `donnees/` | fichiers produits par `outils/` |
 
 Les fichiers Blender (.blend) ne sont pas dans ce repo, car GitHub refuse les fichiers de plus de 100 Mo. Chaque fiche donne leur chemin dans le dossier du projet.

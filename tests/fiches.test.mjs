@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 import { fusionner, passe, compter, assembler, CATEGORIES } from '../js/fiches.js';
 
 const base = { id: 'haut_x', nom: 'Été', cat: 'haut', style: 'sport', corps: ['femme'], variantes: [{ id: 'noir', nom: 'Noir', couleurs: ['#000000', '#111111', '#222222'] }] };
@@ -42,12 +43,24 @@ test('règles d’assemblage des habits', () => {
 test('le catalogue livré est complet', () => {
   const c = JSON.parse(fs.readFileSync(new URL('../donnees/catalogue.json', import.meta.url)));
   const ici = (f) => fs.existsSync(new URL(`../${f}`, import.meta.url));
+  const tables = new Map();
+  const table = (p) => {
+    if (!tables.has(p)) {
+      const b = zlib.gunzipSync(fs.readFileSync(new URL(`../modeles/${p}.bin`, import.meta.url)));
+      tables.set(p, JSON.parse(b.subarray(4, 4 + b.readUInt32LE(0))));
+    }
+    return tables.get(p);
+  };
+  assert.equal(new Set(c.assets.map((a) => a.id)).size, c.assets.length);
+  for (const f of Object.keys(c.planches)) assert.ok(ici(`images/planche_${f}.webp`), f);
   for (const a of c.assets) {
     assert.ok(CATEGORIES.some(([k]) => k === a.cat), `${a.id} : catégorie ${a.cat} sans nom`);
-    for (const [f, taille] of a.unreal || []) assert.equal(fs.statSync(new URL(`../unreal/${f}`, import.meta.url)).size, taille, f);
-    if (a.planche) assert.equal(a.unreal.length, a.corps.length, `${a.id} : un FBX par corps`);
     if (a.image) assert.ok(ici(a.image), a.image);
-    if (a.modele) assert.ok(ici('modeles/corps.bin'), a.modele);
-    if (a.planche) assert.ok(ici(`modeles/${a.id}.bin`), a.id);
+    if (a.modele) assert.ok(table('corps')[a.modele], a.modele);
+    if (!a.planche) continue;
+    assert.equal(a.unreal.length, a.corps.length, `${a.id} : un FBX par corps`);
+    for (const s of a.corps) assert.ok(table(a.paquet)[`${s}_${a.id}`], `${s}_${a.id}`);
+    assert.ok(c.planches[a.feuille] * 12 > a.variantes.at(-1).case, a.id);
+    assert.ok(c.planches[a.une[0]] * 12 > a.une[1], a.id);
   }
 });

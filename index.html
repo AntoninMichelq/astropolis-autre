@@ -28,11 +28,13 @@
         <input id="recherche" type="search" placeholder="Chercher un nom, un coloris, une note" aria-label="Chercher" autocomplete="off">
         <select id="f-corps" aria-label="Corps"><option value="">Tous les corps</option><option value="femme">Femme</option><option value="homme">Homme</option></select>
         <select id="f-style" aria-label="Style"></select>
+        <select id="f-famille" aria-label="Famille"></select>
       </div>
     </div>
     <div id="grille"></div>
+    <div id="suite"></div>
     <footer>
-      <a class="doux" href="https://github.com/AntoninMichelq/astropolis-autre/archive/refs/heads/main.zip" target="_blank" rel="noopener">Tout télécharger pour Unreal (zip)</a>
+      <a class="doux" href="https://github.com/AntoninMichelq/astropolis-autre/tree/unreal" target="_blank" rel="noopener">Tous les fichiers pour Unreal</a>
       <div id="sauvegarde" class="rang" hidden>
         <button id="sauver" class="doux">Sauvegarder mes modifications</button>
         <label class="doux">Restaurer une sauvegarde<input id="restaurer" type="file" accept="application/json,.json"></label>
@@ -61,6 +63,7 @@
 <div id="mot" role="status"></div>
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
+<script src="lib/meshopt_decoder.js"></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

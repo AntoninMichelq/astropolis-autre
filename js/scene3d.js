@@ -31,6 +31,9 @@ export class Scene3D {
     this.degrade = degrade();
     this.cache = new Map();
     this.paquets = new Map();
+    this.adresses = new Map(); // modèle vers paquet
+    this.lecteur = new THREE.GLTFLoader();
+    this.lecteur.setMeshoptDecoder(window.MeshoptDecoder);
     this.tour = 0;
     this.angle = -0.35; this.hauteur = 0.05; this.zoom = 1;
     this.centre = new THREE.Vector3(0, 0.9, 0); this.taille = new THREE.Vector3(0.6, 1.8, 0.4);
@@ -42,6 +45,7 @@ export class Scene3D {
   async montrer({ sexe, pieces, seul = false, garderVue = false }) {
     const tour = ++this.tour;
     const noms = [...(seul ? [] : [`corps_${sexe}`]), ...pieces.map((p) => p.modele)];
+    pieces.forEach((p) => this.adresses.set(p.modele, p.asset.paquet));
     const lus = await Promise.allSettled(noms.map((n) => this.#lire(n)));
     if (tour !== this.tour) return null;
     this.monde.clear();
@@ -96,9 +100,9 @@ export class Scene3D {
   tourner(a) { this.angle += a; this.demander(); }
   demander() { this.image ||= requestAnimationFrame(() => this.#dessiner()); }
 
-  /** Un paquet contient le GLB femme puis le GLB homme ; la longueur de chacun est dans son en-tête. */
+  /** Paquet : longueur de la table sur 4 octets, table { nom: [début, longueur] }, puis les GLB. Voir outils/modeles.mjs. */
   async #octets(nom) {
-    const [, id, sexe] = /^(corps)_(femme|homme)$/.exec(nom) || [0, nom.slice(6), nom.slice(0, 5)];
+    const id = this.adresses.get(nom) || 'corps';
     if (!this.paquets.has(id)) {
       const p = fetch(`modeles/${id}.bin`).then((r) => {
         if (!r.ok) throw new Error(`${id} : ${r.status}`);
@@ -106,18 +110,20 @@ export class Scene3D {
       });
       p.catch(() => this.paquets.delete(id));
       this.paquets.set(id, p);
-      if (this.paquets.size > 12) this.paquets.delete(this.paquets.keys().next().value);
+      if (this.paquets.size > 8) this.paquets.delete(this.paquets.keys().next().value);
     }
     const tout = await this.paquets.get(id);
-    const premier = new DataView(tout).getUint32(8, true);
-    return sexe === 'homme' && premier < tout.byteLength ? tout.slice(premier) : tout.slice(0, premier);
+    const n = new DataView(tout).getUint32(0, true);
+    const place = JSON.parse(new TextDecoder().decode(new Uint8Array(tout, 4, n)))[nom];
+    if (!place) throw new Error(`${nom} absent de ${id}`);
+    return tout.slice(4 + n + place[0], 4 + n + place[0] + place[1]);
   }
 
   #lire(nom) {
     let p = this.cache.get(nom);
     if (p) { this.cache.delete(nom); this.cache.set(nom, p); return p; }
     p = this.#octets(nom)
-      .then((b) => new Promise((ok, ko) => new THREE.GLTFLoader().parse(b, '', ok, ko)))
+      .then((b) => new Promise((ok, ko) => this.lecteur.parse(b, '', ok, ko)))
       .then((g) => this.#preparer(g.scene));
     p.catch(() => this.cache.delete(nom));
     this.cache.set(nom, p);

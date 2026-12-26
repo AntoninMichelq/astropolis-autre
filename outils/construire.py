@@ -3,6 +3,7 @@
 
 Usage : python3 outils/construire.py [racine du projet]   (défaut : /mnt/project-files)
 Les modèles 3D sont traités à part par outils/modeles.mjs.
+Les fichiers pour Unreal vont dans ../astropolis-unreal, copie de travail de la branche « unreal ».
 Les fiches modifiées dans le site ne sont jamais touchées : elles vivent dans la base
 et se posent par-dessus ce catalogue, reliées par l'identifiant.
 """
@@ -17,55 +18,76 @@ from PIL import Image
 RACINE = Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/project-files")
 SITE = Path(__file__).resolve().parent.parent
 IMAGES = SITE / "images"
-UNREAL = SITE / "unreal"
+UNREAL = SITE.parent / "astropolis-unreal"  # copie de travail de la branche « unreal », hors du site
 EXPORTS = {".fbx", ".png", ".py"}  # ce qui sert dans Unreal, copié tel quel ; les .blend sont trop gros pour GitHub
-CASE, COLONNES = 160, 12
+CASE, COLONNES, LIGNES = 160, 12, 40  # au-delà de 40 lignes, une planche pèse trop en mémoire sur téléphone
+PAR_PAQUET = 6  # même valeur que dans outils/modeles.mjs
 
 
-def planche(cat, vignettes):
-    """Assemble les vignettes d'une catégorie en une seule image."""
+class Planches:
+    """Range les vignettes dans des planches de taille limitée. Un groupe reste toujours entier dans la même planche."""
+
+    def __init__(self):
+        self.feuilles = {}
+
+    def ranger(self, nom, vignettes):
+        n = 1
+        while len(self.feuilles.get(f"{nom}_{n}", [])) + len(vignettes) > COLONNES * LIGNES:
+            n += 1
+        feuille = self.feuilles.setdefault(f"{nom}_{n}", [])
+        feuille.extend(vignettes)
+        return f"{nom}_{n}", len(feuille) - len(vignettes)
+
+    def dessiner(self):
+        with ThreadPoolExecutor(4) as pool:
+            return dict(pool.map(planche, self.feuilles.items()))
+
+
+def planche(feuille):
+    nom, vignettes = feuille
     lignes = -(-len(vignettes) // COLONNES)
     out = Image.new("RGBA", (COLONNES * CASE, lignes * CASE))
     for i, chemin in enumerate(vignettes):
         img = Image.open(RACINE / "habits" / chemin).convert("RGBA").resize((CASE, CASE), Image.LANCZOS)
         out.paste(img, (i % COLONNES * CASE, i // COLONNES * CASE))
-    out.save(IMAGES / f"planche_{cat}.webp", quality=82, method=4)
-    return cat, lignes
+    out.save(IMAGES / f"planche_{nom}.webp", quality=80, method=4)
+    return nom, lignes
 
 
 def habits():
     source = json.loads((RACINE / "habits/catalogue.json").read_text())
-    planches, assets = {}, []
+    planches, assets, rang = Planches(), [], {}
     for m in source["modeles"]:
-        cases = planches.setdefault(m["emplacement"], [])
-        variantes = []
-        for v in m["variantes"]:
-            variantes.append({"id": v["id"][len(m["id"]) + 1:], "nom": v["nom"], "couleurs": v["couleurs"], "case": len(cases)})
-            cases.append(v["vignette"])
-        case_homme = None
+        cat = m["emplacement"]
+        rang[cat] = rang.get(cat, -1) + 1
+        vues = [m["variantes"][0]["vignette"]]
         if "homme" in m["corps"] and m["vignette"].get("homme"):
-            case_homme = len(cases)
-            cases.append(m["vignette"]["homme"])
+            vues.append(m["vignette"]["homme"])
+        une, case_une = planches.ranger(f"une_{cat}", vues)
+        feuille, debut = planches.ranger(cat, [v["vignette"] for v in m["variantes"]])
         cache = list(m["cache"])
         if m["id"] == "bas_jupe_longue" and "corps_cuisses" not in cache:
             cache.append("corps_cuisses")  # la hanche traversait la jupe
-        assets.append({
-            "id": m["id"], "nom": m["nom"], "cat": m["emplacement"], "planche": m["emplacement"],
+        a = {
+            "id": m["id"], "nom": m["nom"], "cat": cat, "planche": cat, "famille": m.get("famille") or "",
             "sous": m["sous_emplacement"] or "", "style": m["style"], "corps": m["corps"], "cache": cache,
-            "couvre": bool(m["couvre_chaussures"]), "epais": bool(m.get("epais")),
-            "capuche": bool(m.get("capuche")), "manches": bool(m.get("manches")), "tailleLarge": bool(m.get("taille_large")),
-            "cachePar": m.get("cache_par") or [], "triangles": m["triangles"],
+            "triangles": max(m["triangles"].values()), "paquet": f"{cat}_{rang[cat] // PAR_PAQUET + 1:03d}",
+            "une": [une, case_une, len(vues)], "feuille": feuille,
             "fichiers": [f"habits/{f}" for s in m["corps"] for f in (m["fbx"][s], m["glb"][s])],
-            "caseHomme": case_homme, "variantes": variantes,
-        })
-    with ThreadPoolExecutor(4) as pool:
-        lignes = dict(pool.map(lambda kv: planche(*kv), planches.items()))
+            "variantes": [{"id": v["id"][len(m["id"]) + 1:], "nom": v["nom"], "couleurs": v["couleurs"], "case": debut + i}
+                          for i, v in enumerate(m["variantes"])],
+        }
+        for champ, cle in (("couvre", "couvre_chaussures"), ("epais", "epais"), ("capuche", "capuche"),
+                           ("manches", "manches"), ("tailleLarge", "taille_large"), ("cachePar", "cache_par")):
+            if m.get(cle):
+                a[champ] = m[cle]
+        assets.append(a)
     corps = [{
         "id": f"corps_{s}", "nom": f"Corps {s}", "cat": "personnage", "corps": [s], "modele": f"corps_{s}",
         "fichiers": [f"habits/{c['fbx']}", f"habits/{c['glb']}"],
         "note": "Corps à habiller, sans visage, découpé en parties à cacher sous les habits.",
     } for s, c in source["corps"].items()]
-    return assets, corps, lignes
+    return assets, corps, planches.dessiner()
 
 
 def image(chemin, nom, largeur, cadre=None):
@@ -105,20 +127,31 @@ def autres():
     return out
 
 
+def dossier_unreal(asset, nom):
+    """Rangement sur la branche unreal : habits/<catégorie>/<corps>/, corps/, personnages/, textures/, outils/."""
+    if asset.get("planche"):
+        return f"habits/{asset['planche']}/{'femme' if '_Femme_' in nom else 'homme'}"
+    if asset.get("modele"):
+        return "corps"
+    return {"personnage": "personnages", "texture": "textures"}.get(asset["cat"], "outils")
+
+
 def exporter(asset):
-    """Copie les fichiers utiles dans Unreal et renvoie leurs noms et tailles."""
+    """Copie les fichiers utiles dans Unreal et renvoie leurs chemins et tailles."""
     out = []
     for f in asset["fichiers"]:
         source = RACINE / f
         if source.suffix not in EXPORTS:
             continue
-        cible = UNREAL / source.name
+        chemin = f"{dossier_unreal(asset, source.name)}/{source.name}"
+        cible = UNREAL / chemin
         taille = source.stat().st_size
         if not cible.exists() or cible.stat().st_size != taille or cible.stat().st_mtime < source.stat().st_mtime:
+            cible.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, cible)
             if cible.stat().st_size != taille:
                 raise SystemExit(f"Copie tronquée : {f}")
-        out.append([source.name, taille])
+        out.append([chemin, taille])
     return out
 
 

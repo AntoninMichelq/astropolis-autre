@@ -46,10 +46,11 @@ main { overflow-y: auto; padding: 0 16px 96px; overscroll-behavior: contain }
 #statuts [aria-pressed=true] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 3px; text-underline-offset: 4px }
 .point { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 5px }
 #filtres { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px }
-#recherche { grid-column: 1 / -1 }
+#recherche, #f-famille { grid-column: 1 / -1 }
 
 #grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px 8px }
 .carte { position: relative; text-align: center; font-size: 14px; line-height: 1.2; display: grid; align-content: start; gap: 5px; justify-items: center }
+.carte { content-visibility: auto; contain-intrinsic-size: auto 150px }
 .carte .case { width: 100% }
 .case { position: relative; aspect-ratio: 1; border-radius: 10px; background: var(--case); overflow: hidden; display: grid; place-items: center }
 .case .mini { width: 88%; aspect-ratio: 1 }
@@ -134,8 +135,8 @@ dialog h2 { font-size: 26px }
 @media (min-width: 640px) {
   .outils { grid-row: 1 / 3 }
   h1 { font-size: 32px }
-  #filtres { grid-template-columns: minmax(0, 1fr) 170px 150px }
-  #recherche { grid-column: auto }
+  #filtres { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  #f-famille { grid-column: auto }
   .choix { grid-template-columns: repeat(4, 1fr) }
   #lot strong { flex: 0 0 auto; margin-right: auto }
   #lot select { flex: 0 1 160px }
