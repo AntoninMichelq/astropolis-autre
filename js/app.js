@@ -262,13 +262,20 @@ function champsTenue(t) {
   <div class="rang"><button class="doux" data-action="copier-tenue">Dupliquer la tenue</button><button class="doux danger" data-action="supprimer-tenue">Supprimer la tenue</button></div>`;
 }
 
+/** Libellés du bouton des pièces mobiles, au repos puis actionnées. */
+function verbeMobiles(mobiles) {
+  const l = mobiles.filter((m) => m.ouvrir !== false);
+  if (l.some((m) => /^(porte|tiroir|couvercle|capot|abattant|trappe|volet|battant|vantail|bac|rideau)(_|$)/.test(m.nom))) return ['Ouvrir', 'Fermer'];
+  return l.every((m) => m.libre) ? ['Lancer', 'Arrêter'] : ['Actionner', 'Remettre'];
+}
+
 function dessinerVues(a) {
   const duo = (l, val, attr) => `<div class="duo">${l.map(([k, n]) => `<button data-${attr}="${k}" aria-pressed="${k === val}">${n}</button>`).join('')}</div>`;
   const base = bases.get(a.id);
   $('vues').innerHTML = a.planche ? duo([['seul', 'Pièce'], ['porte', 'Portée']], porte ? 'porte' : 'seul', 'vue')
     + (base.corps.length > 1 ? duo(SEXES, sexe, 'sexe') : '')
     : a.paquet ? duo([['seul', a.cat === 'batiment' ? 'Bâtiment' : 'Meuble'], ['porte', 'À côté d’un perso']], porte ? 'porte' : 'seul', 'vue')
-      + (base.mobiles ? `<div class="duo"><button data-mobiles aria-pressed="${enMouvement}">${base.mobiles.every((m) => m.libre) ? (enMouvement ? 'Arrêter' : 'Mettre en marche') : enMouvement ? 'Fermer' : 'Ouvrir'}</button></div>` : '') : '';
+      + (base.mobiles ? `<div class="duo"><button data-mobiles aria-pressed="${enMouvement}">${verbeMobiles(base.mobiles)[+enMouvement]}</button></div>` : '') : '';
 }
 
 function dessinerFiche() {
