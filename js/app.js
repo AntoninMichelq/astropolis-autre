@@ -1,4 +1,4 @@
-import { STATUTS, CATEGORIES, MODES, STYLES, STYLES_DECO, nomStyle, modeDe, parLieu, lieuxDe, libelle, emplacement, nomEmplacement, fusionner, passe, compter, estCouleur } from './fiches.js';
+import { STATUTS, CATEGORIES, MODES, STYLES, STYLES_DECO, nomStyle, modeDe, parLieu, aDesLieux, lieuxDe, libelle, emplacement, nomEmplacement, fusionner, passe, compter, estCouleur } from './fiches.js';
 import { Magasin } from './magasin.js';
 
 const $ = (id) => document.getElementById(id);
@@ -92,7 +92,7 @@ const TOUJOURS = ['habits', 'meubles', 'batiments', 'exterieur']; // modes montr
 const boutons = (lignes, attribut, choisi) => lignes.map(([k, nom, nb]) =>
   `<button data-${attribut}="${esc(k)}" aria-current="${k === choisi}">${esc(nom)}<small>${nb}</small></button>`).join('');
 
-/** Onglets d'un mode : ses catégories, ou les lieux pour les meubles, les bâtiments et l'extérieur. */
+/** Onglets d'un mode : ses catégories, ou les lieux pour les meubles et l'extérieur. */
 function onglets(mode) {
   const l = assets.filter((a) => passe(a, { mode }));
   const n = new Map();
@@ -207,10 +207,10 @@ function champsAsset(a) {
   const categories = CATEGORIES.some(([k]) => k === a.cat) ? CATEGORIES : [...CATEGORIES, [a.cat, libelle(CATEGORIES, a.cat)]];
   const visiblesV = a.variantes?.filter((x) => !x.masque).length;
   const infos = [a.dimensions && `${a.dimensions.join(' × ')} cm (largeur, profondeur, hauteur)`, a.triangles && `${a.triangles.toLocaleString('fr-FR')} triangles`].filter(Boolean).join(', ');
-  const enLieux = parLieu(a.cat), styles = enLieux ? STYLES_DECO : STYLES;
+  const enLieux = aDesLieux(a.cat), styles = enLieux ? STYLES_DECO : STYLES;
   const lieux = [...lieuxDe(a.cat), ...a.lieux.filter((l) => !lieuxDe(a.cat).some(([k]) => k === l)).map((l) => [l, libelle([], l)])];
   const marque = catalogue.marques?.find((m) => m.id === a.marque);
-  const marques = (catalogue.marques || []).filter((m) => m === marque || (enLieux ? ['meubles', 'exterieur'].includes(m.pour) : (m.pour || 'habits') === modeDe(a.cat)));
+  const marques = (catalogue.marques || []).filter((m) => m === marque || (enLieux ? m.pour && m.pour !== 'habits' : (m.pour || 'habits') === modeDe(a.cat)));
   const exportes = new Set((a.unreal || []).map(([f]) => f.split('/').at(-1)));
   const autres = a.fichiers.filter((f) => !exportes.has(f.split('/').at(-1)));
   return `
@@ -277,7 +277,7 @@ function dessinerVues(a) {
   const base = bases.get(a.id);
   $('vues').innerHTML = a.planche ? duo([['seul', 'Pièce'], ['porte', 'Portée']], porte ? 'porte' : 'seul', 'vue')
     + (base.corps.length > 1 ? duo(SEXES, sexe, 'sexe') : '')
-    : a.paquet ? duo([['seul', { batiment: 'Bâtiment', exterieur: 'Objet' }[a.cat] || 'Meuble'], ['porte', 'À côté d’un perso']], porte ? 'porte' : 'seul', 'vue')
+    : a.paquet ? duo([['seul', { batiment: 'Bâtiment', porte: 'Porte', exterieur: 'Objet' }[a.cat] || 'Meuble'], ['porte', 'À côté d’un perso']], porte ? 'porte' : 'seul', 'vue')
       + (base.mobiles ? `<div class="duo"><button data-mobiles aria-pressed="${enMouvement}">${verbeMobiles(base.mobiles)[+enMouvement]}</button></div>` : '') : '';
 }
 

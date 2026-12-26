@@ -31,7 +31,7 @@ npm test                                               # vérifie que chaque fic
 
 `construire.py` range aussi les fichiers pour Unreal dans `../astropolis-unreal`, copie de travail de la branche `unreal` : les y enregistrer et les envoyer avant le site.
 
-- Les habits viennent de `habits/catalogue.json`, les meubles et bâtiments de `meubles/catalogue.json`, les objets d'extérieur de `exterieur/catalogue.json`.
+- Les habits viennent de `habits/catalogue.json`, les meubles et bâtiments de `meubles/catalogue.json`, les objets d'extérieur de `exterieur/catalogue.json`, les portes de `portes/catalogue.json` (dossier du projet).
 - Les modes (Habits, Meubles, Bâtiments, Extérieur…) et leurs catégories sont dans `js/fiches.js`.
 - Les autres assets sont listés à la main dans `outils/autres.json`, les tenues de départ dans `outils/tenues.json`.
 
@@ -39,7 +39,7 @@ npm test                                               # vérifie que chaque fic
 
 Les FBX, les textures et l'add-on Blender sont sur la branche [`unreal`](https://github.com/AntoninMichelq/astropolis-autre/tree/unreal), car ils pèsent trop lourd pour le site. Chaque fiche a ses boutons de téléchargement.
 
-Le script de [`import/`](https://github.com/AntoninMichelq/astropolis-autre/blob/unreal/import/LISEZMOI.md) importe tout, pose les couleurs et contrôle chaque asset. Son mode d'emploi commence par un essai de 24 assets.
+Le script de [`import/`](https://github.com/AntoninMichelq/astropolis-autre/blob/unreal/import/LISEZMOI.md) importe tout, pose les couleurs et contrôle chaque asset. Son mode d'emploi commence par un essai.
 
 Pour habiller un corps dans le jeu, assembler les pièces avec un Leader Pose Component.
 

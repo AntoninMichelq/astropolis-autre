@@ -21,7 +21,7 @@ IMAGES = SITE / "images"
 UNREAL = SITE.parent / "astropolis-unreal"  # copie de travail de la branche « unreal », hors du site
 EXPORTS = {".fbx", ".png", ".py"}  # ce qui sert dans Unreal, copié tel quel ; les .blend sont trop gros pour GitHub
 CASE, COLONNES, LIGNES = 160, 12, 40  # au-delà de 40 lignes, une planche pèse trop en mémoire sur téléphone
-OBJETS = ("meubles", "exterieur")  # dossiers au même format de catalogue
+OBJETS = ("meubles", "exterieur", "portes")  # dossiers au même format de catalogue
 PAR_PAQUET, PAR_PAQUET_OBJETS = 6, 24  # mêmes valeurs que dans outils/modeles.mjs
 
 
@@ -113,13 +113,17 @@ def objets(planches):
             "id": m["id"], "nom": m["nom"], "cat": cat, "famille": m.get("famille") or "", "lieux": m["lieux"],
             "style": m.get("style") or "", "pose": m.get("pose") or "sol", "dimensions": m["dimensions"], "triangles": m["triangles"],
             "paquet": f"{cat}_{rang[cat] // PAR_PAQUET_OBJETS + 1:03d}", "une": [une, case_une, 1], "feuille": feuille,
-            "fichiers": [f"{dossier}/{m[k]}" for k in ("fbx", "fbx_anime", "glb") if m.get(k)],
+            "fichiers": [f"{dossier}/{f}" for f in (m["fbx"], m.get("fbx_anime"), *(x["fbx"] for x in m.get("animations", [])), m["glb"]) if f],
             "variantes": [{"id": v["id"], "nom": v["nom"], "couleurs": v["couleurs"], "case": debut + i}
                           for i, v in enumerate(m["variantes"])],
         })
-        for champ, cle in (("marque", "marque"), ("mobiles", "mobiles"), ("logo", "logo_visible")):
+        for champ, cle in (("marque", "marque"), ("logo", "logo_visible")):
             if m.get(cle):
                 out[-1][champ] = m[cle]
+        if m.get("mobiles"):
+            out[-1]["mobiles"] = [{k: v for k, v in p.items() if k not in ("cles_ouvrir", "cles_fermer", "courbe")} for p in m["mobiles"]]
+        if cat == "porte":
+            out[-1]["liens"] = [["Essayer la porte et son interface", f"https://antoninmichelq.github.io/astropolis-autre/portes/#{m['id'].removeprefix('porte_')}"]]
     return out
 
 
@@ -203,6 +207,8 @@ def dossier_unreal(asset, nom):
     """Rangement sur la branche unreal : habits/<catégorie>/<corps>/, meubles/<lieu>/, batiments/<lieu>/, exterieur/<famille>/, corps/, personnages/, textures/, marques/, outils/."""
     if asset.get("planche"):
         return f"habits/{asset['planche']}/{'femme' if '_Femme_' in nom else 'homme'}"
+    if asset["cat"] == "porte":
+        return "portes/fbx"
     if asset.get("lieux"):
         racine = asset["cat"] if asset["cat"] == "exterieur" else f"{asset['cat']}s"
         return f"{racine}/{asset['lieux'][0]}"

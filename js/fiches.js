@@ -9,14 +9,14 @@ export const STATUTS = [
 export const CATEGORIES = [
   ['haut', 'Hauts'], ['veste', 'Vestes'], ['bas', 'Bas'], ['chaussures', 'Chaussures'],
   ['tete', 'Tête'], ['accessoire', 'Accessoires'], ['personnage', 'Personnages'],
-  ['meuble', 'Meubles'], ['batiment', 'Bâtiments'], ['exterieur', 'Extérieur'], ['decor', 'Décors'], ['objet', 'Objets'], ['vehicule', 'Véhicules'],
+  ['meuble', 'Meubles'], ['batiment', 'Bâtiments'], ['porte', 'Portes'], ['exterieur', 'Extérieur'], ['decor', 'Décors'], ['objet', 'Objets'], ['vehicule', 'Véhicules'],
   ['marque', 'Marques'], ['texture', 'Textures'], ['son', 'Sons'], ['reference', 'Références'], ['outil', 'Fichiers et outils'], ['autre', 'Autres'],
 ];
 
 /** Modes de l'inventaire : clé, nom, catégories contenues. Une catégorie inconnue tombe dans le dernier. */
 export const MODES = [
   ['habits', 'Habits', ['haut', 'veste', 'bas', 'chaussures', 'tete', 'accessoire']],
-  ['meubles', 'Meubles', ['meuble']], ['batiments', 'Bâtiments', ['batiment']],
+  ['meubles', 'Meubles', ['meuble']], ['batiments', 'Bâtiments', ['batiment', 'porte']],
   ['exterieur', 'Extérieur', ['exterieur']],
   ['personnages', 'Personnages', ['personnage']], ['decors', 'Décors', ['decor']], ['objets', 'Objets', ['objet']],
   ['vehicules', 'Véhicules', ['vehicule']], ['marques', 'Marques', ['marque']],
@@ -26,7 +26,7 @@ export const MODES = [
 export const modeDe = (cat) => (MODES.find(([, , cats]) => cats.includes(cat)) || MODES.at(-1))[0];
 const GLOBAUX = ['tout', 'favoris', 'retires'];
 
-/** Meubles et bâtiments se rangent par lieu, les objets d'extérieur par famille : un même asset peut aller dans plusieurs. */
+/** Lieux des meubles : un même asset peut aller dans plusieurs. */
 export const LIEUX = [
   ['salon', 'Salon'], ['cuisine', 'Cuisine'], ['salle_a_manger', 'Salle à manger'], ['chambre', 'Chambre'],
   ['salle_de_bain', 'Salle de bain'], ['bureau', 'Bureau'], ['entree', 'Entrée'], ['buanderie', 'Buanderie'],
@@ -35,20 +35,31 @@ export const LIEUX = [
   ['boulangerie', 'Boulangerie'], ['pharmacie', 'Pharmacie'], ['coiffeur', 'Coiffeur'], ['librairie', 'Librairie'],
   ['electronique', 'Électronique'], ['autre_magasin', 'Autre magasin'],
 ];
+/** Lieux en plus pour les bâtiments et leurs portes. */
+const LIEUX_BATIMENTS = [
+  ['banque', 'Banque'], ['bibliotheque', 'Bibliothèque'], ['boite_de_nuit', 'Boîte de nuit'], ['cinema', 'Cinéma'],
+  ['commissariat', 'Commissariat'], ['ecole', 'École'], ['entrepot', 'Entrepôt'], ['epicerie', 'Épicerie'], ['fleuriste', 'Fleuriste'],
+  ['garage', 'Garage'], ['gare', 'Gare'], ['hopital', 'Hôpital'], ['hotel', 'Hôtel'], ['jeux_video', 'Jeux vidéo'],
+  ['laboratoire', 'Laboratoire'], ['laverie', 'Laverie'], ['mairie', 'Mairie'], ['metro', 'Métro'], ['musee', 'Musée'], ['poste', 'Poste'],
+  ['ramen', 'Ramen'], ['salle_concert', 'Salle de concert'], ['salle_sport', 'Salle de sport'], ['studio', 'Studio'], ['tatouage', 'Tatouage'],
+  ['theatre', 'Théâtre'], ['tribunal', 'Tribunal'], ['universite', 'Université'], ['usine', 'Usine'], ['veterinaire', 'Vétérinaire'],
+];
 export const FAMILLES_EXTERIEUR = [
   ['mobilier_urbain', 'Mobilier urbain'], ['signalisation', 'Signalisation'], ['eclairage', 'Éclairage'], ['barrieres', 'Barrières'],
   ['voirie', 'Voirie'], ['transports', 'Transports'], ['jeux', 'Jeux'], ['sport', 'Sport'], ['vegetation', 'Végétation'],
   ['commerce_rue', 'Commerce de rue'], ['proprete', 'Propreté'], ['chantier', 'Chantier'], ['reseaux', 'Réseaux'],
 ];
-export const lieuxDe = (cat) => (cat === 'exterieur' ? FAMILLES_EXTERIEUR : LIEUX);
-export const parLieu = (cat) => ['meuble', 'batiment', 'exterieur'].includes(cat);
+export const lieuxDe = (cat) => ({ exterieur: FAMILLES_EXTERIEUR, batiment: [...LIEUX, ...LIEUX_BATIMENTS], porte: [...LIEUX, ...LIEUX_BATIMENTS] }[cat] || LIEUX);
+/** Catégories dont les onglets sont les lieux ; les bâtiments ont les leurs, mais sont trop peu nombreux dans chacun. */
+export const parLieu = (cat) => ['meuble', 'exterieur'].includes(cat);
+export const aDesLieux = (cat) => parLieu(cat) || cat === 'batiment' || cat === 'porte';
 
 export const STYLES = [
   ['', 'Aucun'], ['techwear', 'Techwear'], ['streetwear', 'Streetwear'], ['chic', 'City chic'], ['sport', 'Sport'],
 ];
 export const STYLES_DECO = [
   ['', 'Aucun'], ['moderne', 'Moderne'], ['scandinave', 'Scandinave'], ['industriel', 'Industriel'],
-  ['classique', 'Classique'], ['retro', 'Rétro'], ['neon', 'Néon'],
+  ['classique', 'Classique'], ['retro', 'Rétro'], ['neon', 'Néon'], ['futuriste', 'Futuriste'],
 ];
 export const nomStyle = (s) => libelle([...STYLES, ...STYLES_DECO], s);
 
