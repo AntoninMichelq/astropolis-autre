@@ -5,6 +5,14 @@
 - `import/` : le script d'import, ses données et son mode d'emploi.
 - `corps/` : les deux corps à habiller. Ils créent les squelettes.
 - `habits/<catégorie>/<femme ou homme>/` : un FBX par habit.
+- `habits/correctif/` : à passer sur les hauts avant l'import, sinon le bas peut les traverser sous une veste. Depuis ce dossier, avec Python 3.7 ou plus :
+
+  ```
+  python habits/correctif/corriger_hauts.py habits/haut/femme
+  python habits/correctif/corriger_hauts.py habits/haut/homme
+  ```
+
+  Il annonce 356 hauts corrigés chez la femme et 324 chez l'homme. Les « absents » sont ceux de l'autre dossier.
 - `meubles/<lieu>/` : `SM_` pour le meuble fixe, `SK_` pour la version avec des parties mobiles.
 - `exterieur/<famille>/` : mobilier urbain, signalisation, éclairage, voirie, etc., rangés comme les meubles.
 - `livres/` : 12 livres animés, avec leur mode d'emploi [livres/LISEZMOI.md](livres/LISEZMOI.md).
