@@ -1,228 +1,219 @@
-/* Monde 3D d'un intérieur : coque, meubles en instances, lumière cuite, collisions. THREE vient de lib/three.min.js. */
+/* Monde 3D d'un lieu : lit le paquet .lieu (coque, meubles, lumière cuite), pose les portes et les objets à prendre, gère les collisions. THREE vient de lib/three.min.js. */
+import { valeur, duree } from '../../portes/js/regles.js';
+import { creerMatieres, texture, filsDe } from './matieres.js';
+import { infosPortes } from './invite.js';
 const THREE = window.THREE;
 const lineaire = (hex) => new THREE.Color(hex).convertSRGBToLinear();
 const rad = Math.PI / 180;
-
-/* La coque porte sa lumière dans ses sommets. Les meubles la lisent dans un volume 3D à l'endroit où ils sont. */
-const VS = `
-attribute vec4 aspect; // lueur, brillance, zone (0 à 3), ombre
-attribute vec3 teinte;
-uniform vec3 zones[3];
-varying vec3 vC, vN, vP; varying vec3 vA;
-void main() {
-  vec4 p = vec4(position, 1.); vec3 n = normal;
-  #ifdef USE_INSTANCING
-    p = instanceMatrix * p; n = mat3(instanceMatrix) * n;
-  #endif
-  p = modelMatrix * p; n = mat3(modelMatrix) * n;
-  vP = p.xyz; vN = n; vA = aspect.xyw;
-  int z = int(aspect.z + .5);
-  vC = z == 0 ? teinte : zones[z - 1];
-  gl_Position = projectionMatrix * viewMatrix * p;
-}`;
-const FS = `
-precision highp float; precision highp sampler3D;
-uniform sampler3D volume; uniform vec3 coin, taille; uniform float opacite, eclat;
-varying vec3 vC, vN, vP; varying vec3 vA;
-void main() {
-  vec3 n = normalize(vN), v = normalize(cameraPosition - vP);
-  if (!gl_FrontFacing) n = -n;
-  float rasant = pow(1. - max(dot(n, v), 0.), 4.);
-  #ifdef COQUE
-    vec3 c = vC;
-    c += rasant * vA.y * .35 * vec3(.9, .95, 1.) * dot(vC, vec3(.5));
-  #else
-    vec3 q = (vP + n * .22 - coin) / taille;
-    vec3 l = texture(volume, vec3(q.x, 1. - q.z, q.y)).rgb; l = l * l * 1.25;
-    float d = dot(n, normalize(vec3(-.45, .75, .55)));
-    float forme = mix(.7, 1.1, smoothstep(-.12, .12, d) * .6 + smoothstep(.45, .62, d) * .4);
-    vec3 c = vC * vA.z * l * forme;
-    float h = pow(max(dot(n, normalize(v + vec3(-.3, .8, .4))), 0.), 40.);
-    c += (rasant * .3 + smoothstep(.35, .6, h) * .5) * vA.y * l;
-  #endif
-  c = mix(c, vC * 1.25 + .12 * vA.x, vA.x);
-  gl_FragColor = vec4(c * eclat, opacite);
-  #include <encodings_fragment>
-}`;
-
-function matiere(uniforms, { coque = false, vitre = false } = {}) {
-  return new THREE.ShaderMaterial({
-    vertexShader: VS, fragmentShader: FS, defines: coque ? { COQUE: 1 } : {}, transparent: vitre, depthWrite: !vitre,
-    side: coque && !vitre ? THREE.FrontSide : THREE.DoubleSide,
-    uniforms: { opacite: { value: vitre ? .22 : 1 }, zones: { value: [new THREE.Color(), new THREE.Color(), new THREE.Color()] }, ...uniforms },
-  });
-}
-
-/** Réunit les maillages d'un objet : une géométrie opaque, une vitrée. garder(nom de matière) filtre. */
-function reunir(objet, garder = () => true, sauf = null, repere = null) {
-  objet.updateWorldMatrix(true, true);
-  const tas = { plein: [], vitre: [] };
-  const inverse = repere ? repere.matrixWorld.clone().invert() : new THREE.Matrix4();
-  (function visite(n) {
-    if (sauf?.has(n) && n !== repere) return;
-    if (n.isMesh && garder(n.material.name)) (n.material.transparent ? tas.vitre : tas.plein).push(n);
-    n.children.forEach(visite);
-  })(repere || objet);
-  const faire = (liste) => {
-    if (!liste.length) return null;
-    let ns = 0, ni = 0;
-    for (const m of liste) { ns += m.geometry.attributes.position.count; ni += m.geometry.index.count; }
-    const P = new Float32Array(ns * 3), N = new Float32Array(ns * 3), C = new Float32Array(ns * 3), A = new Float32Array(ns * 4), I = new Uint32Array(ni);
-    let s = 0, i = 0;
-    const p = new THREE.Vector3(), nm = new THREE.Matrix3(), mat = new THREE.Matrix4();
-    for (const m of liste) {
-      const g = m.geometry, { position, normal, color } = g.attributes, q = m.material, c = q.color;
-      mat.multiplyMatrices(inverse, m.matrixWorld); nm.getNormalMatrix(mat);
-      const zone = /^zone_[123]$/.test(q.name) ? +q.name[5] : 0, lueur = q.emissive && q.emissive.r + q.emissive.g + q.emissive.b > 0 ? 1 : 0;
-      const brille = Math.max(0, 1 - (q.roughness ?? .6) * 1.6) + (q.metalness || 0) * .5;
-      for (let k = 0; k < position.count; k++, s++) {
-        p.fromBufferAttribute(position, k).applyMatrix4(mat).toArray(P, s * 3);
-        p.fromBufferAttribute(normal, k).applyMatrix3(nm).normalize().toArray(N, s * 3);
-        const o = color ? [color.getX(k), color.getY(k), color.getZ(k)] : [1, 1, 1];
-        A.set([lueur, brille, zone, o[0]], s * 4);
-        C.set([c.r, c.g, c.b], s * 3);
-        if (this_coque) C.set(lueur ? [c.r, c.g, c.b] : [c.r * o[0] * 1.25, c.g * o[1] * 1.25, c.b * o[2] * 1.25], s * 3);
-      }
-      const base = s - position.count, idx = g.index;
-      for (let k = 0; k < idx.count; k++) I[i++] = idx.getX(k) + base;
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3));
-    g.setAttribute('teinte', new THREE.BufferAttribute(C, 3)); g.setAttribute('aspect', new THREE.BufferAttribute(A, 4)); g.setIndex(new THREE.BufferAttribute(I, 1));
-    return g;
-  };
-  return { plein: faire(tas.plein), vitre: faire(tas.vitre) };
-}
-let this_coque = false;
-function reunirCoque(o, garder) { this_coque = true; try { return reunir(o, garder); } finally { this_coque = false; } }
-
 const lecteur = new THREE.GLTFLoader();
 lecteur.setMeshoptDecoder(window.MeshoptDecoder);
 const glb = (url) => new Promise((ok, ko) => lecteur.load(url, (g) => ok(g.scene), undefined, () => ko(new Error(url))));
-const octets = async (url, type) => { const r = await fetch(url); if (!r.ok) throw new Error(url); return r[type](); };
-
-/** Géométries d'un modèle, gardées d'un lieu à l'autre. */
-const cache = new Map();
-function modele(id) {
-  if (!cache.has(id)) {
-    const p = glb(`modeles/${id}.glb`);
-    p.catch(() => cache.delete(id));
-    cache.set(id, p);
-  }
-  return cache.get(id);
+const lire = async (url, type) => { const r = await fetch(url); if (!r.ok) throw new Error(url); return r[type](); };
+async function paquet(url) {
+  const r = await fetch(url); if (!r.ok) throw new Error(url);
+  const b = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), v = new DataView(b), n = v.getUint32(4, true);
+  return { tete: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 8, n))), corps: b, debut: 8 + n };
 }
 
+/** Uniformes partagés par toutes les matières. */
+export const commun = Object.fromEntries(Object.entries({
+  tableMat: null, lumiere: null, maxi: 5, fils: null, volume: null, sens: null, coinV: new THREE.Vector3(), tailleV: new THREE.Vector3(1, 1, 1), miroir: 0, envForce: 0, reflet: 0, opaciteG: 1, ecran: new THREE.Vector2(1, 1),
+  env: null, envPos: new THREE.Vector3(), bMin: new THREE.Vector3(), bMax: new THREE.Vector3(), images: null, sol: null, dos: null, couv: null, carte: null,
+}).map(([k, v]) => [k, { value: v }]));
+const matiere = creerMatieres(commun);
+let partages = null, livres = null;
+const communs = () => partages ||= filsDe('commun').then((t) => { commun.fils.value = t; }).catch((e) => { partages = null; throw e; });
+const etageres = () => livres ||= Promise.all([texture('commun/livres_dos.webp'), texture('commun/livres_couv.webp'), lire('commun/livres.json', 'json')]).then(([a, b, j]) => { commun.dos.value = a; commun.couv.value = b; return j; }).catch((e) => { livres = null; throw e; });
+const portes = new Map();
+const porte = (id) => { if (!portes.has(id)) { const p = glb(`../portes/modeles/${id}.glb`); p.catch(() => portes.delete(id)); portes.set(id, p); } return portes.get(id); };
+
 export async function charger(id, suivi = () => {}) {
-  const fiche = await octets(`lieux/${id}.json`, 'json');
-  const noms = [...new Set([...fiche.meubles.map((q) => q.m), ...fiche.ouvertures.filter((o) => o.coloris).map((o) => o.porte)])];
-  let n = 0;
-  const total = noms.length + 2, un = (p) => p.then((x) => { suivi(++n / total); return x; });
-  const [coque, lum, ...objets] = await Promise.all([un(glb(`lieux/${id}.glb`)), un(octets(`lieux/${id}.lum`, 'arrayBuffer')), ...noms.map((m) => un(modele(m)))]);
-  return new Monde(fiche, coque, lum, new Map(noms.map((m, i) => [m, objets[i]])));
+  let n = 0; const total = 5, un = (p) => p.then((x) => { suivi(++n / total); return x; });
+  const [p, carte, images] = await Promise.all([un(paquet(`lieux/${id}.lieu`)), un(texture(`lieux/${id}_lumiere.webp`, { mips: false, aniso: 1 })), un(texture(`lieux/${id}_images.webp`)), un(communs())]);
+  const f = p.tete.fiche, noms = [...new Set(f.ouvertures.filter((o) => o.porte && !o.vide).map((o) => o.porte))];
+  const [objets, titres] = await un(Promise.all([Promise.all(noms.map(porte)), p.tete.livres ? etageres() : null]));
+  return new Monde(p, carte, images, new Map(noms.map((m, i) => [m, objets[i]])), titres);
+}
+
+/** Livre : couverture, dos, tranche. coin suit les dimensions, dec est fixe (en mètres). */
+function geometrieLivre() {
+  const C = [], D = [], N = [], Z = [], I = [], E = .0028, B = .0032;
+  const face = (P, n, sorte, uv = [[0, 1], [1, 1], [1, 0], [0, 0]]) => { const b = C.length / 3; P.forEach(([x, y, z, a = 0, c = 0, d = 0], i) => { C.push(x, y, z); D.push(a, c, d); N.push(...(Array.isArray(n[0]) ? n[i] : n)); Z.push(sorte, ...uv[i]); }); I.push(b, b + 1, b + 2, b, b + 2, b + 3); };
+  for (const s of [1, -1]) { // plats
+    const x = s, e = -s * E, o = s > 0 ? 1 : -1, q = (P) => o > 0 ? P : P.slice().reverse(), u = [[0, 1], [1, 1], [1, 0], [0, 0]], uv = o > 0 ? u : u.slice().reverse();
+    face(q([[x, 0, 1, 0, 0, -.004], [x, 0, -1], [x, 1, -1], [x, 1, 1, 0, 0, -.004]]), [s, 0, 0], s > 0 ? 2 : 0, uv);
+    face(q([[x, 0, -1, e], [x, 0, 1, e], [x, 1, 1, e], [x, 1, -1, e]]), [-s, 0, 0], 0, uv);
+    face(q([[x, 1, 1, 0, 0, -.004], [x, 1, -1], [x, 1, -1, e], [x, 1, 1, e, 0, -.004]]), [0, 1, 0], 0, uv); face(q([[x, 0, -1], [x, 0, 1, 0, 0, -.004], [x, 0, 1, e, 0, -.004], [x, 0, -1, e]]), [0, -1, 0], 0, uv);
+    face(q([[x, 0, -1], [x, 0, -1, e], [x, 1, -1, e], [x, 1, -1]]), [0, 0, -1], 0, uv);
+  }
+  const K = 8, arc = (i) => { const a = -1 + 2 * i / K; return [a, .0042 * (1 - a * a) - .004, a]; }; // dos arrondi
+  for (let i = 0; i < K; i++) { const [a, za] = arc(i), [b, zb] = arc(i + 1), n = (q) => { const x = q * .75, l = Math.hypot(x, 1); return [x / l, 0, 1 / l]; }, ua = (a + 1) / 2, ub = (b + 1) / 2; face([[a, 0, 1, 0, 0, za], [b, 0, 1, 0, 0, zb], [b, 1, 1, 0, 0, zb], [a, 1, 1, 0, 0, za]], [n(a), n(b), n(b), n(a)], 1, [[ua, 1], [ub, 1], [ub, 0], [ua, 0]]); face([[a, 1, 1, 0, 0, za], [b, 1, 1, 0, 0, zb], [b, 1, 1, 0, 0, -.006], [a, 1, 1, 0, 0, -.006]], [0, 1, 0], 0); }
+  const p = E, h = B; // pages
+  face([[-1, 1, 1, p, -h, -.005], [1, 1, 1, -p, -h, -.005], [1, 1, -1, -p, -h, h], [-1, 1, -1, p, -h, h]], [0, 1, 0], 3); face([[-1, 0, -1, p, h, h], [1, 0, -1, -p, h, h], [1, 0, 1, -p, h, -.005], [-1, 0, 1, p, h, -.005]], [0, -1, 0], 3); face([[1, 0, -1, -p, h, h], [-1, 0, -1, p, h, h], [-1, 1, -1, p, -h, h], [1, 1, -1, -p, -h, h]], [0, 0, -1], 3);
+  const g = new THREE.InstancedBufferGeometry(), at = (n, a, k) => g.setAttribute(n, new THREE.BufferAttribute(new Float32Array(a), k));
+  at('coin', C, 3); at('dec', D, 3); at('nor', N, 3); at('zone', Z, 3); at('position', C, 3); g.setIndex(I); return g;
 }
 
 export class Monde {
-  constructor(fiche, coque, lum, objets) {
-    this.fiche = fiche;
-    this.racine = new THREE.Group();
-    const [L, P, H] = fiche.dimensions.map((v) => v / 100);
-    this.taille = new THREE.Vector3(L, H, P);
-    const [nx, ny, nz] = fiche.volume;
-    // racine carrée : garde de la finesse dans l'ombre, sur 8 bits
-    const brut = new Uint8Array(lum), v = new Uint8Array(brut.length);
-    for (let i = 0; i < v.length; i++) v[i] = i % 4 === 3 ? 255 : Math.round(Math.sqrt(brut[i] / 255) * 255);
-    const t = new THREE.Data3DTexture(v, nx, ny, nz);
-    t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true;
-    this.volume = t;
-    this.commun = { volume: { value: t }, coin: { value: new THREE.Vector3(-L / 2, 0, -P) }, taille: { value: this.taille }, eclat: { value: 1 } };
-    this.obstacles = [];
-    this.plafonniers = []; this.mobiles = [];
-    this.#coque(coque);
-    this.#meubles(objets);
-    this.#portes(objets);
-    for (const [x, y, z, sx, sy, h, r] of fiche.fixes) this.#obstacle(x / 100, -y / 100, z / 100, sx / 200, sy / 200, h / 100, r);
-  }
+  constructor(p, carte, images, objets, titres) {
+    const { tete, corps } = p; let o = p.debut;
+    const prendre = (T, n) => { const a = new T(corps.slice(o, o + n * T.BYTES_PER_ELEMENT)); o += n * T.BYTES_PER_ELEMENT; return a; }, aligner = (n) => { o += (4 - n % 4) % 4; };
+    this.fiche = tete.fiche; this.titres = titres; this.racine = new THREE.Group();
+    const [L, P, H] = this.fiche.dimensions.map((v) => v / 100);
+    this.taille = new THREE.Vector3(L, H, P); this.obstacles = []; this.plafonniers = []; this.dehors = []; this.tranche = []; this.jetables = [carte, images];
+    const M = tete.matieres, tm = new Float32Array(M.length * 12); // 3 colonnes par matière
+    M.forEach((m, i) => tm.set([m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8], m[9], m[10], m[11]], i * 12));
+    const tableau = (a, l, h, type = THREE.UnsignedByteType) => { const t = new THREE.DataTexture(a, l, h, THREE.RGBAFormat, type); t.needsUpdate = true; this.jetables.push(t); return t; };
+    this.uni = { tableMat: tableau(tm, 3, M.length, THREE.FloatType), carte, images, maxi: tete.max };
 
-  #ajouter(g, m, parent = this.racine) { if (!g) return null; const o = new THREE.Mesh(g, m); parent.add(o); return o; }
-
-  #coque(coque) {
-    const dehors = (n) => n === 'mur_ext' || n === 'mur_coupe' || n.endsWith('@haut'), opaque = matiere(this.commun, { coque: true }), vitre = matiere(this.commun, { coque: true, vitre: true });
-    const a = reunirCoque(coque, (n) => !dehors(n)), b = reunirCoque(coque, (n) => n === 'mur_ext'), c = reunirCoque(coque, (n) => n === 'mur_coupe');
-    this.#ajouter(a.plein, opaque); this.#ajouter(a.vitre, vitre);
-    const h = reunirCoque(coque, (n) => n.endsWith('@haut'));
-    for (const s of ['plein', 'vitre']) { const o = this.#ajouter(h[s], s === 'plein' ? opaque : vitre); if (o) this.plafonniers.push(o); }
-    this.dehors = this.#ajouter(b.plein, opaque); this.tranche = this.#ajouter(c.plein, opaque);
-  }
-
-  #meubles(objets) {
-    const groupes = new Map();
-    for (const q of this.fiche.meubles) { const k = `${q.m}/${q.c}`; groupes.set(k, [...(groupes.get(k) || []), q]); }
-    const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), un = new THREE.Vector3(1, 1, 1);
-    for (const [k, liste] of groupes) {
-      const id = liste[0].m, objet = objets.get(id), geo = objet.userData.reuni ||= reunir(objet), zones = { value: this.fiche.couleurs[k].map(lineaire) };
-      const boite = objet.userData.boite ||= new THREE.Box3().setFromBufferAttribute((geo.plein || geo.vitre).attributes.position);
-      for (const sorte of ['plein', 'vitre']) {
-        if (!geo[sorte]) continue;
-        const o = new THREE.InstancedMesh(geo[sorte], matiere({ ...this.commun, zones }, { vitre: sorte === 'vitre' }), liste.length);
-        o.frustumCulled = false;
-        liste.forEach((q, i) => o.setMatrixAt(i, M.compose(new THREE.Vector3(q.p[0] / 100, q.p[2] / 100, -q.p[1] / 100), Q.setFromAxisAngle(Y, q.r * rad), un)));
-        this.racine.add(o);
-        if (/_(suspension|plafonnier|ventilateur_plafond)|camera_dome|detecteur/.test(id)) this.plafonniers.push(o);
-      }
-      const c = boite.getCenter(new THREE.Vector3()), s = boite.getSize(new THREE.Vector3());
-      for (const q of liste) {
-        const co = Math.cos(q.r * rad), si = Math.sin(q.r * rad);
-        this.#obstacle(q.p[0] / 100 + c.x * co + c.z * si, -q.p[1] / 100 - c.x * si + c.z * co, q.p[2] / 100 + boite.min.y, s.x / 2, s.z / 2, s.y, q.r);
-      }
+    for (const c of tete.coque) {
+      const v = prendre(Float32Array, c.nv * 12), ix = prendre(Uint32Array, c.ni), g = new THREE.BufferGeometry(), b = new THREE.InterleavedBuffer(v, 12);
+      [['position', 3, 0], ['nor', 3, 3], ['tex', 2, 6], ['uvl', 2, 8], ['mt', 2, 10]].forEach(([n, k, d]) => g.setAttribute(n, new THREE.InterleavedBufferAttribute(b, k, d))); g.setIndex(new THREE.BufferAttribute(ix, 1));
+      const m = new THREE.Mesh(g, c.nom === 'dehors' || c.nom === 'tranche' ? matiere('CARTE', { propres: {}, defs: { SANSCARTE: 1 } }) : matiere('CARTE')); m.frustumCulled = false; this.racine.add(m);
+      ({ haut: this.plafonniers, dehors: this.dehors, tranche: this.tranche })[c.nom]?.push(m);
     }
+    const geos = tete.geos.map((g) => {
+      const pos = prendre(Int16Array, g.nv * 4), nor = prendre(Int8Array, g.nv * 4), tex = prendre(Int16Array, g.nv * 2), ix = prendre(g.t === 4 ? Uint32Array : Uint16Array, g.ni); aligner(g.ni * g.t); return { ...g, pos, nor, tex, ix };
+    });
+    const T = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), un = new THREE.Vector3(1, 1, 1);
+    geos.forEach((g, k) => {
+      const I = tete.inst.filter((q) => q[0] === k), geo = new THREE.BufferGeometry();
+      geo.setAttribute('pos', new THREE.BufferAttribute(g.pos, 4)); geo.setAttribute('nor', new THREE.BufferAttribute(g.nor, 4, true)); geo.setAttribute('tex', new THREE.BufferAttribute(g.tex, 2)); geo.setAttribute('base', new THREE.InstancedBufferAttribute(new Float32Array(I.map((q) => q[5])), 1)); geo.setIndex(new THREE.BufferAttribute(g.ix, 1));
+      geo.addGroup(0, g.nt, 0); if (g.ni > g.nt) geo.addGroup(g.nt, g.ni - g.nt, 1);
+      const pr = { echelle: { value: g.e } }, m = new THREE.InstancedMesh(geo, [matiere('MEUBLE', { propres: pr }), matiere('MEUBLE', { propres: pr, verre: true })], I.length); m.frustumCulled = false;
+      I.forEach((q, i) => m.setMatrixAt(i, T.compose(new THREE.Vector3(q[1], q[2], q[3]), Q.setFromAxisAngle(Y, q[4] * rad), un)));
+      this.racine.add(m); if (g.haut) this.plafonniers.push(m);
+    });
+    this.uni.lumiere = tableau(prendre(Uint8Array, tete.lumiere[0] * tete.lumiere[1] * 4), ...tete.lumiere);
+    this.objets = [];
+    for (const nom of ['livres', 'articles']) {
+      const n = tete[nom], A = prendre(Float32Array, n * 8), l = prendre(Uint8Array, n * 8);
+      if (nom === 'livres' && n) this.#livres(n, A, l);
+    }
+    const [nx, ny, nz] = tete.volume, v3 = (a) => { const t = new THREE.Data3DTexture(a, nx, ny, nz); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; this.jetables.push(t); return t; };
+    this.uni.volume = v3(prendre(Uint8Array, nx * ny * nz * 4)); this.uni.sens = v3(prendre(Uint8Array, nx * ny * nz * 4));
+    this.uni.coinV = new THREE.Vector3(-L / 2, 0, -P); this.uni.tailleV = this.taille;
+    this.uni.bMin = new THREE.Vector3(-L / 2, 0, -P); this.uni.bMax = new THREE.Vector3(L / 2, H, 0); this.uni.envPos = new THREE.Vector3(0, Math.min(H * .55, 2.2), -P / 2);
+    for (const [x, y, z, sx, sy, h, r] of this.fiche.obstacles) this.#obstacle(x / 100, -y / 100, z / 100, sx / 200, sy / 200, h / 100, r);
+    this.#rayons();
+    this.#portes(objets);
+    this.debutFixes = this.obstacles.length;
+    for (const [x, y, z, sx, sy, h, r] of this.fiche.fixes) this.#obstacle(x / 100, -y / 100, z / 100, sx / 200, sy / 200, h / 100, r);
   }
+
+  /** Branche les textures de ce lieu et photographie la pièce pour ses reflets. */
+  activer(rendu, scene) {
+    for (const [k, v] of Object.entries(this.uni)) commun[k].value = v;
+    this.cube ||= new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+    const c = new THREE.CubeCamera(.05, 200, this.cube); c.position.copy(this.uni.envPos); c.updateMatrixWorld();
+    commun.envForce.value = 0; commun.env.value = null; c.update(rendu, scene); commun.env.value = this.cube.texture; commun.envForce.value = 1;
+  }
+
+  #livres(n, A, l) {
+    const g = geometrieLivre(), t = new Float32Array(n * 4), c = new Float32Array(n * 4), b = new Float32Array(n * 3), h = new Float32Array(n * 3), m = new THREE.InstancedMesh(g, matiere('LIVRE'), n);
+    const T = new THREE.Matrix4(), e = new THREE.Euler(0, 0, 0, 'YZX'), q = new THREE.Quaternion(), un = new THREE.Vector3(1, 1, 1);
+    for (let i = 0; i < n; i++) {
+      const [x, y, z, rz, ry, k, sens] = A.subarray(i * 8, i * 8 + 8), f = this.titres[k], co = lineaire(f.couleur);
+      t.set([f.e / 100, f.h / 100, f.p / 100, k], i * 4); c.set([co.r, co.g, co.b, f.cuir ? 1 : 0], i * 4); for (let j = 0; j < 3; j++) { b[i * 3 + j] = l[i * 8 + j] / 255; h[i * 3 + j] = l[i * 8 + 4 + j] / 255; }
+      e.set(sens ? -Math.PI / 2 : 0, rz * rad, -ry * rad); const p = new THREE.Vector3(x, y, z); T.compose(p, q.setFromEuler(e), un); m.setMatrixAt(i, T);
+      this.objets.push({ sorte: 'livre', i, maillage: m, matrice: T.clone(), nom: f.titre, detail: `${f.auteur}, ${f.maison}`, fiche: f, position: p, quaternion: q.clone(), demi: new THREE.Vector3(f.e / 200, f.h / 200, f.p / 200) });
+    }
+    [['taille', t, 4], ['teinteL', c, 4], ['bas', b, 3], ['haut', h, 3]].forEach(([k, a, s]) => g.setAttribute(k, new THREE.InstancedBufferAttribute(a, s)));
+    m.frustumCulled = false; this.racine.add(m); this.maillageLivres = m;
+  }
+
+  /** Rayons de soleil par les fenêtres de la façade. */
+  #rayons() {
+    const F = this.fiche.rayons; if (!F?.length) return;
+    const P = [], A = [], I = [], d = new THREE.Vector3(.42, -.66, -.62).multiplyScalar(6.2);
+    for (const f of F) for (let i = 0; i <= f.n; i++) {
+      const x = (f.x - f.l / 2 + f.l * i / f.n) / 100, b = P.length / 3; for (const [y, k] of [[f.z, 0], [f.z + f.h, 0], [f.z + f.h, 1], [f.z, 1]]) { P.push(x + d.x * k, y / 100 + d.y * k, -.02 + d.z * k); A.push(k, y > f.z ? 1 : 0); } I.push(b, b + 1, b + 2, b, b + 2, b + 3);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(A, 2)); g.setIndex(I);
+    const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { miroir: commun.miroir }, vertexShader: 'out vec2 u; out float y; void main() { u = uv; y = position.y; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }', fragmentShader: 'in vec2 u; in float y; out vec4 o; uniform float miroir; void main() { if (miroir > .5 || y < 0.) discard; float a = pow(1. - u.x, 1.6) * smoothstep(0., .14, u.y) * smoothstep(1., .86, u.y) * smoothstep(0., .8, y); o = vec4(vec3(1., .82, .55) * a * .05, 1.); }' }));
+    m.frustumCulled = false; m.renderOrder = 5; this.racine.add(m); this.soleil = m;
+  }
+
+  /** Objet visé au centre de l'écran, à portée de main. */
+  viser(cam, portee = 1.9) {
+    const o = cam.position, d = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion), l = new THREE.Vector3(), e = new THREE.Vector3(), q = new THREE.Quaternion(); let mieux = null, t0 = portee;
+    for (const b of this.objets) {
+      if (b.pris) continue;
+      l.subVectors(o, b.position); if (l.lengthSq() > (portee + .4) ** 2) continue;
+      q.copy(b.quaternion).invert(); l.applyQuaternion(q); l.y -= b.demi.y; e.copy(d).applyQuaternion(q); let a = 0, z = t0;
+      for (const k of ['x', 'y', 'z']) { const i = 1 / (e[k] || 1e-9), u = (-b.demi[k] - .004 - l[k]) * i, v = (b.demi[k] + .004 - l[k]) * i; a = Math.max(a, Math.min(u, v)); z = Math.min(z, Math.max(u, v)); }
+      if (a < z) { t0 = a; mieux = b; }
+    }
+    return mieux;
+  }
+  /** Sort l'objet de son rayon et rend un exemplaire à tenir en main. */
+  prendre(b) {
+    b.pris = true; b.maillage.setMatrixAt(b.i, new THREE.Matrix4().makeScale(0, 0, 0)); b.maillage.instanceMatrix.needsUpdate = true;
+    const g = new THREE.InstancedBufferGeometry(); g.index = b.maillage.geometry.index; g.groups = b.maillage.geometry.groups; g.instanceCount = 1;
+    for (const [k, a] of Object.entries(b.maillage.geometry.attributes)) {
+      if (!a.isInstancedBufferAttribute) { g.setAttribute(k, a); continue; }
+      const s = a.itemSize, t = new Float32Array(a.array.slice(b.i * s, b.i * s + s)); if (k === 'bas' || k === 'haut') t.fill(Math.sqrt(1 / commun.maxi.value)); g.setAttribute(k, new THREE.InstancedBufferAttribute(t, s));
+    }
+    const m = new THREE.InstancedMesh(g, b.maillage.material, 1); m.setMatrixAt(0, new THREE.Matrix4()); m.frustumCulled = false; m.position.copy(b.position); m.quaternion.copy(b.quaternion); return m;
+  }
+  reposer(b) { b.pris = false; b.maillage.setMatrixAt(b.i, b.matrice); b.maillage.instanceMatrix.needsUpdate = true; }
 
   /** Les portes gardent leurs battants séparés. */
   #portes(objets) {
     this.portes = [];
     for (const o of this.fiche.ouvertures) {
-      const objet = objets.get(o.porte);
-      if (!objet || !o.coloris) continue;
-      const g = new THREE.Group(), mobiles = this.fiche.mobiles[o.porte] || [], zones = { value: this.fiche.couleurs[`${o.porte}/${o.coloris}`].map(lineaire) };
-      const noeuds = mobiles.map((m) => objet.getObjectByName(m.nom)), sauf = new Set(noeuds.filter(Boolean)), mat = matiere({ ...this.commun, zones }), vit = matiere({ ...this.commun, zones }, { vitre: true });
-      g.position.set(o.x / 100, o.z / 100, -o.y / 100); g.rotation.y = o.rz * rad;
-      const corps = reunir(objet, undefined, sauf);
-      this.#ajouter(corps.plein, mat, g); this.#ajouter(corps.vitre, vit, g);
+      const objet = objets.get(o.porte), info = infosPortes.get(o.porte);
+      if (!objet || !info) continue;
+      const g = new THREE.Group(), zones = (info.variantes[o.coloris || 0] || info.variantes[0]).couleurs.map(lineaire), mobiles = info.mobiles || [];
+      const noeuds = mobiles.map((m) => objet.getObjectByName(m.nom)), sauf = new Set(noeuds.filter(Boolean)), plein = matiere('VOLUME'), vitre = matiere('VOLUME', { verre: true });
+      const ajouter = (r, parent) => { for (const [k, m] of [['plein', plein], ['vitre', vitre]]) if (r[k]) { const x = new THREE.Mesh(r[k], m); x.frustumCulled = false; parent.add(x); } };
+      g.position.set(o.x / 100, o.z / 100, -o.y / 100); g.rotation.y = o.rz * rad; ajouter(reunir(objet, zones, sauf), g);
       const pieces = [], groupes = new Map([[null, g]]);
       objet.updateWorldMatrix(true, true);
       mobiles.forEach((m, i) => {
         const nd = noeuds[i];
         if (!nd) return;
         let parent = nd.parent; while (parent && !sauf.has(parent)) parent = parent.parent;
-        const h = new THREE.Group(), base = (parent || objet).matrixWorld.clone().invert().multiply(nd.matrixWorld);
-        base.decompose(h.position, h.quaternion, h.scale);
-        const r = reunir(objet, undefined, sauf, nd);
-        this.#ajouter(r.plein, mat, h); this.#ajouter(r.vitre, vit, h);
-        (groupes.get(parent || null) || g).add(h); groupes.set(nd, h);
+        const h = new THREE.Group(); (parent || objet).matrixWorld.clone().invert().multiply(nd.matrixWorld).decompose(h.position, h.quaternion, h.scale);
+        ajouter(reunir(objet, zones, sauf, nd), h); (groupes.get(parent || null) || g).add(h); groupes.set(nd, h);
         pieces.push({ ...m, noeud: h, position: h.position.clone(), quaternion: h.quaternion.clone(), vers: new THREE.Vector3(...m.axe) });
       });
       this.racine.add(g);
-      this.portes.push({ ...o, groupe: g, pieces, ouverte: 0, but: 0, centre: new THREE.Vector3(o.x / 100, 1.1, -o.y / 100) });
+      this.portes.push({
+        ...o, groupe: g, pieces, ouverte: false, sens: null, t: 0, centre: new THREE.Vector3(o.x / 100, o.z / 100 + 1.15, -o.y / 100),
+        barre: { x: o.x / 100, z: -o.y / 100, bas: o.z / 100, haut: (o.z + o.h) / 100, dx: o.l / 200, dz: .1, c: Math.cos(o.rz * rad), s: Math.sin(o.rz * rad), r: o.l / 200 + .1 },
+      });
     }
   }
-  poserPorte(p) {
-    for (const m of p.pieces) {
-      if (m.ouvrir === false) continue;
-      const but = (Math.abs(m.min || 0) > Math.abs(m.max || 0) ? m.min : m.max || 0) * p.ouverte;
-      if (m.type === 'translation') m.noeud.position.copy(m.position).addScaledVector(m.vers, but);
-      else m.noeud.quaternion.setFromAxisAngle(m.vers, but * rad).multiply(m.quaternion);
+  actionner(p) { if (p.sens) return; p.sens = p.ouverte ? 'cles_fermer' : 'cles_ouvrir'; p.t = 0; p.ouverte = !p.ouverte; }
+  /** Avance les portes en mouvement ; vrai tant qu'il en reste une. */
+  animerPortes(dt) {
+    let reste = false;
+    for (const p of this.portes) {
+      if (!p.sens) continue;
+      p.t += dt;
+      for (const m of p.pieces) {
+        if (!m[p.sens]?.length) continue;
+        const v = valeur(m[p.sens], p.t, m.courbe);
+        if (m.type === 'translation') m.noeud.position.copy(m.position).addScaledVector(m.vers, v);
+        else m.noeud.quaternion.setFromAxisAngle(m.vers, v * rad).multiply(m.quaternion);
+      }
+      if (p.t >= duree({ mobiles: p.pieces }, p.sens)) p.sens = null;
+      reste = true;
     }
+    return reste;
   }
 
   #obstacle(x, z, bas, dx, dz, h, r) { this.obstacles.push({ x, z, bas, haut: bas + h, dx, dz, c: Math.cos(r * rad), s: Math.sin(r * rad), r: Math.hypot(dx, dz) }); }
 
   /** Vue d'ensemble : sans plafond ni lampes suspendues, avec la tranche des murs. */
-  maquette(oui) { for (const o of this.plafonniers) o.visible = !oui; if (this.dehors) this.dehors.visible = !oui; if (this.tranche) this.tranche.visible = oui; }
+  maquette(oui) { for (const o of this.plafonniers) o.visible = !oui; for (const o of this.dehors) o.visible = !oui; for (const o of this.tranche) o.visible = oui; }
 
   /** Déplace un visiteur de rayon r : renvoie sa nouvelle place, repoussée hors des murs et des meubles. */
   avancer(p, dx, dz, r = .24) {
     let x = p.x + dx, z = p.z + dz;
-    for (let tour = 0; tour < 3; tour++) for (const o of this.obstacles) {
+    const murs = this.obstacles.concat(this.portes.filter((q) => !q.ouverte || q.sens).map((q) => q.barre));
+    for (let tour = 0; tour < 3; tour++) for (const o of murs) {
       if (o.haut < p.y + .36 || o.bas > p.y + 1.7) continue;
       const ex = x - o.x, ez = z - o.z;
       if (ex * ex + ez * ez > (o.r + r) ** 2) continue;
@@ -241,13 +232,33 @@ export class Monde {
   /** Hauteur du sol sous un point, marches comprises. */
   sol(x, z, y) {
     let h = 0;
-    for (const o of this.obstacles.slice(-this.fiche.fixes.length)) {
+    for (const o of this.obstacles.slice(this.debutFixes)) {
       if (o.haut > y + .42 || o.haut <= h) continue;
       const ex = x - o.x, ez = z - o.z;
       if (Math.abs(ex * o.c - ez * o.s) <= o.dx + .02 && Math.abs(ex * o.s + ez * o.c) <= o.dz + .02) h = o.haut;
     }
     return h;
   }
-  jeter() { this.volume.dispose(); const vus = new Set([...cache.values()]); this.racine.traverse((o) => { if (o.isMesh) { o.material.dispose(); if (!o.isInstancedMesh) o.geometry.dispose(); } }); return vus.size; }
+  jeter() { for (const t of this.jetables) t.dispose(); this.cube?.dispose(); this.racine.traverse((o) => { if (o.isMesh) o.geometry.dispose(); }); }
 }
-export function viderCache(garder) { for (const id of cache.keys()) if (!garder.has(id) && cache.size > 90) { cache.get(id).then((o) => { const g = o.userData.reuni; g?.plein?.dispose(); g?.vitre?.dispose(); }); cache.delete(id); } }
+
+/** Réunit les maillages d'une porte : opaque et vitré. */
+function reunir(objet, zones, sauf, repere = null) {
+  objet.updateWorldMatrix(true, true);
+  const tas = { plein: [], vitre: [] }, inverse = repere ? repere.matrixWorld.clone().invert() : new THREE.Matrix4();
+  (function visite(n) { if (sauf.has(n) && n !== repere) return; if (n.isMesh) (n.material.transparent ? tas.vitre : tas.plein).push(n); n.children.forEach(visite); })(repere || objet);
+  const faire = (liste) => {
+    if (!liste.length) return null;
+    const P = [], N = [], C = [], A = [], I = [], p = new THREE.Vector3(), nm = new THREE.Matrix3(), mat = new THREE.Matrix4();
+    for (const m of liste) {
+      const { position, normal } = m.geometry.attributes, q = m.material, z = /^zone_([123])$/.exec(q.name), c = z ? zones[z[1] - 1] : q.color, base = P.length / 3, ix = m.geometry.index;
+      const bois = z ? c.r > c.g * 1.25 && c.g > c.b * 1.15 && c.r < .7 : /bois/.test(q.name), metal = !z && q.metalness > .5, fil = bois ? 1 : metal ? 3 : 15, verre = q.transparent;
+      mat.multiplyMatrices(inverse, m.matrixWorld); nm.getNormalMatrix(mat);
+      for (let k = 0; k < position.count; k++) { p.fromBufferAttribute(position, k).applyMatrix4(mat); P.push(p.x, p.y, p.z); p.fromBufferAttribute(normal, k).applyMatrix3(nm).normalize(); N.push(p.x, p.y, p.z); C.push(c.r, c.g, c.b); A.push(q.emissive && q.emissive.r + q.emissive.g + q.emissive.b > 0 ? 1.6 : 0, verre ? .04 : bois ? .42 : q.roughness ?? .5, metal ? 1 : 0, fil); }
+      for (let k = 0; k < ix.count; k++) I.push(ix.getX(k) + base);
+    }
+    const g = new THREE.BufferGeometry(), at = (n, a, k) => g.setAttribute(n, new THREE.BufferAttribute(new Float32Array(a), k));
+    at('position', P, 3); at('nor', N, 3); at('teinte', C, 3); at('aspect', A, 4); g.setIndex(I); return g;
+  };
+  return { plein: faire(tas.plein), vitre: faire(tas.vitre) };
+}
