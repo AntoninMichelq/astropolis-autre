@@ -1,0 +1,14 @@
+{
+"dernier_metro":   {"largeur":11.0,"hauteur":18.0,"epaisseur":1.5,"reliure":"broche","tranche":"#efe6d2"},
+"guide_toits":     {"largeur":15.0,"hauteur":17.0,"epaisseur":1.3,"reliure":"relie","tranche":"#f4f1ea","signet":"#ff6a3d"},
+"ramen_minuit":    {"largeur":18.0,"hauteur":23.0,"epaisseur":1.7,"reliure":"relie","tranche":"#f6efe2"},
+"carnet_nell":     {"largeur":13.0,"hauteur":20.0,"epaisseur":1.4,"reliure":"cuir","tranche":"#ece0c6","signet":"#8c2f39"},
+"atlas_lignes":    {"largeur":25.0,"hauteur":19.0,"epaisseur":1.2,"reliure":"relie","tranche":"#f5f5f2"},
+"chats_gouttiere": {"largeur":16.0,"hauteur":20.0,"epaisseur":1.2,"reliure":"relie","tranche":"#ffd25e"},
+"manuel_mk7":      {"largeur":14.8,"hauteur":21.0,"epaisseur":0.9,"reliure":"broche","tranche":"#f2f3f3"},
+"magazine_nuit":   {"largeur":21.0,"hauteur":27.5,"epaisseur":0.5,"reliure":"magazine","tranche":"#f7f7f7"},
+"poemes_balcon":   {"largeur":12.0,"hauteur":18.5,"epaisseur":1.0,"reliure":"toile","tranche":"#f3ecdd","signet":"#d9a441"},
+"botanique_beton": {"largeur":17.0,"hauteur":24.0,"epaisseur":1.6,"reliure":"toile","tranche":"#efe9d8","signet":"#4f7a52"},
+"contes_grue":     {"largeur":16.0,"hauteur":23.0,"epaisseur":2.4,"reliure":"relie","tranche":"#c9973f","signet":"#c9973f"},
+"histoire_ville":  {"largeur":19.0,"hauteur":26.0,"epaisseur":3.2,"reliure":"relie","tranche":"#f0e9da","signet":"#1f5f8b"}
+}

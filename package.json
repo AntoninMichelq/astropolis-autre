@@ -5,7 +5,7 @@
   "scripts": {
     "start": "http-server -c-1 -p 8080 .",
     "donnees": "python3 outils/construire.py",
-    "test": "node --test tests/"
+    "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
     "@gltf-transform/core": "^4.1.0",
