@@ -5,6 +5,8 @@ const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const magasin = new Magasin();
 const ETOILE = '<path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z"/>';
+/** Dans l'artifact, les fichiers pour Unreal sont pris sur le site public ; ailleurs, ils sont à côté de la page. */
+const SITE = window.claude?.use ? 'https://antoninmichelq.github.io/astropolis-autre/' : '';
 const SEXES = [['femme', 'Femme'], ['homme', 'Homme']];
 
 let catalogue = { planches: {}, tenues: [], assets: [] };
@@ -54,7 +56,7 @@ const varianteDe = (a, id) => a.variantes?.find((v) => v.id === id) || a.variant
 /* ---------- images ---------- */
 
 function mini(a, v, s) {
-  if (v?.photo) return `<img class="mini" src="${esc(v.photo)}" alt="">`;
+  if (v?.photo) return `<img class="mini" src="${esc(adresse(v.photo))}" alt="">`;
   const origine = bases.get(a.id)?.variantes;
   const premier = origine && v?.id === origine[0].id;
   const i = premier && s === 'homme' && a.caseHomme != null ? a.caseHomme : v?.case ?? origine?.[0].case;
@@ -147,11 +149,14 @@ function champsAsset(a) {
   const v = varianteDe(a, coloris);
   const categories = CATEGORIES.some(([k]) => k === a.cat) ? CATEGORIES : [...CATEGORIES, [a.cat, libelle(CATEGORIES, a.cat)]];
   const visiblesV = a.variantes?.filter((x) => !x.masque).length;
-  const infos = [a.triangles && `${Math.max(...Object.values(a.triangles)).toLocaleString('fr-FR')} triangles`, a.poids && poids(a.poids)].filter(Boolean).join(', ');
+  const infos = a.triangles ? `${Math.max(...Object.values(a.triangles)).toLocaleString('fr-FR')} triangles` : '';
+  const exportes = new Set((a.unreal || []).map(([f]) => f));
+  const autres = a.fichiers.filter((f) => !exportes.has(f.split('/').at(-1)));
   return `
   <div class="titre"><input id="c-nom" data-champ="nom" value="${esc(a.nom)}" aria-label="Nom" maxlength="80">
     <button id="favori" class="rond" data-action="favori" aria-pressed="${!!a.favori}" aria-label="Favori"><svg viewBox="0 0 24 24">${ETOILE}</svg></button></div>
   <div class="choix" role="group" aria-label="Statut">${STATUTS.map(([k, n]) => `<button data-mettre="${k}" style="--c:var(--${k})" aria-pressed="${a.statut === k}"><i class="point"></i>${n}</button>`).join('')}</div>
+  ${a.unreal ? `<section><h2>Pour Unreal</h2><ul>${a.unreal.map(([f, t]) => `<li><span>${esc(f)} <small>${poids(t)}</small></span><a class="doux" href="${SITE}unreal/${encodeURIComponent(f)}" download target="_blank" rel="noopener">Télécharger</a></li>`).join('')}</ul></section>` : ''}
   ${v ? `<section><h2>Coloris</h2><div class="coloris">${a.variantes.map((x) => `<button data-coloris="${esc(x.id)}" aria-pressed="${x === v}" class="${x.masque ? 'cache' : ''}"><span class="case">${mini(a, x, sexe)}</span>${esc(x.nom)}</button>`).join('')}</div>
     <div class="edition"><label><span>Nom du coloris</span><input id="c-coloris" data-variante="nom" value="${esc(v.nom)}" maxlength="40"></label>
       <div class="teintes">${['Principale', 'Secondaire', 'Accent'].map((n, i) => `<label><span>${n}</span><input type="color" id="c-teinte-${i}" data-teinte="${i}" value="${esc(v.couleurs[i])}"></label>`).join('')}</div>
@@ -164,7 +169,7 @@ function champsAsset(a) {
   <label><span>Étiquettes, séparées par des virgules</span><input id="c-tags" data-champ="tags" value="${esc(a.tags.join(', '))}"></label>
   <label><span>Notes</span><textarea id="c-notes" data-champ="notes" placeholder="Ce qu’il faut corriger, où l’utiliser…">${esc(a.notes)}</textarea></label>
   ${a.planche ? ajoutTenue(a) : ''}
-  ${a.fichiers.length ? `<section><h2>Fichiers</h2><ul>${a.fichiers.map((f) => `<li><span>${esc(f)}</span><button class="doux" data-copier="${esc(f)}">Copier</button></li>`).join('')}</ul>${infos ? `<p>${infos}</p>` : ''}</section>` : ''}
+  ${autres.length ? `<section><h2>${a.unreal ? 'Autres fichiers du projet' : 'Fichiers du projet'}</h2><ul>${autres.map((f) => `<li><span>${esc(f)}</span><button class="doux" data-copier="${esc(f)}">Copier</button></li>`).join('')}</ul>${infos ? `<p>${infos}</p>` : ''}</section>` : ''}
   <div class="rang"><button class="doux ${a.retire ? '' : 'danger'}" data-action="retirer">${a.retire ? 'Remettre dans l’inventaire' : 'Retirer de l’inventaire'}</button>
     ${bases.has(a.id) && a.modifie ? '<button class="doux" data-action="origine">Revenir à la fiche d’origine</button>' : ''}</div>`;
 }
@@ -303,12 +308,13 @@ function dessinerEtat(texte) {
   const modes = {
     connexion: `${n} assets. Ouverture de tes fiches…`,
     base: `${n} assets, modifications enregistrées`,
-    local: `${n} assets, enregistrés sur cet appareil seulement`,
+    local: `${n} assets, modifications gardées dans ce navigateur seulement`,
     panne: 'Enregistrement injoignable : tu peux regarder, pas modifier',
   };
   $('etat').textContent = texte || modes[magasin.mode];
   $('etat').classList.toggle('alerte', !!texte || magasin.mode === 'panne');
   $('annuler').disabled = !magasin.pile.length;
+  $('sauvegarde').hidden = magasin.mode !== 'local';
   $('ajouter').disabled = $('choisir').disabled = !magasin.pret;
 }
 
@@ -396,6 +402,25 @@ async function creer(e) {
   }]]);
   bouton.disabled = false; bouton.textContent = 'Créer';
   if (ok) { $('creer').close(); ouvrir('asset', id); }
+}
+
+/* ---------- sauvegarde ---------- */
+
+function sauvegarder() {
+  const lien = document.createElement('a');
+  lien.href = URL.createObjectURL(new Blob([JSON.stringify(magasin.donnees)], { type: 'application/json' }));
+  lien.download = `inventaire-astropolis-${new Date().toLocaleDateString('sv')}.json`;
+  lien.click();
+  setTimeout(() => URL.revokeObjectURL(lien.href), 60000);
+}
+
+async function restaurer(e) {
+  const fichier = e.target.files[0];
+  e.target.value = '';
+  if (!fichier) return;
+  let ok = false;
+  try { ok = magasin.restaurer(JSON.parse(await fichier.text())); } catch { /* fichier illisible */ }
+  dire(ok ? 'Sauvegarde remise en place' : 'Ce fichier n’est pas une sauvegarde de l’inventaire');
 }
 
 /* ---------- actions de la fiche ---------- */
@@ -486,6 +511,8 @@ function brancher() {
   });
   $('lot').addEventListener('change', (e) => { if (e.target.value) changerLot({ [e.target.dataset.lot]: e.target.value }); });
   $('annuler').addEventListener('click', () => { if (magasin.annuler()) { dire('Annulé'); montrer(true); } });
+  $('sauver').addEventListener('click', sauvegarder);
+  $('restaurer').addEventListener('change', restaurer);
   $('ajouter').addEventListener('click', formulaireAjout);
   $('f-creer').addEventListener('submit', creer);
   $('f-creer').addEventListener('click', (e) => { if (e.target.closest('[data-fermer]')) $('creer').close(); });

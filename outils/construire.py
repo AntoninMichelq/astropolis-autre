@@ -7,6 +7,7 @@ Les fiches modifiées dans le site ne sont jamais touchées : elles vivent dans 
 et se posent par-dessus ce catalogue, reliées par l'identifiant.
 """
 import json
+import shutil
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -16,6 +17,8 @@ from PIL import Image
 RACINE = Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/project-files")
 SITE = Path(__file__).resolve().parent.parent
 IMAGES = SITE / "images"
+UNREAL = SITE / "unreal"
+EXPORTS = {".fbx", ".png", ".py"}  # ce qui sert dans Unreal, copié tel quel ; les .blend sont trop gros pour GitHub
 CASE, COLONNES = 160, 12
 
 
@@ -102,8 +105,26 @@ def autres():
     return out
 
 
+def exporter(asset):
+    """Copie les fichiers utiles dans Unreal et renvoie leurs noms et tailles."""
+    out = []
+    for f in asset["fichiers"]:
+        source = RACINE / f
+        if source.suffix not in EXPORTS:
+            continue
+        cible = UNREAL / source.name
+        taille = source.stat().st_size
+        if not cible.exists() or cible.stat().st_size != taille or cible.stat().st_mtime < source.stat().st_mtime:
+            shutil.copyfile(source, cible)
+            if cible.stat().st_size != taille:
+                raise SystemExit(f"Copie tronquée : {f}")
+        out.append([source.name, taille])
+    return out
+
+
 def main():
     IMAGES.mkdir(exist_ok=True)
+    UNREAL.mkdir(exist_ok=True)
     assets, corps, lignes = habits()
     tenues = json.loads((SITE / "outils/tenues.json").read_text())
     connus = {a["id"]: {v["id"] for v in a["variantes"]} for a in assets}
@@ -113,7 +134,9 @@ def main():
                 raise SystemExit(f"Tenue {t['id']} : {piece} / {coloris} n'existe pas")
     tout = assets + corps + autres()
     for a in tout:
-        a["poids"] = sum((RACINE / f).stat().st_size for f in a["fichiers"])
+        exports = exporter(a)
+        if exports:
+            a["unreal"] = exports
     ids = [a["id"] for a in tout]
     assert len(ids) == len(set(ids)), "identifiants en double"
     with open(SITE / "donnees/catalogue.json", "w") as f:

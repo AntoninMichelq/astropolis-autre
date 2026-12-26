@@ -53,6 +53,14 @@ export class Magasin extends EventTarget {
     return true;
   }
 
+  /** Remet une sauvegarde à la place de tout ce qui est enregistré ici. Peut être annulé. */
+  restaurer(sauvegarde) {
+    const objet = (x) => x && typeof x === 'object' && !Array.isArray(x);
+    if (!COLLECTIONS.every((c) => objet(sauvegarde?.[c]) && Object.values(sauvegarde[c]).every(objet))) return false;
+    return this.ecrire(COLLECTIONS.flatMap((c) => [...new Set([...Object.keys(this.donnees[c]), ...Object.keys(sauvegarde[c])])]
+      .map((id) => [c, id, sauvegarde[c][id] ?? null])));
+  }
+
   annuler() {
     const p = this.pile.pop();
     if (p) this.#appliquer(p.avant);

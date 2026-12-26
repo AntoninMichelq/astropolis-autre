@@ -44,6 +44,8 @@ test('le catalogue livré est complet', () => {
   const ici = (f) => fs.existsSync(new URL(`../${f}`, import.meta.url));
   for (const a of c.assets) {
     assert.ok(CATEGORIES.some(([k]) => k === a.cat), `${a.id} : catégorie ${a.cat} sans nom`);
+    for (const [f, taille] of a.unreal || []) assert.equal(fs.statSync(new URL(`../unreal/${f}`, import.meta.url)).size, taille, f);
+    if (a.planche) assert.equal(a.unreal.length, a.corps.length, `${a.id} : un FBX par corps`);
     if (a.image) assert.ok(ici(a.image), a.image);
     if (a.modele) assert.ok(ici('modeles/corps.bin'), a.modele);
     if (a.planche) assert.ok(ici(`modeles/${a.id}.bin`), a.id);
