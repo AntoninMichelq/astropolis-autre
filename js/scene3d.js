@@ -74,12 +74,12 @@ export class Scene3D {
     return lus.filter((r) => r.status !== 'fulfilled').length;
   }
 
-  /** Ouvre ou ferme les pièces mobiles de l'objet affiché. mobiles : [{nom, type, axe, min, max, libre}] ; libre tourne sans fin. */
+  /** Ouvre ou ferme les pièces mobiles de l'objet affiché. mobiles : [{nom, type, axe, min, max, libre, ouvrir}] ; libre tourne sans fin, ouvrir: false reste en place. */
   animer(modele, mobiles, ouvert, direct = false) {
     const objet = this.monde.children.find((x) => x.userData.nom === modele);
     cancelAnimationFrame(this.mouvement);
     if (!objet) return;
-    const pieces = mobiles.map((m) => ({ ...m, noeud: objet.getObjectByName(m.nom), vers: new THREE.Vector3(...m.axe) })).filter((m) => m.noeud);
+    const pieces = mobiles.map((m) => ({ ...m, noeud: objet.getObjectByName(m.nom), vers: new THREE.Vector3(...m.axe) })).filter((m) => m.noeud && m.ouvrir !== false);
     const sobre = matchMedia('(prefers-reduced-motion: reduce)').matches;
     for (const { noeud: n } of pieces) n.userData.repos ||= { position: n.position.clone(), quaternion: n.quaternion.clone() };
     const de = objet.userData.ouverture || 0, a = ouvert ? 1 : 0, debut = performance.now();

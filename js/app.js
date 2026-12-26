@@ -225,7 +225,7 @@ function champsAsset(a) {
   <div class="deux"><label><span>Catégorie</span><select id="c-cat" data-champ="cat">${options(categories, a.cat)}</select></label>
     <label><span>Style</span><select id="c-style" data-champ="style">${options(styles.some(([k]) => k === a.style) ? styles : [...styles, [a.style, nomStyle(a.style)]], a.style)}</select></label></div>
   ${marques.length ? `<label><span>Marque</span><select id="c-marque" data-champ="marque">${options([['', 'Aucune'], ...marques.map((m) => [m.id, m.nom])], a.marque)}</select></label>
-  ${marque ? `<div class="marque"><img src="${esc(adresse(marque.logo))}" alt="Logo ${esc(marque.nom)}"><p>${esc(marque.phrase)}${a.logo ? '<br>Le logo est visible sur le vêtement.' : ''}</p></div>` : ''}` : ''}
+  ${marque ? `<div class="marque"><img src="${esc(adresse(marque.logo))}" alt="Logo ${esc(marque.nom)}"><p>${esc(marque.phrase)}${a.logo ? '<br>Le logo est visible sur le modèle.' : ''}</p></div>` : ''}` : ''}
   ${enLieux ? `<div><span class="etiquette">Où le placer</span><div class="coches">${lieux.map(([k, n]) => `<label><input type="checkbox" data-lieu-asset="${esc(k)}" ${a.lieux.includes(k) ? 'checked' : ''}>${esc(n)}</label>`).join('')}</div></div>`
     : modeDe(a.cat) === 'habits' || a.corps.length ? `<div><span class="etiquette">Pour qui</span><div class="coches">${SEXES.map(([k, n]) => `<label><input type="checkbox" id="c-corps-${k}" data-corps="${k}" ${a.corps.includes(k) ? 'checked' : ''}>${n}</label>`).join('')}</div></div>` : ''}
   <label><span>Étiquettes, séparées par des virgules</span><input id="c-tags" data-champ="tags" value="${esc(a.tags.join(', '))}"></label>

@@ -111,17 +111,17 @@ def objets(planches):
             "variantes": [{"id": v["id"], "nom": v["nom"], "couleurs": v["couleurs"], "case": debut + i}
                           for i, v in enumerate(m["variantes"])],
         })
-        for champ in ("marque", "mobiles"):
-            if m.get(champ):
-                out[-1][champ] = m[champ]
+        for champ, cle in (("marque", "marque"), ("mobiles", "mobiles"), ("logo", "logo_visible")):
+            if m.get(cle):
+                out[-1][champ] = m[cle]
     return out
 
 
 def marques():
-    """Marques fictives de habits/marques.json et meubles/catalogue.json : la liste pour les fiches, et un asset par marque avec ses logos."""
+    """Marques fictives de habits/marques.json et meubles/marques.json : la liste pour les fiches, et un asset par marque avec ses logos."""
     liste, assets = [], []
-    sources = [(d, m) for d, f in (("habits", "marques.json"), ("meubles", "catalogue.json")) if (RACINE / d / f).exists()
-               for m in json.loads((RACINE / d / f).read_text()).get("marques", [])]
+    sources = [(d, m) for d, f in (("habits", "marques.json"), ("meubles", "marques.json")) if (RACINE / d / f).exists()
+               for m in json.loads((RACINE / d / f).read_text())["marques"]]
     for dossier, m in sources:
         logo = Image.open(RACINE / dossier / m["logo_png"]).convert("RGBA")
         logo.thumbnail((256, 256), Image.LANCZOS)
