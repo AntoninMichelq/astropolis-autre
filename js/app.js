@@ -206,6 +206,7 @@ const poids = (o) => (o > 1e6 ? `${(o / 1e6).toFixed(1).replace('.', ',')} Mo` :
 function champsAsset(a) {
   const v = varianteDe(a, coloris);
   const categories = CATEGORIES.some(([k]) => k === a.cat) ? CATEGORIES : [...CATEGORIES, [a.cat, libelle(CATEGORIES, a.cat)]];
+  const versions = a.reel && !a.zones; // des images par version, pas de teintes à régler
   const visiblesV = a.variantes?.filter((x) => !x.masque).length;
   const infos = [a.contenance, a.prix && `${a.prix.toFixed(2).replace('.', ',')} €`, a.dimensions && `${a.dimensions.join(' × ')} cm (largeur, profondeur, hauteur)`, a.triangles && `${a.triangles.toLocaleString('fr-FR')} triangles`].filter(Boolean).join(', ');
   const enLieux = aDesLieux(a.cat), styles = enLieux ? STYLES_DECO : STYLES;
@@ -221,17 +222,17 @@ function champsAsset(a) {
   ${a.liens ? `<div class="rang">${a.liens.map(([texte, url]) => `<a class="doux" href="${esc(url)}" target="_blank" rel="noopener">${esc(texte)}</a>`).join('')}</div>` : ''}
   ${a.unreal ? `<section><h2>Pour Unreal</h2><ul>${a.unreal.map(([f, t]) => `<li><span>${esc(f.split('/').at(-1))} <small>${poids(t)}</small></span><a class="doux" href="${UNREAL}${f.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">Télécharger</a></li>`).join('')}</ul>${a.correctif ? `<p>Avant l’import, passer ce haut au <a href="${CORRECTIF}" target="_blank" rel="noopener">correctif des hauts</a>. Sinon, le bas peut le traverser sous une veste.</p>` : ''}</section>` : ''}
   ${a.attente ? '<section><h2>Pour Unreal</h2><p>Le FBX est prêt dans le dossier du projet, pas encore en ligne.</p></section>' : ''}
-  ${v ? `<section><h2>${a.reel ? 'Versions' : 'Coloris'}</h2><div class="coloris">${a.variantes.map((x) => `<button data-coloris="${esc(x.id)}" aria-pressed="${x === v}" class="${x.masque ? 'cache' : ''}"><span class="case">${mini(a, x, sexe)}</span>${esc(x.nom)}</button>`).join('')}</div>
-    <div class="edition"><label><span>${a.reel ? 'Nom de la version' : 'Nom du coloris'}</span><input id="c-coloris" data-variante="nom" value="${esc(v.nom)}" maxlength="40"></label>
-      ${a.reel ? '' : `<div class="teintes">${['Principale', 'Secondaire', 'Accent'].slice(0, v.couleurs.length).map((n, i) => `<label><span>${n}</span><input type="color" id="c-teinte-${i}" data-teinte="${i}" value="${esc(v.couleurs[i])}"></label>`).join('')}</div>`}
-      <div class="rang">${a.reel ? '' : '<button class="doux" data-action="nouveau-coloris">Nouveau coloris à partir de celui-ci</button>'}
+  ${v ? `<section><h2>${versions ? 'Versions' : 'Coloris'}</h2><div class="coloris">${a.variantes.map((x) => `<button data-coloris="${esc(x.id)}" aria-pressed="${x === v}" class="${x.masque ? 'cache' : ''}"><span class="case">${mini(a, x, sexe)}</span>${esc(x.nom)}</button>`).join('')}</div>
+    <div class="edition"><label><span>${versions ? 'Nom de la version' : 'Nom du coloris'}</span><input id="c-coloris" data-variante="nom" value="${esc(v.nom)}" maxlength="40"></label>
+      ${versions ? '' : `<div class="teintes">${['Principale', 'Secondaire', 'Accent'].slice(0, v.couleurs.length).map((n, i) => (a.zones && !a.zones.includes(i) ? '' : `<label><span>${n}</span><input type="color" id="c-teinte-${i}" data-teinte="${i}" value="${esc(v.couleurs[i])}"></label>`)).join('')}</div>`}
+      <div class="rang">${versions ? '' : '<button class="doux" data-action="nouveau-coloris">Nouveau coloris à partir de celui-ci</button>'}
       ${v.ajout ? '<button class="doux danger" data-action="supprimer-coloris">Supprimer</button>'
-    : `<button class="doux" data-action="masquer-coloris" ${!v.masque && visiblesV < 2 ? 'disabled' : ''}>${v.masque ? 'Remettre' : 'Retirer'} ${a.reel ? 'cette version' : 'ce coloris'}</button>`}</div></div></section>` : ''}
+    : `<button class="doux" data-action="masquer-coloris" ${!v.masque && visiblesV < 2 ? 'disabled' : ''}>${v.masque ? 'Remettre' : 'Retirer'} ${versions ? 'cette version' : 'ce coloris'}</button>`}</div></div></section>` : ''}
   <div class="deux"><label><span>Catégorie</span><select id="c-cat" data-champ="cat">${options(categories, a.cat)}</select></label>
     <label><span>Style</span><select id="c-style" data-champ="style">${options(styles.some(([k]) => k === a.style) ? styles : [...styles, [a.style, nomStyle(a.style)]], a.style)}</select></label></div>
   ${marques.length ? `<label><span>Marque</span><select id="c-marque" data-champ="marque">${options([['', 'Aucune'], ...marques.map((m) => [m.id, m.nom])], a.marque)}</select></label>
   ${marque ? `<div class="marque">${marque.logo ? `<img src="${esc(adresse(marque.logo))}" alt="Logo ${esc(marque.nom)}">` : ''}<p>${esc(marque.phrase)}${a.logo ? '<br>Le logo est visible sur le modèle.' : ''}</p></div>` : ''}` : ''}
-  ${enLieux ? `<div><span class="etiquette">${{ exterieur: 'Familles', aliment: 'Familles', animal: 'Familles', produit: 'Rayons' }[a.cat] || 'Où le placer'}</span><div class="coches">${lieux.map(([k, n]) => `<label><input type="checkbox" data-lieu-asset="${esc(k)}" ${a.lieux.includes(k) ? 'checked' : ''}>${esc(n)}</label>`).join('')}</div></div>`
+  ${enLieux ? `<div><span class="etiquette">${{ exterieur: 'Familles', aliment: 'Familles', animal: 'Familles', vegetation: 'Familles', produit: 'Rayons' }[a.cat] || 'Où le placer'}</span><div class="coches">${lieux.map(([k, n]) => `<label><input type="checkbox" data-lieu-asset="${esc(k)}" ${a.lieux.includes(k) ? 'checked' : ''}>${esc(n)}</label>`).join('')}</div></div>`
     : modeDe(a.cat) === 'habits' || a.corps.length ? `<div><span class="etiquette">Pour qui</span><div class="coches">${SEXES.map(([k, n]) => `<label><input type="checkbox" id="c-corps-${k}" data-corps="${k}" ${a.corps.includes(k) ? 'checked' : ''}>${n}</label>`).join('')}</div></div>` : ''}
   <label><span>Étiquettes, séparées par des virgules</span><input id="c-tags" data-champ="tags" value="${esc(a.tags.join(', '))}"></label>
   <label><span>Notes</span><textarea id="c-notes" data-champ="notes" placeholder="Ce qu’il faut corriger, où l’utiliser…">${esc(a.notes)}</textarea></label>
@@ -279,7 +280,7 @@ function dessinerVues(a) {
   const base = bases.get(a.id);
   $('vues').innerHTML = a.planche ? duo([['seul', 'Pièce'], ['porte', 'Portée']], porte ? 'porte' : 'seul', 'vue')
     + (base.corps.length > 1 ? duo(SEXES, sexe, 'sexe') : '')
-    : a.paquet ? duo([['seul', { batiment: 'Bâtiment', porte: 'Porte', exterieur: 'Objet', produit: 'Produit', aliment: 'Aliment', animal: 'Animal' }[a.cat] || 'Meuble'], ['porte', 'À côté d’un perso']], porte ? 'porte' : 'seul', 'vue')
+    : a.paquet ? duo([['seul', { batiment: 'Bâtiment', porte: 'Porte', exterieur: 'Objet', produit: 'Produit', aliment: 'Aliment', animal: 'Animal', vegetation: 'Plante' }[a.cat] || 'Meuble'], ['porte', 'À côté d’un perso']], porte ? 'porte' : 'seul', 'vue')
       + (base.mobiles ? `<div class="duo"><button data-mobiles aria-pressed="${enMouvement}">${verbeMobiles(base.mobiles)[+enMouvement]}</button></div>` : '')
       + (base.animations ? duo(base.animations.map((n) => [n, n]), clip || base.animations[0], 'clip') : '') : '';
 }
@@ -671,7 +672,7 @@ async function clicFiche(e) {
   enregistrerTeinte();
   const a = parId.get(ouvert.id);
   if (b.dataset.mettre) modifierFiche(a.id, { statut: b.dataset.mettre });
-  else if (b.dataset.coloris) { coloris = b.dataset.coloris; dessinerFiche(); const v = varianteDe(a, coloris); if (a.reel) montrer(true); else scene?.recolorer(nomModele(a, sexe), v.couleurs); }
+  else if (b.dataset.coloris) { coloris = b.dataset.coloris; dessinerFiche(); const v = varianteDe(a, coloris); if (a.reel && !a.zones) montrer(true); else scene?.recolorer(nomModele(a, sexe), v.couleurs); }
   else actions[b.dataset.action]?.(a);
 }
 

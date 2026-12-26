@@ -48,6 +48,9 @@ function boiteDe(objet, boite = new THREE.Box3()) {
   return peau ? boite : boite.expandByObject(objet);
 }
 
+/** zone_1 à zone_3 : matières que les teintes d'un coloris colorent. */
+const zoneDe = (nom) => (/^zone_[123]$/.test(nom) ? nom[5] - 1 : null);
+
 export class Scene3D {
   constructor(canvas) {
     this.canvas = canvas;
@@ -270,7 +273,7 @@ export class Scene3D {
       m.envMap = this.studio; m.envMapIntensity = 0.55;
       if (m.transparent) m.depthWrite = false;
       if (m.map) m.map.anisotropy = 4;
-      m.userData.origine = m.map; m.userData.zone = null;
+      m.userData.origine = m.map; m.userData.zone = zoneDe(m.name);
     });
     return objet;
   }
@@ -284,7 +287,7 @@ export class Scene3D {
       const m = new THREE.MeshToonMaterial({ gradientMap: this.degrade, vertexColors: !!n.geometry.attributes.color, side: n.material.side, color: n.material.color.clone(), toneMapped: false });
       if (n.material.emissive) { m.emissive.copy(n.material.emissive); m.emissiveIntensity = n.material.emissiveIntensity; }
       if (n.material.transparent) { m.transparent = true; m.opacity = n.material.opacity; m.depthWrite = false; }
-      m.userData.zone = /^zone_[123]$/.test(nom) ? nom[5] - 1 : nom === 'doublure' ? 'doublure' : null;
+      m.userData.zone = nom === 'doublure' ? nom : zoneDe(nom);
       n.material = m;
       if (nom === 'encre' || m.transparent) continue;
       const c = new THREE.Mesh(n.geometry, CONTOUR);

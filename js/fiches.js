@@ -9,7 +9,7 @@ export const STATUTS = [
 export const CATEGORIES = [
   ['haut', 'Hauts'], ['veste', 'Vestes'], ['bas', 'Bas'], ['chaussures', 'Chaussures'],
   ['tete', 'Tête'], ['accessoire', 'Accessoires'], ['personnage', 'Personnages'],
-  ['meuble', 'Meubles'], ['batiment', 'Bâtiments'], ['porte', 'Portes'], ['exterieur', 'Extérieur'], ['decor', 'Décors'], ['produit', 'Produits'], ['aliment', 'Aliments'], ['animal', 'Animaux'], ['objet', 'Objets'], ['vehicule', 'Véhicules'],
+  ['meuble', 'Meubles'], ['batiment', 'Bâtiments'], ['porte', 'Portes'], ['exterieur', 'Extérieur'], ['decor', 'Décors'], ['produit', 'Produits'], ['aliment', 'Aliments'], ['animal', 'Animaux'], ['vegetation', 'Végétation'], ['objet', 'Objets'], ['vehicule', 'Véhicules'],
   ['marque', 'Marques'], ['texture', 'Textures'], ['son', 'Sons'], ['reference', 'Références'], ['outil', 'Fichiers et outils'], ['autre', 'Autres'],
 ];
 
@@ -19,6 +19,7 @@ export const MODES = [
   ['meubles', 'Meubles', ['meuble']], ['batiments', 'Bâtiments', ['batiment', 'porte']],
   ['exterieur', 'Extérieur', ['exterieur']],
   ['produits', 'Produits', ['produit']], ['aliments', 'Aliments', ['aliment']], ['animaux', 'Animaux', ['animal']],
+  ['vegetation', 'Végétation', ['vegetation']],
   ['personnages', 'Personnages', ['personnage']], ['decors', 'Décors', ['decor']], ['objets', 'Objets', ['objet']],
   ['vehicules', 'Véhicules', ['vehicule']], ['marques', 'Marques', ['marque']],
   ['textures', 'Textures', ['texture']], ['sons', 'Sons', ['son']],
@@ -59,9 +60,14 @@ export const FAMILLES_ALIMENTS = [
 export const LIEUX_ANIMAUX = [
   ['foret', 'Forêt'], ['ville', 'Ville'], ['domestiques', 'Domestiques'], ['oiseaux', 'Oiseaux'], ['aquatiques', 'Aquatiques'], ['insectes', 'Petites bêtes'],
 ];
-export const lieuxDe = (cat) => ({ exterieur: FAMILLES_EXTERIEUR, produit: RAYONS, aliment: FAMILLES_ALIMENTS, animal: LIEUX_ANIMAUX, batiment: [...LIEUX, ...LIEUX_BATIMENTS], porte: [...LIEUX, ...LIEUX_BATIMENTS] }[cat] || LIEUX);
+export const FAMILLES_VEGETATION = [
+  ['arbres', 'Arbres'], ['coniferes', 'Conifères'], ['tropical', 'Palmiers et bambous'], ['fruitiers', 'Arbres fruitiers'], ['buissons', 'Buissons et haies'],
+  ['fleurs', 'Fleurs'], ['herbes', 'Herbes et fougères'], ['champignons', 'Champignons'], ['bois_mort', 'Souches et bois mort'], ['rochers', 'Rochers et mousse'],
+  ['eau', 'Plantes d’eau'], ['lianes', 'Lierres et lianes'], ['cultures', 'Cultures'],
+];
+export const lieuxDe = (cat) => ({ exterieur: FAMILLES_EXTERIEUR, produit: RAYONS, aliment: FAMILLES_ALIMENTS, animal: LIEUX_ANIMAUX, vegetation: FAMILLES_VEGETATION, batiment: [...LIEUX, ...LIEUX_BATIMENTS], porte: [...LIEUX, ...LIEUX_BATIMENTS] }[cat] || LIEUX);
 /** Catégories dont les onglets sont les lieux ; les bâtiments ont les leurs, mais sont trop peu nombreux dans chacun. */
-export const parLieu = (cat) => ['meuble', 'exterieur', 'produit', 'aliment', 'animal'].includes(cat);
+export const parLieu = (cat) => ['meuble', 'exterieur', 'produit', 'aliment', 'animal', 'vegetation'].includes(cat);
 export const aDesLieux = (cat) => parLieu(cat) || cat === 'batiment' || cat === 'porte';
 
 export const STYLES = [
@@ -69,7 +75,7 @@ export const STYLES = [
 ];
 export const STYLES_DECO = [
   ['', 'Aucun'], ['moderne', 'Moderne'], ['scandinave', 'Scandinave'], ['industriel', 'Industriel'],
-  ['classique', 'Classique'], ['retro', 'Rétro'], ['neon', 'Néon'], ['futuriste', 'Futuriste'], ['realiste', 'Réaliste'],
+  ['classique', 'Classique'], ['retro', 'Rétro'], ['neon', 'Néon'], ['futuriste', 'Futuriste'], ['realiste', 'Réaliste'], ['naturel', 'Naturel'],
 ];
 export const nomStyle = (s) => libelle([...STYLES, ...STYLES_DECO], s);
 

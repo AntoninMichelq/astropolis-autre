@@ -22,9 +22,9 @@ UNREAL = SITE.parent / "astropolis-unreal"  # copie de travail de la branche « 
 EXPORTS = {".fbx", ".png", ".py"}  # ce qui sert dans Unreal, copié tel quel ; les .blend sont trop gros pour GitHub
 CASE, COLONNES, LIGNES = 160, 12, 40  # au-delà de 40 lignes, une planche pèse trop en mémoire sur téléphone
 OBJETS = ("meubles", "exterieur", "portes", "produits")  # dossiers au même format de catalogue
-REALISTES = {"produit", "aliment", "animal"}  # modèles à textures : des versions, pas de teintes à régler
-EN_ATTENTE = {"produit", "aliment", "animal", "batiment"}  # leurs FBX iront dans un second repo, pas sur la branche unreal
-PAR_PAQUET, PAR_PAQUET_OBJETS, PAR_PAQUET_LOURDS = 6, 24, {"aliment": 12, "animal": 2}  # mêmes valeurs que dans outils/modeles.mjs
+REALISTES = {"produit", "aliment", "animal", "vegetation"}  # modèles à textures ; seules les zones de « zones » prennent une teinte
+EN_ATTENTE = {"produit", "aliment", "animal", "vegetation", "batiment"}  # leurs FBX iront dans un second repo, pas sur la branche unreal
+PAR_PAQUET, PAR_PAQUET_OBJETS, PAR_PAQUET_LOURDS = 6, 24, {"aliment": 12, "animal": 2, "vegetation": 12}  # mêmes valeurs que dans outils/modeles.mjs
 
 
 class Planches:
@@ -128,6 +128,9 @@ def objets(planches):
         })
         if cat in REALISTES:
             out[-1]["reel"] = True
+            zones = [i for i in range(3) if f"zone_{i + 1}" in m.get("matieres", {})]
+            if zones:
+                out[-1]["zones"] = zones
         if cat == "animal":
             out[-1]["animations"] = [x["nom"] for x in m["animations"]]
         if cat == "produit":

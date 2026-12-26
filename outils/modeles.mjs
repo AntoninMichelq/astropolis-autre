@@ -6,14 +6,14 @@
 // Paquet (gzip) : longueur de la table (4 octets), table JSON { nom: [début, longueur] }, puis les GLB.
 import { NodeIO } from '@gltf-transform/core';
 import { KHRONOS_EXTENSIONS, EXTMeshoptCompression, EXTTextureWebP } from '@gltf-transform/extensions';
-import { weld, prune, dedup, meshopt, simplify } from '@gltf-transform/functions';
+import { weld, prune, dedup, dequantize, meshopt, simplify } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads';
 
-const PAR_PAQUET = 6, PAR_PAQUET_OBJETS = 24, PAR_PAQUET_LOURDS = { aliment: 12, animal: 2 }; // mêmes valeurs que dans outils/construire.py
+const PAR_PAQUET = 6, PAR_PAQUET_OBJETS = 24, PAR_PAQUET_LOURDS = { aliment: 12, animal: 2, vegetation: 12 }; // mêmes valeurs que dans outils/construire.py
 const COEURS = 4;
 
 /** Répartit les modèles, catégorie par catégorie, dans l'ordre du catalogue : un ajout ne change que le dernier paquet. */
@@ -88,7 +88,8 @@ async function compresser({ source, liste, sortie, cache, leger: version }) {
         if (leger) arrondirCouleurs(doc, 32);
         if (etiquette) sansEtiquette(doc, etiquette);
         if (!fichier.startsWith('habits/')) garderPivots(doc);
-        await doc.transform(dedup({ propertyTypes: ['Accessor', 'Mesh', 'Texture'] }), weld(), prune({ keepLeaves: true, keepAttributes: !!etiquette }),
+        const quantifie = doc.getRoot().listExtensionsUsed().some((e) => e.extensionName === 'KHR_mesh_quantization');
+        await doc.transform(...(quantifie ? [dequantize()] : []), dedup({ propertyTypes: ['Accessor', 'Mesh', 'Texture'] }), weld(), prune({ keepLeaves: true, keepAttributes: !!etiquette }),
           ...(leger ? [simplify({ simplifier: MeshoptSimplifier, ratio: 0.5, error: 0.0008, lockBorder: true })] : []), meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: leger ? 12 : 14 }));
         fs.writeFileSync(garde, await io.writeBinary(doc));
       }
