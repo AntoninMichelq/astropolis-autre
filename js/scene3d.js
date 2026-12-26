@@ -74,6 +74,39 @@ export class Scene3D {
     return lus.filter((r) => r.status !== 'fulfilled').length;
   }
 
+  /** Ouvre ou ferme les pièces mobiles de l'objet affiché. mobiles : [{nom, type, axe, min, max, libre}] ; libre tourne sans fin. */
+  animer(modele, mobiles, ouvert, direct = false) {
+    const objet = this.monde.children.find((x) => x.userData.nom === modele);
+    cancelAnimationFrame(this.mouvement);
+    if (!objet) return;
+    const pieces = mobiles.map((m) => ({ ...m, noeud: objet.getObjectByName(m.nom), vers: new THREE.Vector3(...m.axe) })).filter((m) => m.noeud);
+    const sobre = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (const { noeud: n } of pieces) n.userData.repos ||= { position: n.position.clone(), quaternion: n.quaternion.clone() };
+    const de = objet.userData.ouverture || 0, a = ouvert ? 1 : 0, debut = performance.now();
+    const poser = (part, tours = 0) => {
+      for (const m of pieces) {
+        const { position, quaternion } = m.noeud.userData.repos;
+        const but = m.libre ? tours : (m.max || m.min) * part;
+        if (m.type === 'translation') m.noeud.position.copy(position).addScaledVector(m.vers, but);
+        else m.noeud.quaternion.setFromAxisAngle(m.vers, but * Math.PI / 180).multiply(quaternion);
+      }
+    };
+    // Le cadrage suit : une porte ouverte prend plus de place.
+    const avant = [this.centre, this.taille];
+    poser(a); this.#cadrer();
+    const apres = [this.centre, this.taille];
+    const image = (t) => {
+      if (!this.monde.children.includes(objet)) return;
+      const k = sobre || direct ? 1 : Math.min(1, Math.max(0, t - debut) / 700), doux = k * k * (3 - 2 * k);
+      objet.userData.ouverture = de + (a - de) * doux;
+      poser(objet.userData.ouverture, ouvert && !sobre ? (t - debut) * 0.12 : 0);
+      [this.centre, this.taille] = avant.map((v, i) => v.clone().lerp(apres[i], doux));
+      this.demander();
+      if (k < 1 || ouvert && !sobre && pieces.some((m) => m.libre)) this.mouvement = requestAnimationFrame(image);
+    };
+    image(debut);
+  }
+
   /** Change les couleurs sans recharger. */
   recolorer(modele, couleurs) {
     const o = this.monde.children.find((x) => x.userData.nom === modele);

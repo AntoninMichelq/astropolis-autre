@@ -18,6 +18,7 @@ let affiches = 0;        // cartes déjà dessinées, la suite vient au défilem
 let ouvert = null;       // { type: 'asset' | 'tenue', id }
 let coloris = '';        // coloris affiché dans la fiche
 let sexe = 'femme', porte = false;
+let enMouvement = false; // pièces mobiles du meuble ouvertes ou en marche
 let selection = null;    // Set quand on choisit plusieurs assets
 let scene = null, scenePrete = null;
 
@@ -207,6 +208,7 @@ function champsAsset(a) {
   const enLieux = parLieu(a.cat), styles = enLieux ? STYLES_DECO : STYLES;
   const lieux = [...LIEUX, ...a.lieux.filter((l) => !LIEUX.some(([k]) => k === l)).map((l) => [l, libelle([], l)])];
   const marque = catalogue.marques?.find((m) => m.id === a.marque);
+  const marques = (catalogue.marques || []).filter((m) => m === marque || (m.pour || 'habits') === (enLieux ? 'meubles' : modeDe(a.cat)));
   const exportes = new Set((a.unreal || []).map(([f]) => f.split('/').at(-1)));
   const autres = a.fichiers.filter((f) => !exportes.has(f.split('/').at(-1)));
   return `
@@ -222,7 +224,7 @@ function champsAsset(a) {
     : `<button class="doux" data-action="masquer-coloris" ${!v.masque && visiblesV < 2 ? 'disabled' : ''}>${v.masque ? 'Remettre ce coloris' : 'Retirer ce coloris'}</button>`}</div></div></section>` : ''}
   <div class="deux"><label><span>Catégorie</span><select id="c-cat" data-champ="cat">${options(categories, a.cat)}</select></label>
     <label><span>Style</span><select id="c-style" data-champ="style">${options(styles.some(([k]) => k === a.style) ? styles : [...styles, [a.style, nomStyle(a.style)]], a.style)}</select></label></div>
-  ${catalogue.marques?.length && modeDe(a.cat) === 'habits' ? `<label><span>Marque</span><select id="c-marque" data-champ="marque">${options([['', 'Aucune'], ...catalogue.marques.map((m) => [m.id, m.nom])], a.marque)}</select></label>
+  ${marques.length ? `<label><span>Marque</span><select id="c-marque" data-champ="marque">${options([['', 'Aucune'], ...marques.map((m) => [m.id, m.nom])], a.marque)}</select></label>
   ${marque ? `<div class="marque"><img src="${esc(adresse(marque.logo))}" alt="Logo ${esc(marque.nom)}"><p>${esc(marque.phrase)}${a.logo ? '<br>Le logo est visible sur le vêtement.' : ''}</p></div>` : ''}` : ''}
   ${enLieux ? `<div><span class="etiquette">Où le placer</span><div class="coches">${lieux.map(([k, n]) => `<label><input type="checkbox" data-lieu-asset="${esc(k)}" ${a.lieux.includes(k) ? 'checked' : ''}>${esc(n)}</label>`).join('')}</div></div>`
     : modeDe(a.cat) === 'habits' || a.corps.length ? `<div><span class="etiquette">Pour qui</span><div class="coches">${SEXES.map(([k, n]) => `<label><input type="checkbox" id="c-corps-${k}" data-corps="${k}" ${a.corps.includes(k) ? 'checked' : ''}>${n}</label>`).join('')}</div></div>` : ''}
@@ -265,7 +267,8 @@ function dessinerVues(a) {
   const base = bases.get(a.id);
   $('vues').innerHTML = a.planche ? duo([['seul', 'Pièce'], ['porte', 'Portée']], porte ? 'porte' : 'seul', 'vue')
     + (base.corps.length > 1 ? duo(SEXES, sexe, 'sexe') : '')
-    : a.paquet ? duo([['seul', a.cat === 'batiment' ? 'Bâtiment' : 'Meuble'], ['porte', 'À côté d’un perso']], porte ? 'porte' : 'seul', 'vue') : '';
+    : a.paquet ? duo([['seul', a.cat === 'batiment' ? 'Bâtiment' : 'Meuble'], ['porte', 'À côté d’un perso']], porte ? 'porte' : 'seul', 'vue')
+      + (base.mobiles ? `<div class="duo"><button data-mobiles aria-pressed="${enMouvement}">${base.mobiles.every((m) => m.libre) ? (enMouvement ? 'Arrêter' : 'Mettre en marche') : enMouvement ? 'Fermer' : 'Ouvrir'}</button></div>` : '') : '';
 }
 
 function dessinerFiche() {
@@ -318,6 +321,8 @@ async function montrer(garderVue = false) {
   try { await preparerScene(); if (ceTour === demande) rate = await scene.montrer({ ...reglage, garderVue }); } catch { rate = 1; }
   clearTimeout(lent);
   if (ceTour !== demande) return;
+  const mobiles = ouvert.type === 'asset' && bases.get(ouvert.id)?.mobiles;
+  if (mobiles && !rate) scene.animer(ouvert.id, mobiles, enMouvement, true);
   $('charge').textContent = 'Le modèle 3D n’a pas pu se charger';
   $('charge').hidden = !rate;
 }
@@ -352,6 +357,7 @@ function suivreHash() {
     }
   }
   if (ouvert && ouvert.id !== avant) {
+    enMouvement = false;
     const a = bases.get(ouvert.id);
     if (a?.variantes) { coloris = varianteDe(parId.get(a.id)).id; if (a.planche && !a.corps.includes(sexe)) [sexe] = a.corps; }
     $('fiche').scrollTop = 0;
@@ -605,6 +611,11 @@ function brancher() {
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.pas) { passer(+b.dataset.pas); return; }
+    if (b.dataset.mobiles !== undefined) {
+      enMouvement = !enMouvement;
+      dessinerVues(parId.get(ouvert.id)); scene?.animer(ouvert.id, bases.get(ouvert.id).mobiles, enMouvement);
+      return;
+    }
     if (b.dataset.vue) porte = b.dataset.vue === 'porte'; else if (b.dataset.sexe) sexe = b.dataset.sexe; else return;
     dessinerFiche(); montrer(true);
   });

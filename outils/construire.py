@@ -21,7 +21,7 @@ IMAGES = SITE / "images"
 UNREAL = SITE.parent / "astropolis-unreal"  # copie de travail de la branche « unreal », hors du site
 EXPORTS = {".fbx", ".png", ".py"}  # ce qui sert dans Unreal, copié tel quel ; les .blend sont trop gros pour GitHub
 CASE, COLONNES, LIGNES = 160, 12, 40  # au-delà de 40 lignes, une planche pèse trop en mémoire sur téléphone
-PAR_PAQUET = 6  # même valeur que dans outils/modeles.mjs
+PAR_PAQUET, PAR_PAQUET_OBJETS = 6, 12  # mêmes valeurs que dans outils/modeles.mjs
 
 
 class Planches:
@@ -106,30 +106,33 @@ def objets(planches):
         out.append({
             "id": m["id"], "nom": m["nom"], "cat": cat, "famille": m.get("famille") or "", "lieux": m["lieux"],
             "style": m.get("style") or "", "pose": m.get("pose") or "sol", "dimensions": m["dimensions"], "triangles": m["triangles"],
-            "paquet": f"{cat}_{rang[cat] // PAR_PAQUET + 1:03d}", "une": [une, case_une, 1], "feuille": feuille,
-            "fichiers": [f"meubles/{m['fbx']}", f"meubles/{m['glb']}"],
+            "paquet": f"{cat}_{rang[cat] // PAR_PAQUET_OBJETS + 1:03d}", "une": [une, case_une, 1], "feuille": feuille,
+            "fichiers": [f"meubles/{m[k]}" for k in ("fbx", "fbx_anime", "glb") if m.get(k)],
             "variantes": [{"id": v["id"], "nom": v["nom"], "couleurs": v["couleurs"], "case": debut + i}
                           for i, v in enumerate(m["variantes"])],
         })
+        for champ in ("marque", "mobiles"):
+            if m.get(champ):
+                out[-1][champ] = m[champ]
     return out
 
 
 def marques():
-    """Marques fictives de habits/marques.json : la liste pour les fiches d'habits, et un asset par marque avec ses logos."""
-    chemin, liste, assets = RACINE / "habits/marques.json", [], []
-    if not chemin.exists():
-        return liste, assets
-    for m in json.loads(chemin.read_text())["marques"]:
-        logo = Image.open(RACINE / "habits" / m["logo_png"]).convert("RGBA")
+    """Marques fictives de habits/marques.json et meubles/catalogue.json : la liste pour les fiches, et un asset par marque avec ses logos."""
+    liste, assets = [], []
+    sources = [(d, m) for d, f in (("habits", "marques.json"), ("meubles", "catalogue.json")) if (RACINE / d / f).exists()
+               for m in json.loads((RACINE / d / f).read_text()).get("marques", [])]
+    for dossier, m in sources:
+        logo = Image.open(RACINE / dossier / m["logo_png"]).convert("RGBA")
         logo.thumbnail((256, 256), Image.LANCZOS)
         fond = Image.new("RGB", (320, 320), "white")
         fond.paste(logo, ((320 - logo.width) // 2, (320 - logo.height) // 2), logo)
         fond.save(IMAGES / f"marque_{m['id']}.webp", quality=88, method=4)
         image = f"images/marque_{m['id']}.webp"
-        liste.append({"id": m["id"], "nom": m["nom"], "phrase": m["phrase"], "logo": image})
+        liste.append({"id": m["id"], "nom": m["nom"], "phrase": m["phrase"], "logo": image, "pour": dossier})
         assets.append({
             "id": f"marque_{m['id']}", "nom": m["nom"], "cat": "marque", "image": image, "note": f"{m['univers']}. {m['phrase']}",
-            "fichiers": [f"habits/{m[k]}" for k in ("logo_png", "logo_png_clair", "logo", "logo_clair", "nom_svg")],
+            "fichiers": [f"{dossier}/{m[k]}" for k in ("logo_png", "logo_png_clair", "logo", "logo_clair", "nom_svg") if m.get(k)],
         })
     return liste, assets
 

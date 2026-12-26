@@ -13,7 +13,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads';
 
-const PAR_PAQUET = 6;
+const PAR_PAQUET = 6, PAR_PAQUET_OBJETS = 12; // mêmes valeurs que dans outils/construire.py
 const COEURS = 4;
 
 /** Répartit les modèles, catégorie par catégorie, dans l'ordre du catalogue : un ajout ne change que le dernier paquet. */
@@ -24,7 +24,8 @@ export function repartir(modeles, objets = []) {
   for (const m of objets) ranger(m.type, { [m.id]: `meubles/${m.glb}` });
   const paquets = { corps: { corps_femme: 'habits/glb/corps_femme.glb', corps_homme: 'habits/glb/corps_homme.glb' } };
   for (const [cat, liste] of parCat) {
-    liste.forEach((glb, i) => Object.assign(paquets[`${cat}_${String(Math.floor(i / PAR_PAQUET) + 1).padStart(3, '0')}`] ||= {}, glb));
+    const taille = objets.some((m) => m.type === cat) ? PAR_PAQUET_OBJETS : PAR_PAQUET;
+    liste.forEach((glb, i) => Object.assign(paquets[`${cat}_${String(Math.floor(i / taille) + 1).padStart(3, '0')}`] ||= {}, glb));
   }
   return paquets;
 }
@@ -40,6 +41,11 @@ function arrondirCouleurs(doc, niveaux) {
   }
 }
 
+/** La quantification déplace le nœud qui porte le maillage : on met celui-ci dans un enfant pour garder le pivot des pièces mobiles. */
+function garderPivots(doc) {
+  for (const n of doc.getRoot().listNodes()) if (n.getMesh()) { n.addChild(doc.createNode().setMesh(n.getMesh())); n.setMesh(null); }
+}
+
 async function compresser({ source, liste, sortie, cache, leger: version }) {
   await Promise.all([MeshoptEncoder.ready, MeshoptSimplifier.ready]);
   const io = new NodeIO().registerExtensions([...KHRONOS_EXTENSIONS, EXTMeshoptCompression]).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
@@ -53,6 +59,7 @@ async function compresser({ source, liste, sortie, cache, leger: version }) {
         const doc = await io.read(entree);
         doc.setLogger({ debug() {}, info() {}, warn() {}, error: console.error });
         if (leger) arrondirCouleurs(doc, 32);
+        if (!fichier.startsWith('habits/')) garderPivots(doc);
         await doc.transform(dedup({ propertyTypes: ['Accessor', 'Mesh', 'Texture'] }), weld(), prune({ keepLeaves: true }),
           ...(leger ? [simplify({ simplifier: MeshoptSimplifier, ratio: 0.5, error: 0.0008, lockBorder: true })] : []), meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: leger ? 12 : 14 }));
         fs.writeFileSync(garde, await io.writeBinary(doc));
