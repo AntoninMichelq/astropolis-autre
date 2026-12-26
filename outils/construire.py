@@ -79,6 +79,8 @@ def habits(planches):
         }
         if m.get("marque"):
             a["marque"] = m["marque"]
+        if m.get("logo_visible"):
+            a["logo"] = True
         for champ, cle in (("couvre", "couvre_chaussures"), ("epais", "epais"), ("capuche", "capuche"),
                            ("manches", "manches"), ("tailleLarge", "taille_large"), ("cachePar", "cache_par")):
             if m.get(cle):
@@ -113,15 +115,23 @@ def objets(planches):
 
 
 def marques():
-    """Marques fictives : habits/marques.json, logos copiés dans images/."""
-    chemin, out = RACINE / "habits/marques.json", []
+    """Marques fictives de habits/marques.json : la liste pour les fiches d'habits, et un asset par marque avec ses logos."""
+    chemin, liste, assets = RACINE / "habits/marques.json", [], []
     if not chemin.exists():
-        return out
-    source = json.loads(chemin.read_text())
-    for m in source["marques"] if isinstance(source, dict) else source:
-        out.append({"id": m["id"], "nom": m["nom"], "univers": m.get("univers", ""), "phrase": m.get("phrase", ""),
-                    "logo": image(f"habits/marques/{m['id']}.png", f"marque_{m['id']}", 320)})
-    return out
+        return liste, assets
+    for m in json.loads(chemin.read_text())["marques"]:
+        logo = Image.open(RACINE / "habits" / m["logo_png"]).convert("RGBA")
+        logo.thumbnail((256, 256), Image.LANCZOS)
+        fond = Image.new("RGB", (320, 320), "white")
+        fond.paste(logo, ((320 - logo.width) // 2, (320 - logo.height) // 2), logo)
+        fond.save(IMAGES / f"marque_{m['id']}.webp", quality=88, method=4)
+        image = f"images/marque_{m['id']}.webp"
+        liste.append({"id": m["id"], "nom": m["nom"], "phrase": m["phrase"], "logo": image})
+        assets.append({
+            "id": f"marque_{m['id']}", "nom": m["nom"], "cat": "marque", "image": image, "note": f"{m['univers']}. {m['phrase']}",
+            "fichiers": [f"habits/{m[k]}" for k in ("logo_png", "logo_png_clair", "logo", "logo_clair", "nom_svg")],
+        })
+    return liste, assets
 
 
 def image(chemin, nom, largeur, cadre=None):
@@ -162,14 +172,14 @@ def autres():
 
 
 def dossier_unreal(asset, nom):
-    """Rangement sur la branche unreal : habits/<catégorie>/<corps>/, meubles/<lieu>/, batiments/<lieu>/, corps/, personnages/, textures/, outils/."""
+    """Rangement sur la branche unreal : habits/<catégorie>/<corps>/, meubles/<lieu>/, batiments/<lieu>/, corps/, personnages/, textures/, marques/, outils/."""
     if asset.get("planche"):
         return f"habits/{asset['planche']}/{'femme' if '_Femme_' in nom else 'homme'}"
     if asset.get("lieux"):
         return f"{asset['cat']}s/{asset['lieux'][0]}"
     if asset.get("modele"):
         return "corps"
-    return {"personnage": "personnages", "texture": "textures"}.get(asset["cat"], "outils")
+    return {"personnage": "personnages", "texture": "textures", "marque": "marques"}.get(asset["cat"], "outils")
 
 
 def exporter(asset):
@@ -198,13 +208,14 @@ def main():
     assets, corps = habits(planches)
     meubles = objets(planches)
     lignes = planches.dessiner()
+    liste_marques, logos = marques()
     tenues = json.loads((SITE / "outils/tenues.json").read_text())
     connus = {a["id"]: {v["id"] for v in a["variantes"]} for a in assets}
     for t in tenues:
         for piece, coloris in t["pieces"]:
             if coloris not in connus.get(piece, ()):
                 raise SystemExit(f"Tenue {t['id']} : {piece} / {coloris} n'existe pas")
-    tout = assets + meubles + corps + autres()
+    tout = assets + meubles + corps + logos + autres()
     for a in tout:
         exports = exporter(a)
         if exports:
@@ -212,7 +223,7 @@ def main():
     ids = [a["id"] for a in tout]
     assert len(ids) == len(set(ids)), "identifiants en double"
     with open(SITE / "donnees/catalogue.json", "w") as f:
-        f.write('{"planches":' + json.dumps(lignes) + ',\n"marques":' + json.dumps(marques(), ensure_ascii=False) + ',\n"tenues":[\n')
+        f.write('{"planches":' + json.dumps(lignes) + ',\n"marques":' + json.dumps(liste_marques, ensure_ascii=False) + ',\n"tenues":[\n')
         f.write(",\n".join(json.dumps(t, ensure_ascii=False, separators=(",", ":")) for t in tenues) + '],\n"assets":[\n')
         f.write(",\n".join(json.dumps(a, ensure_ascii=False, separators=(",", ":")) for a in tout) + "]}\n")
     print(len(tout), "assets, dont", len(assets), "habits,", len(meubles), "meubles et bâtiments, et", sum(len(a["variantes"]) for a in assets + meubles), "coloris")

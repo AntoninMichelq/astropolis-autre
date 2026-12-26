@@ -65,6 +65,7 @@ test('le catalogue livré est complet', () => {
   for (const a of c.assets) {
     assert.ok(CATEGORIES.some(([k]) => k === a.cat), `${a.id} : catégorie ${a.cat} sans nom`);
     if (a.image) assert.ok(ici(a.image), a.image);
+    if (a.marque) assert.ok(c.marques.some((m) => m.id === a.marque), `${a.id} : marque ${a.marque} inconnue`);
     if (a.modele) assert.ok(table('corps')[a.modele], a.modele);
     if (!a.paquet) continue;
     if (!a.planche) assert.ok(table(a.paquet)[a.id] && a.unreal.length && a.lieux.length, a.id);

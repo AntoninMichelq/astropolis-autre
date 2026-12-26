@@ -10,7 +10,7 @@ export const CATEGORIES = [
   ['haut', 'Hauts'], ['veste', 'Vestes'], ['bas', 'Bas'], ['chaussures', 'Chaussures'],
   ['tete', 'Tête'], ['accessoire', 'Accessoires'], ['personnage', 'Personnages'],
   ['meuble', 'Meubles'], ['batiment', 'Bâtiments'], ['decor', 'Décors'], ['objet', 'Objets'], ['vehicule', 'Véhicules'],
-  ['texture', 'Textures'], ['son', 'Sons'], ['reference', 'Références'], ['outil', 'Fichiers et outils'], ['autre', 'Autres'],
+  ['marque', 'Marques'], ['texture', 'Textures'], ['son', 'Sons'], ['reference', 'Références'], ['outil', 'Fichiers et outils'], ['autre', 'Autres'],
 ];
 
 /** Modes de l'inventaire : clé, nom, catégories contenues. Une catégorie inconnue tombe dans le dernier. */
@@ -18,7 +18,8 @@ export const MODES = [
   ['habits', 'Habits', ['haut', 'veste', 'bas', 'chaussures', 'tete', 'accessoire']],
   ['meubles', 'Meubles', ['meuble']], ['batiments', 'Bâtiments', ['batiment']],
   ['personnages', 'Personnages', ['personnage']], ['decors', 'Décors', ['decor']], ['objets', 'Objets', ['objet']],
-  ['vehicules', 'Véhicules', ['vehicule']], ['textures', 'Textures', ['texture']], ['sons', 'Sons', ['son']],
+  ['vehicules', 'Véhicules', ['vehicule']], ['marques', 'Marques', ['marque']],
+  ['textures', 'Textures', ['texture']], ['sons', 'Sons', ['son']],
   ['fichiers', 'Fichiers', ['reference', 'outil', 'autre']],
 ];
 export const modeDe = (cat) => (MODES.find(([, , cats]) => cats.includes(cat)) || MODES.at(-1))[0];
