@@ -25,6 +25,7 @@ Une modification ne touche jamais `donnees/catalogue.json`. Elle se pose par-des
 ```
 npm run donnees -- /mnt/project-files                  # catalogue et images
 node outils/modeles.mjs /mnt/project-files/habits      # modèles 3D, compressés par paquets de 6
+node outils/modeles.mjs /mnt/project-files/habits --leger ../leger/modeles   # version claude.ai (256 Mio au plus)
 npm test                                               # vérifie que chaque fichier est là
 ```
 

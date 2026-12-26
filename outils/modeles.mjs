@@ -1,5 +1,7 @@
 // Compresse les GLB des habits et les range par paquets de quelques modèles dans modeles/*.bin.
-// Usage : node outils/modeles.mjs <dossier habits>
+// Usage : node outils/modeles.mjs <dossier habits> [--leger <dossier de sortie>]
+// --leger : version d'environ 12 % plus légère (positions sur 12 bits, ombrage sur 32 niveaux) pour
+// l'inventaire claude.ai, limité à 256 Mio. La sortie par défaut, modeles/, sert au site public.
 // Paquet (gzip) : longueur de la table (4 octets), table JSON { nom: [début, longueur] }, puis les GLB.
 import { NodeIO } from '@gltf-transform/core';
 import { KHRONOS_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
@@ -28,7 +30,18 @@ export function repartir(modeles) {
   return paquets;
 }
 
-async function compresser(source, liste, sortie, cache) {
+function arrondirCouleurs(doc, niveaux) {
+  const valeur = [];
+  for (const mesh of doc.getRoot().listMeshes()) for (const prim of mesh.listPrimitives()) {
+    const couleurs = prim.getAttribute('COLOR_0');
+    for (let i = 0; couleurs && i < couleurs.getCount(); i++) {
+      couleurs.getElement(i, valeur);
+      couleurs.setElement(i, valeur.map((v) => Math.round(v * (niveaux - 1)) / (niveaux - 1)));
+    }
+  }
+}
+
+async function compresser({ source, liste, sortie, cache, leger }) {
   await MeshoptEncoder.ready;
   const io = new NodeIO().registerExtensions([...KHRONOS_EXTENSIONS, EXTMeshoptCompression]).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
   for (const [paquet, contenu] of liste) {
@@ -39,7 +52,8 @@ async function compresser(source, liste, sortie, cache) {
       if (!fs.existsSync(garde) || fs.statSync(garde).mtimeMs < fs.statSync(entree).mtimeMs) {
         const doc = await io.read(entree);
         doc.setLogger({ debug() {}, info() {}, warn() {}, error: console.error });
-        await doc.transform(dedup(), weld(), prune({ keepLeaves: true }), meshopt({ encoder: MeshoptEncoder, level: 'high' }));
+        if (leger) arrondirCouleurs(doc, 32);
+        await doc.transform(dedup(), weld(), prune({ keepLeaves: true }), meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: leger ? 12 : 14 }));
         fs.writeFileSync(garde, await io.writeBinary(doc));
       }
       const glb = fs.readFileSync(garde);
@@ -56,18 +70,20 @@ async function compresser(source, liste, sortie, cache) {
 }
 
 if (!isMainThread) {
-  if (workerData?.liste) await compresser(workerData.source, workerData.liste, workerData.sortie, workerData.cache);
+  if (workerData?.liste) await compresser(workerData);
 } else if (import.meta.filename === path.resolve(process.argv[1] || '')) {
-  const source = process.argv[2];
-  if (!source) throw new Error('Usage : node outils/modeles.mjs <dossier habits>');
+  const [, , source, option, dossier] = process.argv;
+  const leger = option === '--leger';
+  if (!source || (option && !(leger && dossier))) throw new Error('Usage : node outils/modeles.mjs <dossier habits> [--leger <dossier de sortie>]');
   const racine = path.join(import.meta.dirname, '..');
-  const sortie = path.join(racine, 'modeles'), cache = path.join(racine, 'node_modules', '.cache-glb');
+  const sortie = leger ? path.resolve(dossier) : path.join(racine, 'modeles');
+  const cache = path.join(racine, 'node_modules', leger ? '.cache-glb-leger' : '.cache-glb');
   fs.mkdirSync(sortie, { recursive: true });
   fs.mkdirSync(cache, { recursive: true });
   const paquets = Object.entries(repartir(JSON.parse(fs.readFileSync(path.join(source, 'catalogue.json'))).modeles));
   const changes = [];
   await Promise.all(Array.from({ length: COEURS }, (_, k) => new Promise((ok, ko) => {
-    const w = new Worker(import.meta.filename, { workerData: { source, sortie, cache, liste: paquets.filter((_, i) => i % COEURS === k) } });
+    const w = new Worker(import.meta.filename, { workerData: { source, sortie, cache, leger, liste: paquets.filter((_, i) => i % COEURS === k) } });
     w.on('message', (p) => changes.push(p)).on('error', ko).on('exit', (c) => (c ? ko(new Error(`arrêt ${c}`)) : ok()));
   })));
   const enTrop = fs.readdirSync(sortie).filter((f) => !paquets.some(([p]) => `${p}.bin` === f));
