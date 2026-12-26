@@ -22,7 +22,7 @@ UNREAL = SITE.parent / "astropolis-unreal"  # copie de travail de la branche « 
 EXPORTS = {".fbx", ".png", ".py"}  # ce qui sert dans Unreal, copié tel quel ; les .blend sont trop gros pour GitHub
 CASE, COLONNES, LIGNES = 160, 12, 40  # au-delà de 40 lignes, une planche pèse trop en mémoire sur téléphone
 OBJETS = ("meubles", "exterieur", "portes", "produits")  # dossiers au même format de catalogue
-EN_ATTENTE = {"produit", "aliment"}  # leurs FBX iront dans un second repo, pas sur la branche unreal
+EN_ATTENTE = {"produit", "aliment", "batiment"}  # leurs FBX iront dans un second repo, pas sur la branche unreal
 PAR_PAQUET, PAR_PAQUET_OBJETS = 6, 24  # mêmes valeurs que dans outils/modeles.mjs
 
 
@@ -150,6 +150,23 @@ def livres():
     return out
 
 
+def interieurs():
+    """Lieux de interieurs/catalogue.json déjà visitables : l'image et le lien de la page interieurs/. Leurs meubles n'ont pas encore de fiche."""
+    chemin, out = RACINE / "interieurs/catalogue.json", []
+    for m in json.loads(chemin.read_text())["modeles"] if chemin.exists() else []:
+        cle = m["id"].removeprefix("interieur_")
+        vue = SITE / f"interieurs/images/{cle}.webp"
+        if m["type"] != "batiment" or not vue.exists():
+            continue
+        out.append({
+            "id": m["id"], "nom": m["nom"], "cat": "batiment", "famille": m["genre"], "lieux": m["lieux"], "style": m.get("style") or "",
+            "dimensions": m["dimensions"], "tags": ["intérieur"], "image": f"interieurs/images/{cle}.webp",
+            "fichiers": [f"interieurs/{m['fbx']}", f"interieurs/{m['plan']}"],
+            "liens": [["Entrer dans ce lieu", f"https://antoninmichelq.github.io/astropolis-autre/interieurs/#{cle}"]],
+        })
+    return out
+
+
 def lire_marques(chemin):
     brut = json.loads(chemin.read_text())
     return brut if isinstance(brut, list) else brut["marques"]
@@ -266,7 +283,7 @@ def main():
         for piece, coloris in t["pieces"]:
             if coloris not in connus.get(piece, ()):
                 raise SystemExit(f"Tenue {t['id']} : {piece} / {coloris} n'existe pas")
-    tout = assets + meubles + livres() + corps + logos + autres()
+    tout = assets + meubles + interieurs() + livres() + corps + logos + autres()
     for a in tout:
         exports = [] if a["cat"] in EN_ATTENTE else exporter(a)
         if exports:

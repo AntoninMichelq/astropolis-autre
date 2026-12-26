@@ -75,7 +75,7 @@ function mini(a, v, s) {
   return decoupe(feuille, s === 'homme' && vues > 1 ? i + 1 : i, a);
 }
 
-const adresse = (i) => (/^(images\/|\/_blob\/|data:image\/)/.test(i) ? i : '');
+const adresse = (i) => (/^((interieurs\/)?images\/|\/_blob\/|data:image\/)/.test(i) ? i : '');
 
 function apercu(a) {
   if (a.variantes) return mini(a, varianteDe(a), filtres.corps || (a.corps.includes('femme') ? 'femme' : 'homme'));
