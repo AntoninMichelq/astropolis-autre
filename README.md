@@ -53,6 +53,9 @@ Les fichiers ont été réouverts dans Blender et le script essayé sur une imit
 Les textes sont dans `outils/livres/contenu/`, les dessins dans `dessins.mjs`, les couvertures dans `styles.mjs`, les tailles dans `formats.json`.
 Après un changement, `outils/livres/tout.sh <dossier de travail>` refait les pages, les modèles et les animations, puis relit chaque FBX. Le script s'arrête si un texte déborde de sa page.
 
+`portes/` est une page à part : 56 portes d'immeubles à ouvrir en vue à la première personne, avec l'interface d'interaction commune au jeu. Lien direct vers une porte : `portes/#laverie`.
+Les règles de l'interface sont dans `portes/js/regles.js`. Après un changement des modèles, `node outils/portes/site.mjs <dossier des portes> <dossier des meubles>` refait `portes/modeles/`, `portes/vignettes/` et `portes/donnees.json`.
+
 ## Organisation
 
 | Dossier | Contenu |
@@ -63,6 +66,7 @@ Après un changement, `outils/livres/tout.sh <dossier de travail>` refait les pa
 | `js/app.js` | interface |
 | `outils/` | préparation des données |
 | `livres/` | livres animés et leur interface de lecture |
+| `portes/` | portes d'immeubles et interface d'interaction |
 | `images/`, `modeles/`, `donnees/` | fichiers produits par `outils/` |
 
 Les fichiers Blender (.blend) ne sont pas dans ce repo, car GitHub refuse les fichiers de plus de 100 Mo. Chaque fiche donne leur chemin dans le dossier du projet.

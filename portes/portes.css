@@ -1,0 +1,77 @@
+@font-face { font-family: Barlow; font-weight: 400; src: url(../livres/polices/barlow-latin-400-normal.woff2); font-display: swap }
+@font-face { font-family: Barlow; font-weight: 500; src: url(../livres/polices/barlow-latin-500-normal.woff2); font-display: swap }
+@font-face { font-family: Barlow; font-weight: 600; src: url(../livres/polices/barlow-latin-600-normal.woff2); font-display: swap }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; src: url(../livres/polices/barlow-semi-condensed-latin-700-normal.woff2); font-display: swap }
+/* Mêmes couleurs que l'inventaire. L'invite garde les siennes : elle se lit sur le décor, pas sur la page. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #15171f); --ink: light-dark(#15171f, #f2f3f7); --sub: light-dark(#5b6070, #a5aabb);
+  --champ: light-dark(#f3f4f7, #242835); --acc: light-dark(#0b7f8c, #35d0dc);
+  --invite: #15171ff0; --invite-encre: #ffffff; --invite-sub: #c3c8d6; --invite-acc: #35d0dc; --invite-refus: #ffb066;
+}
+* { box-sizing: border-box; min-width: 0; margin: 0 }
+[hidden] { display: none !important }
+html, body { height: 100% }
+body { background: #bcd3e6; color: var(--ink); font: 16px/1.35 Barlow, system-ui, sans-serif; overflow: hidden; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation }
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px }
+#scene:focus-visible { outline-offset: -3px }
+h1, h2 { font-family: "Barlow Semi Condensed", Barlow, sans-serif; font-weight: 700; line-height: 1.05 }
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab }
+#scene:active { cursor: grabbing }
+
+/* ---- l'invite d'interaction */
+#repere { position: fixed; left: 0; top: 0; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #15171f99; pointer-events: none }
+#invite { position: fixed; left: 0; top: 0; pointer-events: none }
+#choix { display: grid; gap: 4px; padding: 6px; border-radius: 14px; background: var(--invite); color: var(--invite-encre); pointer-events: auto; animation: vient .16s ease-out }
+@keyframes vient { from { opacity: 0; transform: translateX(-8px) } }
+.option { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 2px 16px 2px 4px; border-radius: 10px; text-align: left; white-space: nowrap; touch-action: none; -webkit-touch-callout: none }
+.option:hover { background: #ffffff14 }
+.option:focus-visible { outline-color: var(--invite-acc) }
+.touche { position: relative; width: 44px; height: 44px; flex: none; display: grid; place-items: center; font: 700 21px/1 "Barlow Semi Condensed", Barlow, sans-serif }
+.touche::before { content: ""; position: absolute; inset: 6px; border-radius: 8px; background: #fff }
+.touche b { position: relative; color: #15171f; font: inherit }
+.touche svg { position: relative; width: 22px; height: 22px; fill: none; stroke: #15171f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.option.enfonce .touche::before { background: var(--invite-acc) }
+.maintien .touche::before { inset: 7px; border-radius: 50% }
+.maintien .anneau { position: absolute; inset: 0; width: 44px; height: 44px; stroke: #ffffff40; stroke-width: 3; rotate: -90deg }
+.maintien .anneau + .anneau { stroke: var(--invite-acc); stroke-dasharray: 125.7; stroke-dashoffset: calc(125.7 * (1 - var(--part, 0))) }
+.option strong { display: block; font: 700 20px/1.1 "Barlow Semi Condensed", Barlow, sans-serif }
+.option small { display: block; font-size: 15px; line-height: 1.25; color: var(--invite-sub) }
+.refus .touche::before { background: none }
+.refus .touche svg { stroke: var(--invite-refus); width: 26px; height: 26px }
+.refus.non { animation: non .3s }
+@keyframes non { 25% { transform: translateX(-6px) } 50% { transform: translateX(5px) } 75% { transform: translateX(-3px) } }
+
+/* ---- la page autour */
+header { position: fixed; left: 0; top: 0; padding: calc(10px + env(safe-area-inset-top)) 16px 0; display: flex; align-items: center; gap: 14px; color: #15171f; pointer-events: none }
+header h1 { font-size: 26px }
+header a { color: inherit; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 4px; pointer-events: auto }
+#etats { position: fixed; right: 12px; top: calc(10px + env(safe-area-inset-top)); display: flex; border: 0; padding: 3px; border-radius: 12px; background: var(--bg) }
+#etats label { display: grid; place-items: center; min-height: 40px; padding: 0 12px; border-radius: 9px; font-weight: 500; font-size: 15px; cursor: pointer; white-space: nowrap; position: relative }
+#etats input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
+#etats label:has(:checked) { background: var(--ink); color: var(--bg) }
+#etats label:has(:focus-visible) { outline: 3px solid var(--acc); outline-offset: 2px }
+#aide { position: fixed; left: 50%; bottom: calc(var(--panneau, 170px) + 12px); translate: -50% 0; padding: 6px 14px; border-radius: 8px; background: #15171fd9; color: #fff; font-size: 15px; white-space: nowrap; pointer-events: none; transition: opacity .4s }
+#aide.vu { opacity: 0 }
+#manche { position: fixed; left: 18px; bottom: calc(var(--panneau, 170px) + 16px); width: 104px; height: 104px; border-radius: 50%; background: #15171f4d; touch-action: none; display: none }
+#manche i { position: absolute; left: 30px; top: 30px; width: 44px; height: 44px; border-radius: 50%; background: #fff }
+/* Pas tout à fait opaque : sinon Chromium coupe le haut du canvas de la hauteur cachée en bas. */
+#panneau { position: fixed; left: 0; right: 0; bottom: 0; background: color-mix(in srgb, var(--bg) 98%, transparent); padding-bottom: env(safe-area-inset-bottom) }
+#fiche { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 16px 0 }
+#nom { font-size: 21px }
+#coloris { display: flex; flex: none }
+#coloris button { width: 44px; height: 44px; display: grid; place-items: center }
+#coloris i { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(90deg, var(--a) 60%, var(--b) 60%); box-shadow: 0 0 0 1px #8889 }
+#coloris [aria-pressed=true] i { box-shadow: 0 0 0 2px var(--bg), 0 0 0 5px var(--acc) }
+#liste { display: flex; gap: 6px; overflow-x: auto; padding: 6px 12px 10px; scrollbar-width: thin }
+#liste button { flex: none; width: 84px; display: grid; justify-items: center; gap: 2px; padding: 5px 2px; border-radius: 10px; font-size: 13px; line-height: 1.15; font-weight: 500; align-content: start }
+#liste img { width: 68px; height: 68px; object-fit: contain }
+#liste [aria-current=true] { background: var(--champ); box-shadow: inset 0 0 0 3px var(--acc) }
+#message { position: fixed; left: 50%; top: 40%; translate: -50% -50%; background: var(--bg); padding: 12px 20px; border-radius: 10px }
+#message:empty { display: none }
+@media (pointer: coarse) { #manche { display: block } #aide { left: 134px; right: 12px; translate: none; white-space: normal; bottom: calc(var(--panneau, 170px) + 16px); width: fit-content } }
+@media (max-width: 620px) { header { flex-direction: column; align-items: flex-start; gap: 0 } #etats label { min-height: 44px; padding: 0 8px; font-size: 14px } }
+@media (max-height: 480px) { #liste img { width: 40px; height: 40px } #liste { padding-bottom: 4px } #fiche { padding-top: 0 } #liste span { display: none } #liste button { width: 56px } }
+@media (prefers-reduced-motion: reduce) { #choix, .refus.non { animation: none } #aide { transition: none } }
