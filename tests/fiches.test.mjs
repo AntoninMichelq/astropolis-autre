@@ -76,7 +76,7 @@ test('le catalogue livré est complet', () => {
     if (a.modele) assert.ok(table('corps')[a.modele], a.modele);
     for (const m of a.mobiles || []) assert.ok(['rotation', 'translation'].includes(m.type) && m.axe.length === 3, `${a.id} : pièce ${m.nom}`);
     if (!a.paquet) continue;
-    if (!a.planche) assert.ok(table(a.paquet)[a.id] && (a.attente || a.unreal.length) && a.lieux.length, a.id);
+    if (!a.planche) assert.ok(table(a.paquet)[a.id] && a.unreal.length && a.lieux.length, a.id);
     else assert.equal(a.unreal.length, a.corps.length, `${a.id} : un FBX par corps`);
     if (a.planche) for (const s of a.corps) assert.ok(table(a.paquet)[`${s}_${a.id}`], `${s}_${a.id}`);
     for (const v of a.variantes) for (const t of Object.values(v.textures || {})) assert.ok(table(a.paquet)[t], t);

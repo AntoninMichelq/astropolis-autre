@@ -203,6 +203,8 @@ function dessinerListe(debut = false) { dessinerCategories(); dessinerStatuts();
 const options = (liste, choisi) => liste.map(([k, n]) => `<option value="${esc(k)}" ${k === choisi ? 'selected' : ''}>${esc(n)}</option>`).join('');
 const poids = (o) => (o > 1e6 ? `${(o / 1e6).toFixed(1).replace('.', ',')} Mo` : `${Math.max(1, Math.round(o / 1e3))} ko`);
 
+const telecharger = ([f, t]) => `<li><span>${esc(f.split('/').at(-1))} <small>${poids(t)}</small></span><a class="doux" href="${UNREAL}${f.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">Télécharger</a></li>`;
+
 function champsAsset(a) {
   const v = varianteDe(a, coloris);
   const categories = CATEGORIES.some(([k]) => k === a.cat) ? CATEGORIES : [...CATEGORIES, [a.cat, libelle(CATEGORIES, a.cat)]];
@@ -213,6 +215,8 @@ function champsAsset(a) {
   const lieux = [...lieuxDe(a.cat), ...a.lieux.filter((l) => !lieuxDe(a.cat).some(([k]) => k === l)).map((l) => [l, libelle([], l)])];
   const marque = catalogue.marques?.find((m) => m.id === a.marque);
   const marques = (catalogue.marques || []).filter((m) => m === marque || (a.cat === 'produit' || m.pour === 'produits' ? a.cat === 'produit' && m.pour === 'produits' : enLieux ? m.pour && m.pour !== 'habits' : (m.pour || 'habits') === modeDe(a.cat)));
+  const estTexture = ([f]) => a.reel && !f.endsWith('.fbx');
+  const modeles = (a.unreal || []).filter((f) => !estTexture(f)), textures = (a.unreal || []).filter(estTexture);
   const exportes = new Set((a.unreal || []).map(([f]) => f.split('/').at(-1)));
   const autres = a.fichiers.filter((f) => !exportes.has(f.split('/').at(-1)));
   return `
@@ -220,8 +224,7 @@ function champsAsset(a) {
     <button id="favori" class="rond" data-action="favori" aria-pressed="${!!a.favori}" aria-label="Favori"><svg viewBox="0 0 24 24">${ETOILE}</svg></button></div>
   <div class="choix" role="group" aria-label="Statut">${STATUTS.map(([k, n]) => `<button data-mettre="${k}" style="--c:var(--${k})" aria-pressed="${a.statut === k}"><i class="point"></i>${n}</button>`).join('')}</div>
   ${a.liens ? `<div class="rang">${a.liens.map(([texte, url]) => `<a class="doux" href="${esc(url)}" target="_blank" rel="noopener">${esc(texte)}</a>`).join('')}</div>` : ''}
-  ${a.unreal ? `<section><h2>Pour Unreal</h2><ul>${a.unreal.map(([f, t]) => `<li><span>${esc(f.split('/').at(-1))} <small>${poids(t)}</small></span><a class="doux" href="${UNREAL}${f.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">Télécharger</a></li>`).join('')}</ul>${a.correctif ? `<p>Avant l’import, passer ce haut au <a href="${CORRECTIF}" target="_blank" rel="noopener">correctif des hauts</a>. Sinon, le bas peut le traverser sous une veste.</p>` : ''}</section>` : ''}
-  ${a.attente ? '<section><h2>Pour Unreal</h2><p>Le FBX est prêt dans le dossier du projet, pas encore en ligne.</p></section>' : ''}
+  ${a.unreal ? `<section><h2>Pour Unreal</h2><ul>${modeles.map(telecharger).join('')}</ul>${textures.length ? `<details><summary>${textures.length > 1 ? `${textures.length} textures` : '1 texture'} à poser dessus</summary><ul>${textures.map(telecharger).join('')}</ul></details>` : ''}${a.correctif ? `<p>Avant l’import, passer ce haut au <a href="${CORRECTIF}" target="_blank" rel="noopener">correctif des hauts</a>. Sinon, le bas peut le traverser sous une veste.</p>` : ''}</section>` : ''}
   ${v ? `<section><h2>${versions ? 'Versions' : 'Coloris'}</h2><div class="coloris">${a.variantes.map((x) => `<button data-coloris="${esc(x.id)}" aria-pressed="${x === v}" class="${x.masque ? 'cache' : ''}"><span class="case">${mini(a, x, sexe)}</span>${esc(x.nom)}</button>`).join('')}</div>
     <div class="edition"><label><span>${versions ? 'Nom de la version' : 'Nom du coloris'}</span><input id="c-coloris" data-variante="nom" value="${esc(v.nom)}" maxlength="40"></label>
       ${versions ? '' : `<div class="teintes">${['Principale', 'Secondaire', 'Accent'].slice(0, v.couleurs.length).map((n, i) => (a.zones && !a.zones.includes(i) ? '' : `<label><span>${n}</span><input type="color" id="c-teinte-${i}" data-teinte="${i}" value="${esc(v.couleurs[i])}"></label>`)).join('')}</div>`}

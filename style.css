@@ -96,6 +96,9 @@ footer { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px }
 #vue .duo [aria-pressed=true] { background: #15171f; color: #fff }
 
 #champs { padding: 14px 16px 90px; display: grid; gap: 16px }
+#champs summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer }
+#champs summary::before { content: '+'; width: 20px }
+#champs [open] > summary::before { content: '−' }
 #champs h2 { font-size: 20px; margin-bottom: 8px }
 .titre { display: flex; gap: 8px; align-items: center }
 #c-nom { font: 700 24px/1.1 "Barlow Semi Condensed", Barlow, sans-serif; background: none; padding-inline: 0; border-bottom: 1px solid var(--bord); border-radius: 0 }

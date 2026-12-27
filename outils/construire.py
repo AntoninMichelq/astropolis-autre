@@ -19,11 +19,11 @@ RACINE = Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/project-files")
 SITE = Path(__file__).resolve().parent.parent
 IMAGES = SITE / "images"
 UNREAL = SITE.parent / "astropolis-unreal"  # copie de travail de la branche « unreal », hors du site
-EXPORTS = {".fbx", ".png", ".py"}  # ce qui sert dans Unreal, copié tel quel ; les .blend sont trop gros pour GitHub
+EXPORTS = {".fbx", ".png", ".jpg", ".py"}  # ce qui sert dans Unreal, copié tel quel ; les .blend sont trop gros pour GitHub
 CASE, COLONNES, LIGNES = 160, 12, 40  # au-delà de 40 lignes, une planche pèse trop en mémoire sur téléphone
 OBJETS = ("meubles", "exterieur", "portes", "produits", "vegetation", "animaux", "aliments")  # dossiers au même format de catalogue
 REALISTES = {"produit", "aliment", "animal", "vegetation"}  # modèles à textures ; seules les zones de « zones » prennent une teinte
-EN_ATTENTE = {"produit", "aliment", "animal", "vegetation", "batiment"}  # leurs FBX iront dans un second repo, pas sur la branche unreal
+LOTS = {"produit", "aliment", "animal", "vegetation", "batiment"}  # types rangés sur la branche unreal comme dans le dossier du projet
 PAR_PAQUET, PAR_PAQUET_OBJETS, PAR_PAQUET_LOURDS = 6, 24, {"aliment": 12, "animal": 2, "vegetation": 12}  # mêmes valeurs que dans outils/modeles.mjs
 
 
@@ -107,6 +107,13 @@ def textures(m, v):
     return {matiere: f"{m['id']}/{Path(f).stem}" for matiere, f in images.items()}
 
 
+def textures_unreal(m):
+    """Textures à poser dans Unreal sur un modèle et toutes ses versions, sans les copies allégées pour le site."""
+    blocs = [*m["matieres"].values(), *(b for v in m["variantes"] for b in v.get("matieres", {}).values())]
+    images = [b.get(c) for b in blocs for c in ("couleur", "normale", "orm")] + [v.get("texture_pleine") for v in m["variantes"]]
+    return [f for f in dict.fromkeys(images) if f]
+
+
 def objets(planches):
     """Meubles, bâtiments et objets d'extérieur : catalogue.json de chaque dossier d'OBJETS. Pas de corps, une vignette par coloris, un ou plusieurs lieux."""
     out, rang = [], {}
@@ -121,7 +128,8 @@ def objets(planches):
             "id": m["id"], "nom": m["nom"], "cat": cat, "famille": m.get("famille") or "", "lieux": m["lieux"],
             "style": m.get("style") or "", "pose": m.get("pose") or "sol", "dimensions": m["dimensions"], "triangles": m["triangles"],
             "paquet": f"{cat}_{rang[cat] // PAR_PAQUET_LOURDS.get(cat, PAR_PAQUET_OBJETS) + 1:03d}", "une": [une, case_une, 1], "feuille": feuille,
-            "fichiers": [f"{dossier}/{f}" for f in dict.fromkeys((m["fbx"], m.get("fbx_anime"), *m.get("fbx_lods", []), *(x["fbx"] for x in m.get("animations", [])), m["glb"])) if f],
+            "fichiers": [f"{dossier}/{f}" for f in dict.fromkeys((m["fbx"], m.get("fbx_anime"), *m.get("fbx_lods", []), *(x["fbx"] for x in m.get("animations", [])), m["glb"],
+                                                           *(textures_unreal(m) if cat in LOTS else ()))) if f],
             "variantes": [{"id": v["id"], "nom": v["nom"], "couleurs": v["couleurs"], "case": debut + i,
                            **({"textures": images} if (images := textures(m, v)) else {})}
                           for i, v in enumerate(m["variantes"])],
@@ -174,7 +182,9 @@ def interieurs():
             "id": m["id"], "nom": m["nom"], "cat": "batiment", "famille": m["genre"], "lieux": m["lieux"], "style": m.get("style") or "",
             "dimensions": m["dimensions"], "tags": ["intérieur"], "image": f"interieurs/images/{cle}.webp",
             "fichiers": [f"interieurs/{m['fbx']}", f"interieurs/{m['plan']}"],
-            "liens": [["Entrer dans ce lieu", f"https://antoninmichelq.github.io/astropolis-autre/interieurs/#{cle}"]],
+            "liens": [["Entrer dans ce lieu", f"https://antoninmichelq.github.io/astropolis-autre/interieurs/#{cle}"],
+                      ["Meubles et coques", "https://github.com/AntoninMichelq/astropolis-autre/tree/unreal/interieurs/fbx"],
+                      ["Textures", "https://github.com/AntoninMichelq/astropolis-autre/tree/unreal/interieurs/textures"]],
         })
     return out
 
@@ -269,7 +279,7 @@ def exporter(asset):
         source = RACINE / f
         if source.suffix not in EXPORTS:
             continue
-        chemin = f"{dossier_unreal(asset, source.name)}/{source.name}"
+        chemin = f if asset["cat"] in LOTS else f"{dossier_unreal(asset, source.name)}/{source.name}"
         cible = UNREAL / chemin
         taille = source.stat().st_size
         if not cible.exists() or cible.stat().st_size != taille or cible.stat().st_mtime < source.stat().st_mtime:
@@ -297,11 +307,9 @@ def main():
                 raise SystemExit(f"Tenue {t['id']} : {piece} / {coloris} n'existe pas")
     tout = assets + meubles + interieurs() + livres() + corps + logos + autres()
     for a in tout:
-        exports = [] if a["cat"] in EN_ATTENTE else exporter(a)
+        exports = exporter(a)
         if exports:
             a["unreal"] = exports
-        elif a["cat"] in EN_ATTENTE:
-            a["attente"] = True
     ids = [a["id"] for a in tout]
     assert len(ids) == len(set(ids)), "identifiants en double"
     with open(SITE / "donnees/catalogue.json", "w") as f:
