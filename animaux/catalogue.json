@@ -1,0 +1,4643 @@
+{
+ "version": 2,
+ "unite_glb": "mètre, Y vers le haut",
+ "unite_dimensions": "cm : largeur, profondeur, hauteur",
+ "lieux": [
+  {
+   "id": "foret",
+   "nom": "Forêt"
+  },
+  {
+   "id": "ville",
+   "nom": "Ville"
+  },
+  {
+   "id": "domestiques",
+   "nom": "Domestiques"
+  },
+  {
+   "id": "oiseaux",
+   "nom": "Oiseaux"
+  },
+  {
+   "id": "aquatiques",
+   "nom": "Aquatiques"
+  },
+  {
+   "id": "insectes",
+   "nom": "Petites bêtes"
+  }
+ ],
+ "marques": [],
+ "modeles": [
+  {
+   "id": "animal_renard",
+   "nom": "Renard roux",
+   "famille": "Canidé",
+   "lieux": [
+    "foret",
+    "ville"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    23.5,
+    119.3,
+    62.9
+   ],
+   "boite": [
+    [
+     -9.46,
+     -50.22,
+     0.1
+    ],
+    [
+     14.03,
+     69.11,
+     63.0
+    ]
+   ],
+   "triangles": 56661,
+   "fbx": "fbx/SK_animal_renard.fbx",
+   "fbx_anime": "fbx/SK_animal_renard.fbx",
+   "glb": "glb/animal_renard.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_renard_LOD1.fbx",
+    "fbx/lods/SK_animal_renard_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    56661,
+    22907,
+    6740
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_renard_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_renard_Marche.fbx",
+     "duree": 1.0,
+     "images": 31,
+     "boucle": true,
+     "vitesse_cm_s": 48.3
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_renard_Course.fbx",
+     "duree": 0.5,
+     "images": 16,
+     "boucle": true,
+     "vitesse_cm_s": 290.9
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_renard_roux.png",
+     "normale": "textures/T_animal_renard_N.png",
+     "orm": "textures/T_animal_renard_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_renard_roux.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_renard_oeil_roux.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "roux",
+     "nom": "Roux",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_renard_roux.png",
+       "normale": "textures/T_animal_renard_N.png",
+       "orm": "textures/T_animal_renard_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_renard_roux.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_renard_oeil_roux.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_renard_roux.webp",
+     "couleurs": [
+      "#B35A1F",
+      "#D28054",
+      "#CAC0B8"
+     ]
+    },
+    {
+     "id": "argente",
+     "nom": "Argenté",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_renard_argente.webp",
+      "Poils": "textures_web/T_animal_renard_argente.webp",
+      "Yeux": "textures_web/T_animal_renard_oeil_argente.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_renard_argente.png",
+       "normale": "textures/T_animal_renard_N.png",
+       "orm": "textures/T_animal_renard_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_renard_argente.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_renard_oeil_argente.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_renard_argente.webp",
+     "couleurs": [
+      "#3A3C42",
+      "#23252A",
+      "#585A5F"
+     ]
+    },
+    {
+     "id": "polaire",
+     "nom": "Polaire",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_renard_polaire.webp",
+      "Poils": "textures_web/T_animal_renard_polaire.webp",
+      "Yeux": "textures_web/T_animal_renard_oeil_polaire.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_renard_polaire.png",
+       "normale": "textures/T_animal_renard_N.png",
+       "orm": "textures/T_animal_renard_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_renard_polaire.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_renard_oeil_polaire.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_renard_polaire.webp",
+     "couleurs": [
+      "#CED0D1",
+      "#BDC0C3",
+      "#DDDDDD"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_loup",
+   "nom": "Loup",
+   "famille": "Canidé",
+   "lieux": [
+    "foret"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    32.4,
+    155.0,
+    93.9
+   ],
+   "boite": [
+    [
+     -16.04,
+     -84.25,
+     0.24
+    ],
+    [
+     16.32,
+     70.79,
+     94.11
+    ]
+   ],
+   "triangles": 56138,
+   "fbx": "fbx/SK_animal_loup.fbx",
+   "fbx_anime": "fbx/SK_animal_loup.fbx",
+   "glb": "glb/animal_loup.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_loup_LOD1.fbx",
+    "fbx/lods/SK_animal_loup_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    56138,
+    22630,
+    6641
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_loup_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_loup_Marche.fbx",
+     "duree": 1.3,
+     "images": 40,
+     "boucle": true,
+     "vitesse_cm_s": 62.5
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_loup_Course.fbx",
+     "duree": 0.6667,
+     "images": 21,
+     "boucle": true,
+     "vitesse_cm_s": 367.1
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_loup_gris.png",
+     "normale": "textures/T_animal_loup_N.png",
+     "orm": "textures/T_animal_loup_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_loup_gris.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_loup_oeil_gris.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "gris",
+     "nom": "Loup gris",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_loup_gris.png",
+       "normale": "textures/T_animal_loup_N.png",
+       "orm": "textures/T_animal_loup_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_loup_gris.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_loup_oeil_gris.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_loup_gris.webp",
+     "couleurs": [
+      "#847B73",
+      "#A59E95",
+      "#C3BCB3"
+     ]
+    },
+    {
+     "id": "noir",
+     "nom": "Loup noir",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_loup_noir.webp",
+      "Poils": "textures_web/T_animal_loup_noir.webp",
+      "Yeux": "textures_web/T_animal_loup_oeil_noir.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_loup_noir.png",
+       "normale": "textures/T_animal_loup_N.png",
+       "orm": "textures/T_animal_loup_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_loup_noir.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_loup_oeil_noir.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_loup_noir.webp",
+     "couleurs": [
+      "#202123",
+      "#313033",
+      "#464445"
+     ]
+    },
+    {
+     "id": "blanc",
+     "nom": "Loup blanc",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_loup_blanc.webp",
+      "Poils": "textures_web/T_animal_loup_blanc.webp",
+      "Yeux": "textures_web/T_animal_loup_oeil_blanc.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_loup_blanc.png",
+       "normale": "textures/T_animal_loup_N.png",
+       "orm": "textures/T_animal_loup_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_loup_blanc.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_loup_oeil_blanc.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_loup_blanc.webp",
+     "couleurs": [
+      "#BFC0C0",
+      "#D3D3D2",
+      "#A5A8AB"
+     ]
+    },
+    {
+     "id": "husky",
+     "nom": "Husky",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_loup_husky.webp",
+      "Poils": "textures_web/T_animal_loup_husky.webp",
+      "Yeux": "textures_web/T_animal_loup_oeil_husky.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_loup_husky.png",
+       "normale": "textures/T_animal_loup_N.png",
+       "orm": "textures/T_animal_loup_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_loup_husky.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_loup_oeil_husky.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_loup_husky.webp",
+     "couleurs": [
+      "#393D45",
+      "#C3C5C7",
+      "#979BA0"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_cerf",
+   "nom": "Cerf élaphe",
+   "famille": "Cervidé",
+   "lieux": [
+    "foret"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    70.8,
+    182.4,
+    235.3
+   ],
+   "boite": [
+    [
+     -35.43,
+     -108.03,
+     -0.39
+    ],
+    [
+     35.39,
+     74.34,
+     234.92
+    ]
+   ],
+   "triangles": 59010,
+   "fbx": "fbx/SK_animal_cerf.fbx",
+   "fbx_anime": "fbx/SK_animal_cerf.fbx",
+   "glb": "glb/animal_cerf.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_cerf_LOD1.fbx",
+    "fbx/lods/SK_animal_cerf_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    59010,
+    24004,
+    7052
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_cerf_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_cerf_Marche.fbx",
+     "duree": 1.6,
+     "images": 49,
+     "boucle": true,
+     "vitesse_cm_s": 69.7
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_cerf_Course.fbx",
+     "duree": 0.8333,
+     "images": 26,
+     "boucle": true,
+     "vitesse_cm_s": 403.2
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_cerf_rouge.png",
+     "normale": "textures/T_animal_cerf_N.png",
+     "orm": "textures/T_animal_cerf_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_cerf_rouge.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_cerf_oeil_rouge.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "rouge",
+     "nom": "Pelage d'été",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_cerf_rouge.png",
+       "normale": "textures/T_animal_cerf_N.png",
+       "orm": "textures/T_animal_cerf_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_cerf_rouge.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_cerf_oeil_rouge.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_cerf_rouge.webp",
+     "couleurs": [
+      "#8C5C3D",
+      "#A67555",
+      "#65422D"
+     ]
+    },
+    {
+     "id": "gris",
+     "nom": "Pelage d'hiver",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_cerf_gris.webp",
+      "Poils": "textures_web/T_animal_cerf_gris.webp",
+      "Yeux": "textures_web/T_animal_cerf_oeil_gris.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_cerf_gris.png",
+       "normale": "textures/T_animal_cerf_N.png",
+       "orm": "textures/T_animal_cerf_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_cerf_gris.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_cerf_oeil_gris.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_cerf_gris.webp",
+     "couleurs": [
+      "#8D7B6A",
+      "#736254",
+      "#53463B"
+     ]
+    },
+    {
+     "id": "blanc",
+     "nom": "Blanc",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_cerf_blanc.webp",
+      "Poils": "textures_web/T_animal_cerf_blanc.webp",
+      "Yeux": "textures_web/T_animal_cerf_oeil_blanc.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_cerf_blanc.png",
+       "normale": "textures/T_animal_cerf_N.png",
+       "orm": "textures/T_animal_cerf_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_cerf_blanc.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_cerf_oeil_blanc.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_cerf_blanc.webp",
+     "couleurs": [
+      "#D3D1CE",
+      "#C3C3C0",
+      "#A7A5A2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_biche",
+   "nom": "Biche",
+   "famille": "Cervidé",
+   "lieux": [
+    "foret"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    37.0,
+    153.2,
+    134.2
+   ],
+   "boite": [
+    [
+     -18.5,
+     -91.28,
+     -0.41
+    ],
+    [
+     18.5,
+     61.96,
+     133.8
+    ]
+   ],
+   "triangles": 55511,
+   "fbx": "fbx/SK_animal_biche.fbx",
+   "fbx_anime": "fbx/SK_animal_biche.fbx",
+   "glb": "glb/animal_biche.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_biche_LOD1.fbx",
+    "fbx/lods/SK_animal_biche_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    55511,
+    22351,
+    6531
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_biche_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_biche_Marche.fbx",
+     "duree": 1.4667,
+     "images": 45,
+     "boucle": true,
+     "vitesse_cm_s": 63.8
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_biche_Course.fbx",
+     "duree": 0.7667,
+     "images": 24,
+     "boucle": true,
+     "vitesse_cm_s": 368.1
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_biche_rouge.png",
+     "normale": "textures/T_animal_biche_N.png",
+     "orm": "textures/T_animal_biche_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_biche_rouge.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_biche_oeil_rouge.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "rouge",
+     "nom": "Pelage d'été",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_biche_rouge.png",
+       "normale": "textures/T_animal_biche_N.png",
+       "orm": "textures/T_animal_biche_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_biche_rouge.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_biche_oeil_rouge.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_biche_rouge.webp",
+     "couleurs": [
+      "#976240",
+      "#AE7E5D",
+      "#61402B"
+     ]
+    },
+    {
+     "id": "gris",
+     "nom": "Pelage d'hiver",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_biche_gris.webp",
+      "Poils": "textures_web/T_animal_biche_gris.webp",
+      "Yeux": "textures_web/T_animal_biche_oeil_gris.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_biche_gris.png",
+       "normale": "textures/T_animal_biche_N.png",
+       "orm": "textures/T_animal_biche_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_biche_gris.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_biche_oeil_gris.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_biche_gris.webp",
+     "couleurs": [
+      "#7A6859",
+      "#948271",
+      "#4E4237"
+     ]
+    },
+    {
+     "id": "blanc",
+     "nom": "Blanc",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_biche_blanc.webp",
+      "Poils": "textures_web/T_animal_biche_blanc.webp",
+      "Yeux": "textures_web/T_animal_biche_oeil_blanc.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_biche_blanc.png",
+       "normale": "textures/T_animal_biche_N.png",
+       "orm": "textures/T_animal_biche_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_biche_blanc.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_biche_oeil_blanc.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_biche_blanc.webp",
+     "couleurs": [
+      "#D3D1CE",
+      "#C3C2C0",
+      "#A5A6A6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_faon",
+   "nom": "Faon",
+   "famille": "Cervidé",
+   "lieux": [
+    "foret"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    22.4,
+    75.9,
+    77.5
+   ],
+   "boite": [
+    [
+     -11.22,
+     -44.07,
+     -0.22
+    ],
+    [
+     11.22,
+     31.87,
+     77.28
+    ]
+   ],
+   "triangles": 57535,
+   "fbx": "fbx/SK_animal_faon.fbx",
+   "fbx_anime": "fbx/SK_animal_faon.fbx",
+   "glb": "glb/animal_faon.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_faon_LOD1.fbx",
+    "fbx/lods/SK_animal_faon_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    57535,
+    23208,
+    6812
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_faon_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_faon_Marche.fbx",
+     "duree": 1.1,
+     "images": 34,
+     "boucle": true,
+     "vitesse_cm_s": 48.6
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_faon_Course.fbx",
+     "duree": 0.5667,
+     "images": 18,
+     "boucle": true,
+     "vitesse_cm_s": 284.1
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_faon_rouge.png",
+     "normale": "textures/T_animal_faon_N.png",
+     "orm": "textures/T_animal_faon_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_faon_rouge.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_faon_oeil_rouge.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "rouge",
+     "nom": "Pelage d'été",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_faon_rouge.png",
+       "normale": "textures/T_animal_faon_N.png",
+       "orm": "textures/T_animal_faon_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_faon_rouge.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_faon_oeil_rouge.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_faon_rouge.webp",
+     "couleurs": [
+      "#9D6A47",
+      "#B4896C",
+      "#6F4931"
+     ]
+    },
+    {
+     "id": "gris",
+     "nom": "Pelage d'hiver",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_faon_gris.webp",
+      "Poils": "textures_web/T_animal_faon_gris.webp",
+      "Yeux": "textures_web/T_animal_faon_oeil_gris.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_faon_gris.png",
+       "normale": "textures/T_animal_faon_N.png",
+       "orm": "textures/T_animal_faon_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_faon_gris.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_faon_oeil_gris.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_faon_gris.webp",
+     "couleurs": [
+      "#7E6B5B",
+      "#9C8A79",
+      "#56483D"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_sanglier",
+   "nom": "Sanglier",
+   "famille": "Suidé",
+   "lieux": [
+    "foret"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    42.4,
+    150.5,
+    84.7
+   ],
+   "boite": [
+    [
+     -21.16,
+     -96.5,
+     -0.38
+    ],
+    [
+     21.2,
+     53.99,
+     84.32
+    ]
+   ],
+   "triangles": 56186,
+   "fbx": "fbx/SK_animal_sanglier.fbx",
+   "fbx_anime": "fbx/SK_animal_sanglier.fbx",
+   "glb": "glb/animal_sanglier.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_sanglier_LOD1.fbx",
+    "fbx/lods/SK_animal_sanglier_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    56186,
+    22766,
+    6705
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_sanglier_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_sanglier_Marche.fbx",
+     "duree": 1.3,
+     "images": 40,
+     "boucle": true,
+     "vitesse_cm_s": 56.9
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_sanglier_Course.fbx",
+     "duree": 0.6667,
+     "images": 21,
+     "boucle": true,
+     "vitesse_cm_s": 334.7
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_sanglier_brun.png",
+     "normale": "textures/T_animal_sanglier_N.png",
+     "orm": "textures/T_animal_sanglier_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_sanglier_brun.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_sanglier_oeil_brun.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "brun",
+     "nom": "Brun noir",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_sanglier_brun.png",
+       "normale": "textures/T_animal_sanglier_N.png",
+       "orm": "textures/T_animal_sanglier_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_sanglier_brun.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_sanglier_oeil_brun.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_sanglier_brun.webp",
+     "couleurs": [
+      "#3E3430",
+      "#564842",
+      "#211E1E"
+     ]
+    },
+    {
+     "id": "roux",
+     "nom": "Brun roux",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_sanglier_roux.webp",
+      "Poils": "textures_web/T_animal_sanglier_roux.webp",
+      "Yeux": "textures_web/T_animal_sanglier_oeil_roux.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_sanglier_roux.png",
+       "normale": "textures/T_animal_sanglier_N.png",
+       "orm": "textures/T_animal_sanglier_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_sanglier_roux.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_sanglier_oeil_roux.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_sanglier_roux.webp",
+     "couleurs": [
+      "#5C3F2D",
+      "#7E563D",
+      "#27201D"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_marcassin",
+   "nom": "Marcassin",
+   "famille": "Suidé",
+   "lieux": [
+    "foret"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    14.3,
+    49.9,
+    28.8
+   ],
+   "boite": [
+    [
+     -7.15,
+     -31.63,
+     -0.1
+    ],
+    [
+     7.14,
+     18.3,
+     28.73
+    ]
+   ],
+   "triangles": 55817,
+   "fbx": "fbx/SK_animal_marcassin.fbx",
+   "fbx_anime": "fbx/SK_animal_marcassin.fbx",
+   "glb": "glb/animal_marcassin.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_marcassin_LOD1.fbx",
+    "fbx/lods/SK_animal_marcassin_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    55817,
+    22443,
+    6543
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_marcassin_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_marcassin_Marche.fbx",
+     "duree": 0.7667,
+     "images": 24,
+     "boucle": true,
+     "vitesse_cm_s": 32.8
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_marcassin_Course.fbx",
+     "duree": 0.4,
+     "images": 13,
+     "boucle": true,
+     "vitesse_cm_s": 189.7
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_marcassin_raye.png",
+     "normale": "textures/T_animal_marcassin_N.png",
+     "orm": "textures/T_animal_marcassin_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_marcassin_raye.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_marcassin_oeil_raye.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "raye",
+     "nom": "Rayé",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_marcassin_raye.png",
+       "normale": "textures/T_animal_marcassin_N.png",
+       "orm": "textures/T_animal_marcassin_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_marcassin_raye.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_marcassin_oeil_raye.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_marcassin_raye.webp",
+     "couleurs": [
+      "#714B30",
+      "#986C48",
+      "#2B231F"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_ours",
+   "nom": "Ours",
+   "famille": "Ursidé",
+   "lieux": [
+    "foret"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    60.1,
+    187.8,
+    112.3
+   ],
+   "boite": [
+    [
+     -30.1,
+     -111.96,
+     -0.13
+    ],
+    [
+     29.98,
+     75.82,
+     112.21
+    ]
+   ],
+   "triangles": 56330,
+   "fbx": "fbx/SK_animal_ours.fbx",
+   "fbx_anime": "fbx/SK_animal_ours.fbx",
+   "glb": "glb/animal_ours.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_ours_LOD1.fbx",
+    "fbx/lods/SK_animal_ours_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    56330,
+    22820,
+    6719
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_ours_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_ours_Marche.fbx",
+     "duree": 1.5,
+     "images": 46,
+     "boucle": true,
+     "vitesse_cm_s": 60.3
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_ours_Course.fbx",
+     "duree": 0.8,
+     "images": 25,
+     "boucle": true,
+     "vitesse_cm_s": 340.9
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_ours_brun.png",
+     "normale": "textures/T_animal_ours_N.png",
+     "orm": "textures/T_animal_ours_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_ours_brun.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_ours_oeil_brun.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "brun",
+     "nom": "Brun",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_ours_brun.png",
+       "normale": "textures/T_animal_ours_N.png",
+       "orm": "textures/T_animal_ours_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_ours_brun.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_ours_oeil_brun.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_ours_brun.webp",
+     "couleurs": [
+      "#32231C",
+      "#643F29",
+      "#8E5F3E"
+     ]
+    },
+    {
+     "id": "noir",
+     "nom": "Noir",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_ours_noir.webp",
+      "Poils": "textures_web/T_animal_ours_noir.webp",
+      "Yeux": "textures_web/T_animal_ours_oeil_noir.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_ours_noir.png",
+       "normale": "textures/T_animal_ours_N.png",
+       "orm": "textures/T_animal_ours_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_ours_noir.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_ours_oeil_noir.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_ours_noir.webp",
+     "couleurs": [
+      "#1A1A1B",
+      "#332F2F",
+      "#625C59"
+     ]
+    },
+    {
+     "id": "polaire",
+     "nom": "Polaire",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_ours_polaire.webp",
+      "Poils": "textures_web/T_animal_ours_polaire.webp",
+      "Yeux": "textures_web/T_animal_ours_oeil_polaire.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_ours_polaire.png",
+       "normale": "textures/T_animal_ours_N.png",
+       "orm": "textures/T_animal_ours_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_ours_polaire.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_ours_oeil_polaire.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_ours_polaire.webp",
+     "couleurs": [
+      "#C5C4BE",
+      "#D6D5D1",
+      "#ADACA6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_blaireau",
+   "nom": "Blaireau",
+   "famille": "Mustélidé",
+   "lieux": [
+    "foret"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    23.3,
+    96.0,
+    33.5
+   ],
+   "boite": [
+    [
+     -11.61,
+     -53.71,
+     -0.26
+    ],
+    [
+     11.67,
+     42.27,
+     33.23
+    ]
+   ],
+   "triangles": 55827,
+   "fbx": "fbx/SK_animal_blaireau.fbx",
+   "fbx_anime": "fbx/SK_animal_blaireau.fbx",
+   "glb": "glb/animal_blaireau.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_blaireau_LOD1.fbx",
+    "fbx/lods/SK_animal_blaireau_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    55827,
+    22522,
+    6590
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_blaireau_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_blaireau_Marche.fbx",
+     "duree": 0.7333,
+     "images": 23,
+     "boucle": true,
+     "vitesse_cm_s": 40.7
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_blaireau_Course.fbx",
+     "duree": 0.4,
+     "images": 13,
+     "boucle": true,
+     "vitesse_cm_s": 225.1
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_blaireau_gris.png",
+     "normale": "textures/T_animal_blaireau_N.png",
+     "orm": "textures/T_animal_blaireau_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_blaireau_gris.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_blaireau_oeil_gris.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "gris",
+     "nom": "Gris",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_blaireau_gris.png",
+       "normale": "textures/T_animal_blaireau_N.png",
+       "orm": "textures/T_animal_blaireau_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_blaireau_gris.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_blaireau_oeil_gris.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_blaireau_gris.webp",
+     "couleurs": [
+      "#8B8884",
+      "#1B1B1D",
+      "#5E5E5C"
+     ]
+    },
+    {
+     "id": "roux",
+     "nom": "Roux",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_blaireau_roux.webp",
+      "Poils": "textures_web/T_animal_blaireau_roux.webp",
+      "Yeux": "textures_web/T_animal_blaireau_oeil_roux.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_blaireau_roux.png",
+       "normale": "textures/T_animal_blaireau_N.png",
+       "orm": "textures/T_animal_blaireau_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_blaireau_roux.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_blaireau_oeil_roux.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_blaireau_roux.webp",
+     "couleurs": [
+      "#AB815D",
+      "#7F5435",
+      "#40261B"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_raton",
+   "nom": "Raton laveur",
+   "famille": "Procyonidé",
+   "lieux": [
+    "foret",
+    "ville"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    19.3,
+    88.4,
+    38.9
+   ],
+   "boite": [
+    [
+     -9.69,
+     -39.74,
+     0.12
+    ],
+    [
+     9.61,
+     48.69,
+     39.0
+    ]
+   ],
+   "triangles": 56820,
+   "fbx": "fbx/SK_animal_raton.fbx",
+   "fbx_anime": "fbx/SK_animal_raton.fbx",
+   "glb": "glb/animal_raton.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_raton_LOD1.fbx",
+    "fbx/lods/SK_animal_raton_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    56820,
+    22905,
+    6691
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_raton_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_raton_Marche.fbx",
+     "duree": 0.7667,
+     "images": 24,
+     "boucle": true,
+     "vitesse_cm_s": 40.0
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_raton_Course.fbx",
+     "duree": 0.4,
+     "images": 13,
+     "boucle": true,
+     "vitesse_cm_s": 230.9
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_raton_gris.png",
+     "normale": "textures/T_animal_raton_N.png",
+     "orm": "textures/T_animal_raton_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_raton_gris.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_raton_oeil_gris.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "gris",
+     "nom": "Gris",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_raton_gris.png",
+       "normale": "textures/T_animal_raton_N.png",
+       "orm": "textures/T_animal_raton_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_raton_gris.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_raton_oeil_gris.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_raton_gris.webp",
+     "couleurs": [
+      "#66635F",
+      "#8B8986",
+      "#BCBBB8"
+     ]
+    },
+    {
+     "id": "brun",
+     "nom": "Brun",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_raton_brun.webp",
+      "Poils": "textures_web/T_animal_raton_brun.webp",
+      "Yeux": "textures_web/T_animal_raton_oeil_brun.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_raton_brun.png",
+       "normale": "textures/T_animal_raton_N.png",
+       "orm": "textures/T_animal_raton_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_raton_brun.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_raton_oeil_brun.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_raton_brun.webp",
+     "couleurs": [
+      "#795E48",
+      "#988676",
+      "#C2BBB2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_ecureuil",
+   "nom": "Écureuil",
+   "famille": "Sciuridé",
+   "lieux": [
+    "foret",
+    "ville"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    10.8,
+    38.7,
+    32.0
+   ],
+   "boite": [
+    [
+     -5.39,
+     -17.72,
+     0.06
+    ],
+    [
+     5.38,
+     21.0,
+     32.03
+    ]
+   ],
+   "triangles": 56674,
+   "fbx": "fbx/SK_animal_ecureuil.fbx",
+   "fbx_anime": "fbx/SK_animal_ecureuil.fbx",
+   "glb": "glb/animal_ecureuil.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_ecureuil_LOD1.fbx",
+    "fbx/lods/SK_animal_ecureuil_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    56674,
+    22940,
+    6732
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_ecureuil_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_ecureuil_Marche.fbx",
+     "duree": 0.4667,
+     "images": 15,
+     "boucle": true,
+     "vitesse_cm_s": 38.1
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_ecureuil_Course.fbx",
+     "duree": 0.2333,
+     "images": 8,
+     "boucle": true,
+     "vitesse_cm_s": 192.7
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_ecureuil_roux.png",
+     "normale": "textures/T_animal_ecureuil_N.png",
+     "orm": "textures/T_animal_ecureuil_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_ecureuil_roux.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_ecureuil_oeil_roux.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "roux",
+     "nom": "Roux",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_ecureuil_roux.png",
+       "normale": "textures/T_animal_ecureuil_N.png",
+       "orm": "textures/T_animal_ecureuil_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_ecureuil_roux.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_ecureuil_oeil_roux.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_ecureuil_roux.webp",
+     "couleurs": [
+      "#BF5F23",
+      "#9B4612",
+      "#D17C4A"
+     ]
+    },
+    {
+     "id": "gris",
+     "nom": "Gris",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_ecureuil_gris.webp",
+      "Poils": "textures_web/T_animal_ecureuil_gris.webp",
+      "Yeux": "textures_web/T_animal_ecureuil_oeil_gris.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_ecureuil_gris.png",
+       "normale": "textures/T_animal_ecureuil_N.png",
+       "orm": "textures/T_animal_ecureuil_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_ecureuil_gris.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_ecureuil_oeil_gris.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_ecureuil_gris.webp",
+     "couleurs": [
+      "#ADACA8",
+      "#8F8C89",
+      "#72706E"
+     ]
+    },
+    {
+     "id": "noir",
+     "nom": "Brun noir",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_ecureuil_noir.webp",
+      "Poils": "textures_web/T_animal_ecureuil_noir.webp",
+      "Yeux": "textures_web/T_animal_ecureuil_oeil_noir.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_ecureuil_noir.png",
+       "normale": "textures/T_animal_ecureuil_N.png",
+       "orm": "textures/T_animal_ecureuil_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_ecureuil_noir.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_ecureuil_oeil_noir.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_ecureuil_noir.webp",
+     "couleurs": [
+      "#29211F",
+      "#3E322E",
+      "#A9A8A6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_lapin",
+   "nom": "Lapin",
+   "famille": "Léporidé",
+   "lieux": [
+    "foret",
+    "domestiques"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    17.5,
+    46.4,
+    39.5
+   ],
+   "boite": [
+    [
+     -8.73,
+     -25.81,
+     -0.1
+    ],
+    [
+     8.73,
+     20.56,
+     39.38
+    ]
+   ],
+   "triangles": 56550,
+   "fbx": "fbx/SK_animal_lapin.fbx",
+   "fbx_anime": "fbx/SK_animal_lapin.fbx",
+   "glb": "glb/animal_lapin.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_lapin_LOD1.fbx",
+    "fbx/lods/SK_animal_lapin_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    56550,
+    22856,
+    6714
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_lapin_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_lapin_Marche.fbx",
+     "duree": 0.5,
+     "images": 16,
+     "boucle": true,
+     "vitesse_cm_s": 46.2
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_lapin_Course.fbx",
+     "duree": 0.2667,
+     "images": 9,
+     "boucle": true,
+     "vitesse_cm_s": 218.8
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_lapin_garenne.png",
+     "normale": "textures/T_animal_lapin_N.png",
+     "orm": "textures/T_animal_lapin_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_lapin_garenne.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_lapin_oeil_garenne.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "garenne",
+     "nom": "Garenne",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_lapin_garenne.png",
+       "normale": "textures/T_animal_lapin_N.png",
+       "orm": "textures/T_animal_lapin_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_lapin_garenne.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_lapin_oeil_garenne.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_lapin_garenne.webp",
+     "couleurs": [
+      "#8D7560",
+      "#A69280",
+      "#B9AEA5"
+     ]
+    },
+    {
+     "id": "blanc",
+     "nom": "Blanc",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_lapin_blanc.webp",
+      "Poils": "textures_web/T_animal_lapin_blanc.webp",
+      "Yeux": "textures_web/T_animal_lapin_oeil_blanc.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_lapin_blanc.png",
+       "normale": "textures/T_animal_lapin_N.png",
+       "orm": "textures/T_animal_lapin_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_lapin_blanc.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_lapin_oeil_blanc.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_lapin_blanc.webp",
+     "couleurs": [
+      "#D8D6D4",
+      "#C6C5C5",
+      "#ACAEAE"
+     ]
+    },
+    {
+     "id": "tachete",
+     "nom": "Blanc tacheté",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_lapin_tachete.webp",
+      "Poils": "textures_web/T_animal_lapin_tachete.webp",
+      "Yeux": "textures_web/T_animal_lapin_oeil_tachete.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_lapin_tachete.png",
+       "normale": "textures/T_animal_lapin_N.png",
+       "orm": "textures/T_animal_lapin_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_lapin_tachete.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_lapin_oeil_tachete.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_lapin_tachete.webp",
+     "couleurs": [
+      "#D0CFCB",
+      "#AFA7A2",
+      "#42322A"
+     ]
+    },
+    {
+     "id": "noir",
+     "nom": "Noir",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_lapin_noir.webp",
+      "Poils": "textures_web/T_animal_lapin_noir.webp",
+      "Yeux": "textures_web/T_animal_lapin_oeil_noir.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_lapin_noir.png",
+       "normale": "textures/T_animal_lapin_N.png",
+       "orm": "textures/T_animal_lapin_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_lapin_noir.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_lapin_oeil_noir.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_lapin_noir.webp",
+     "couleurs": [
+      "#1E1E21",
+      "#29292B",
+      "#3D3A3C"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_herisson",
+   "nom": "Hérisson",
+   "famille": "Érinacéidé",
+   "lieux": [
+    "foret",
+    "ville"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    15.3,
+    31.2,
+    15.0
+   ],
+   "boite": [
+    [
+     -7.66,
+     -17.55,
+     0.02
+    ],
+    [
+     7.63,
+     13.6,
+     15.03
+    ]
+   ],
+   "triangles": 56249,
+   "fbx": "fbx/SK_animal_herisson.fbx",
+   "fbx_anime": "fbx/SK_animal_herisson.fbx",
+   "glb": "glb/animal_herisson.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_herisson_LOD1.fbx",
+    "fbx/lods/SK_animal_herisson_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    56249,
+    22615,
+    6635
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_herisson_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_herisson_Marche.fbx",
+     "duree": 0.3,
+     "images": 10,
+     "boucle": true,
+     "vitesse_cm_s": 24.1
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_herisson_Course.fbx",
+     "duree": 0.1667,
+     "images": 6,
+     "boucle": true,
+     "vitesse_cm_s": 130.7
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_herisson_brun.png",
+     "normale": "textures/T_animal_herisson_N.png",
+     "orm": "textures/T_animal_herisson_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_herisson_brun.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_herisson_oeil_brun.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "brun",
+     "nom": "Brun",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_herisson_brun.png",
+       "normale": "textures/T_animal_herisson_N.png",
+       "orm": "textures/T_animal_herisson_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_herisson_brun.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_herisson_oeil_brun.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_herisson_brun.webp",
+     "couleurs": [
+      "#917963",
+      "#6B5847",
+      "#AF9D8A"
+     ]
+    },
+    {
+     "id": "blond",
+     "nom": "Blond",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_herisson_blond.webp",
+      "Poils": "textures_web/T_animal_herisson_blond.webp",
+      "Yeux": "textures_web/T_animal_herisson_oeil_blond.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_herisson_blond.png",
+       "normale": "textures/T_animal_herisson_N.png",
+       "orm": "textures/T_animal_herisson_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_herisson_blond.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_herisson_oeil_blond.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_herisson_blond.webp",
+     "couleurs": [
+      "#CBBEB0",
+      "#AF9F8F",
+      "#917E6C"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_chat",
+   "nom": "Chat",
+   "famille": "Félin",
+   "lieux": [
+    "domestiques",
+    "ville"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    17.3,
+    75.4,
+    38.8
+   ],
+   "boite": [
+    [
+     -7.48,
+     -30.69,
+     0.09
+    ],
+    [
+     9.79,
+     44.67,
+     38.86
+    ]
+   ],
+   "triangles": 56767,
+   "fbx": "fbx/SK_animal_chat.fbx",
+   "fbx_anime": "fbx/SK_animal_chat.fbx",
+   "glb": "glb/animal_chat.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_chat_LOD1.fbx",
+    "fbx/lods/SK_animal_chat_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    56767,
+    22993,
+    6752
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_chat_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_chat_Marche.fbx",
+     "duree": 0.8,
+     "images": 25,
+     "boucle": true,
+     "vitesse_cm_s": 34.5
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_chat_Course.fbx",
+     "duree": 0.4333,
+     "images": 14,
+     "boucle": true,
+     "vitesse_cm_s": 191.8
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_chat_tigre.png",
+     "normale": "textures/T_animal_chat_N.png",
+     "orm": "textures/T_animal_chat_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_chat_tigre.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_chat_oeil_tigre.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "tigre",
+     "nom": "Tigré brun",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_chat_tigre.png",
+       "normale": "textures/T_animal_chat_N.png",
+       "orm": "textures/T_animal_chat_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_chat_tigre.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_chat_oeil_tigre.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_chat_tigre.webp",
+     "couleurs": [
+      "#A48C78",
+      "#896F59",
+      "#BFAA98"
+     ]
+    },
+    {
+     "id": "roux",
+     "nom": "Roux tigré",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_chat_roux.webp",
+      "Poils": "textures_web/T_animal_chat_roux.webp",
+      "Yeux": "textures_web/T_animal_chat_oeil_roux.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_chat_roux.png",
+       "normale": "textures/T_animal_chat_N.png",
+       "orm": "textures/T_animal_chat_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_chat_roux.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_chat_oeil_roux.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_chat_roux.webp",
+     "couleurs": [
+      "#CE9B75",
+      "#C68452",
+      "#DFB495"
+     ]
+    },
+    {
+     "id": "noir",
+     "nom": "Noir",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_chat_noir.webp",
+      "Poils": "textures_web/T_animal_chat_noir.webp",
+      "Yeux": "textures_web/T_animal_chat_oeil_noir.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_chat_noir.png",
+       "normale": "textures/T_animal_chat_N.png",
+       "orm": "textures/T_animal_chat_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_chat_noir.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_chat_oeil_noir.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_chat_noir.webp",
+     "couleurs": [
+      "#1B1C1F",
+      "#2F2E30",
+      "#464445"
+     ]
+    },
+    {
+     "id": "bicolore",
+     "nom": "Noir et blanc",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_chat_bicolore.webp",
+      "Poils": "textures_web/T_animal_chat_bicolore.webp",
+      "Yeux": "textures_web/T_animal_chat_oeil_bicolore.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_chat_bicolore.png",
+       "normale": "textures/T_animal_chat_N.png",
+       "orm": "textures/T_animal_chat_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_chat_bicolore.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_chat_oeil_bicolore.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_chat_bicolore.webp",
+     "couleurs": [
+      "#222326",
+      "#C0C2C3",
+      "#474749"
+     ]
+    },
+    {
+     "id": "gris",
+     "nom": "Gris bleu",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_chat_gris.webp",
+      "Poils": "textures_web/T_animal_chat_gris.webp",
+      "Yeux": "textures_web/T_animal_chat_oeil_gris.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_chat_gris.png",
+       "normale": "textures/T_animal_chat_N.png",
+       "orm": "textures/T_animal_chat_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_chat_gris.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_chat_oeil_gris.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_chat_gris.webp",
+     "couleurs": [
+      "#6E7989",
+      "#868F9D",
+      "#A5AAB3"
+     ]
+    },
+    {
+     "id": "siamois",
+     "nom": "Siamois",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_chat_siamois.webp",
+      "Poils": "textures_web/T_animal_chat_siamois.webp",
+      "Yeux": "textures_web/T_animal_chat_oeil_siamois.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_chat_siamois.png",
+       "normale": "textures/T_animal_chat_N.png",
+       "orm": "textures/T_animal_chat_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_chat_siamois.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_chat_oeil_siamois.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_chat_siamois.webp",
+     "couleurs": [
+      "#CBC3B9",
+      "#A8A39C",
+      "#372B27"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_shiba",
+   "nom": "Shiba",
+   "famille": "Chien",
+   "lieux": [
+    "domestiques",
+    "ville"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    17.9,
+    68.2,
+    57.1
+   ],
+   "boite": [
+    [
+     -9.04,
+     -40.76,
+     0.14
+    ],
+    [
+     8.85,
+     27.42,
+     57.25
+    ]
+   ],
+   "triangles": 56184,
+   "fbx": "fbx/SK_animal_shiba.fbx",
+   "fbx_anime": "fbx/SK_animal_shiba.fbx",
+   "glb": "glb/animal_shiba.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_shiba_LOD1.fbx",
+    "fbx/lods/SK_animal_shiba_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    56184,
+    22714,
+    6693
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_shiba_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_shiba_Marche.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": true,
+     "vitesse_cm_s": 43.9
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_shiba_Course.fbx",
+     "duree": 0.4667,
+     "images": 15,
+     "boucle": true,
+     "vitesse_cm_s": 255.0
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_shiba_roux.png",
+     "normale": "textures/T_animal_shiba_N.png",
+     "orm": "textures/T_animal_shiba_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_shiba_roux.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_shiba_oeil_roux.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "roux",
+     "nom": "Roux",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_shiba_roux.png",
+       "normale": "textures/T_animal_shiba_N.png",
+       "orm": "textures/T_animal_shiba_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_shiba_roux.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_shiba_oeil_roux.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_shiba_roux.webp",
+     "couleurs": [
+      "#CB8D58",
+      "#D0CBC4",
+      "#C8AB91"
+     ]
+    },
+    {
+     "id": "noir_feu",
+     "nom": "Noir et feu",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_shiba_noir_feu.webp",
+      "Poils": "textures_web/T_animal_shiba_noir_feu.webp",
+      "Yeux": "textures_web/T_animal_shiba_oeil_noir_feu.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_shiba_noir_feu.png",
+       "normale": "textures/T_animal_shiba_N.png",
+       "orm": "textures/T_animal_shiba_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_shiba_noir_feu.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_shiba_oeil_noir_feu.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_shiba_noir_feu.webp",
+     "couleurs": [
+      "#282627",
+      "#C8C5C1",
+      "#AA8D76"
+     ]
+    },
+    {
+     "id": "creme",
+     "nom": "Crème",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_shiba_creme.webp",
+      "Poils": "textures_web/T_animal_shiba_creme.webp",
+      "Yeux": "textures_web/T_animal_shiba_oeil_creme.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_shiba_creme.png",
+       "normale": "textures/T_animal_shiba_N.png",
+       "orm": "textures/T_animal_shiba_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_shiba_creme.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_shiba_oeil_creme.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_shiba_creme.webp",
+     "couleurs": [
+      "#C7C0B5",
+      "#D8D4CE",
+      "#A9A59D"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_bouledogue",
+   "nom": "Bouledogue français",
+   "famille": "Chien",
+   "lieux": [
+    "domestiques",
+    "ville"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    19.6,
+    46.2,
+    47.2
+   ],
+   "boite": [
+    [
+     -9.82,
+     -27.83,
+     0.15
+    ],
+    [
+     9.78,
+     18.41,
+     47.31
+    ]
+   ],
+   "triangles": 48308,
+   "fbx": "fbx/SK_animal_bouledogue.fbx",
+   "fbx_anime": "fbx/SK_animal_bouledogue.fbx",
+   "glb": "glb/animal_bouledogue.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_bouledogue_LOD1.fbx",
+    "fbx/lods/SK_animal_bouledogue_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    48308,
+    19753,
+    5887
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_bouledogue_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_bouledogue_Marche.fbx",
+     "duree": 0.7333,
+     "images": 23,
+     "boucle": true,
+     "vitesse_cm_s": 37.7
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_bouledogue_Course.fbx",
+     "duree": 0.3667,
+     "images": 12,
+     "boucle": true,
+     "vitesse_cm_s": 227.0
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_bouledogue_fauve.png",
+     "normale": "textures/T_animal_bouledogue_N.png",
+     "orm": "textures/T_animal_bouledogue_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_bouledogue_fauve.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_bouledogue_oeil_fauve.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "fauve",
+     "nom": "Fauve à masque",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_bouledogue_fauve.png",
+       "normale": "textures/T_animal_bouledogue_N.png",
+       "orm": "textures/T_animal_bouledogue_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_bouledogue_fauve.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_bouledogue_oeil_fauve.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_bouledogue_fauve.webp",
+     "couleurs": [
+      "#D1AF91",
+      "#B18E6C",
+      "#D2C1B5"
+     ]
+    },
+    {
+     "id": "bringe",
+     "nom": "Bringé",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_bouledogue_bringe.webp",
+      "Poils": "textures_web/T_animal_bouledogue_bringe.webp",
+      "Yeux": "textures_web/T_animal_bouledogue_oeil_bringe.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_bouledogue_bringe.png",
+       "normale": "textures/T_animal_bouledogue_N.png",
+       "orm": "textures/T_animal_bouledogue_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_bouledogue_bringe.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_bouledogue_oeil_bringe.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_bouledogue_bringe.webp",
+     "couleurs": [
+      "#3E3330",
+      "#5F4D44",
+      "#C5B9B5"
+     ]
+    },
+    {
+     "id": "caille",
+     "nom": "Blanc et noir",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_bouledogue_caille.webp",
+      "Poils": "textures_web/T_animal_bouledogue_caille.webp",
+      "Yeux": "textures_web/T_animal_bouledogue_oeil_caille.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_bouledogue_caille.png",
+       "normale": "textures/T_animal_bouledogue_N.png",
+       "orm": "textures/T_animal_bouledogue_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_bouledogue_caille.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_bouledogue_oeil_caille.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_bouledogue_caille.webp",
+     "couleurs": [
+      "#D9D7D4",
+      "#C7C4C2",
+      "#454040"
+     ]
+    },
+    {
+     "id": "gris",
+     "nom": "Gris bleu",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_bouledogue_gris.webp",
+      "Poils": "textures_web/T_animal_bouledogue_gris.webp",
+      "Yeux": "textures_web/T_animal_bouledogue_oeil_gris.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_bouledogue_gris.png",
+       "normale": "textures/T_animal_bouledogue_N.png",
+       "orm": "textures/T_animal_bouledogue_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_bouledogue_gris.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_bouledogue_oeil_gris.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_bouledogue_gris.webp",
+     "couleurs": [
+      "#8E929C",
+      "#707784",
+      "#C2BABA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_rat",
+   "nom": "Rat",
+   "famille": "Muridé",
+   "lieux": [
+    "ville"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    13.9,
+    50.6,
+    12.3
+   ],
+   "boite": [
+    [
+     -4.64,
+     -19.1,
+     -0.49
+    ],
+    [
+     9.27,
+     31.49,
+     11.84
+    ]
+   ],
+   "triangles": 56166,
+   "fbx": "fbx/SK_animal_rat.fbx",
+   "fbx_anime": "fbx/SK_animal_rat.fbx",
+   "glb": "glb/animal_rat.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_rat_LOD1.fbx",
+    "fbx/lods/SK_animal_rat_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    56166,
+    22706,
+    6677
+   ],
+   "squelette": "quadrupede",
+   "squelette_de": "SK_animal_renard",
+   "os": 38,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_rat_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_rat_Marche.fbx",
+     "duree": 0.3333,
+     "images": 11,
+     "boucle": true,
+     "vitesse_cm_s": 27.1
+    },
+    {
+     "nom": "Course",
+     "fbx": "fbx/A_animal_rat_Course.fbx",
+     "duree": 0.1667,
+     "images": 6,
+     "boucle": true,
+     "vitesse_cm_s": 163.3
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_rat_gris.png",
+     "normale": "textures/T_animal_rat_N.png",
+     "orm": "textures/T_animal_rat_ORM.png"
+    },
+    "Poils": {
+     "couleur": "textures/T_animal_rat_gris.png",
+     "deux_faces": true
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_rat_oeil_gris.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "gris",
+     "nom": "Gris brun",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_rat_gris.png",
+       "normale": "textures/T_animal_rat_N.png",
+       "orm": "textures/T_animal_rat_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_rat_gris.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_rat_oeil_gris.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_rat_gris.webp",
+     "couleurs": [
+      "#574A42",
+      "#71645C",
+      "#978A86"
+     ]
+    },
+    {
+     "id": "noir",
+     "nom": "Noir",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_rat_noir.webp",
+      "Poils": "textures_web/T_animal_rat_noir.webp",
+      "Yeux": "textures_web/T_animal_rat_oeil_noir.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_rat_noir.png",
+       "normale": "textures/T_animal_rat_N.png",
+       "orm": "textures/T_animal_rat_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_rat_noir.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_rat_oeil_noir.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_rat_noir.webp",
+     "couleurs": [
+      "#212124",
+      "#313034",
+      "#514A4C"
+     ]
+    },
+    {
+     "id": "capuchon",
+     "nom": "Blanc à capuchon",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_rat_capuchon.webp",
+      "Poils": "textures_web/T_animal_rat_capuchon.webp",
+      "Yeux": "textures_web/T_animal_rat_oeil_capuchon.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_rat_capuchon.png",
+       "normale": "textures/T_animal_rat_N.png",
+       "orm": "textures/T_animal_rat_ORM.png"
+      },
+      "Poils": {
+       "couleur": "textures/T_animal_rat_capuchon.png",
+       "deux_faces": true
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_rat_oeil_capuchon.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_rat_capuchon.webp",
+     "couleurs": [
+      "#C9C9C9",
+      "#B0A2A1",
+      "#7F7676"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_pigeon",
+   "nom": "Pigeon",
+   "famille": "Oiseau",
+   "lieux": [
+    "oiseaux",
+    "ville"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    13.8,
+    37.0,
+    28.5
+   ],
+   "boite": [
+    [
+     -6.92,
+     -15.35,
+     -0.04
+    ],
+    [
+     6.92,
+     21.68,
+     28.51
+    ]
+   ],
+   "triangles": 24316,
+   "fbx": "fbx/SK_animal_pigeon.fbx",
+   "fbx_anime": "fbx/SK_animal_pigeon.fbx",
+   "glb": "glb/animal_pigeon.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_pigeon_LOD1.fbx",
+    "fbx/lods/SK_animal_pigeon_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    24316,
+    14108,
+    5736
+   ],
+   "squelette": "oiseau",
+   "squelette_de": "SK_animal_pigeon",
+   "os": 79,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_pigeon_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_pigeon_Marche.fbx",
+     "duree": 0.5667,
+     "images": 18,
+     "boucle": true,
+     "vitesse_cm_s": 34.6
+    },
+    {
+     "nom": "Vol",
+     "fbx": "fbx/A_animal_pigeon_Vol.fbx",
+     "duree": 0.2333,
+     "images": 8,
+     "boucle": true,
+     "vitesse_cm_s": 6000.0
+    },
+    {
+     "nom": "Picore",
+     "fbx": "fbx/A_animal_pigeon_Picore.fbx",
+     "duree": 3.0,
+     "images": 91,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_pigeon_biset.png",
+     "normale": "textures/T_animal_pigeon_N.png",
+     "orm": "textures/T_animal_pigeon_ORM.png"
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_pigeon_oeil_biset.png",
+     "rugosite": 0.06
+    },
+    "Plumes": {
+     "couleur": "textures/T_animal_pigeon_plumes_biset.png",
+     "deux_faces": true
+    }
+   },
+   "variantes": [
+    {
+     "id": "biset",
+     "nom": "Gris à barres",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_pigeon_biset.png",
+       "normale": "textures/T_animal_pigeon_N.png",
+       "orm": "textures/T_animal_pigeon_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_pigeon_oeil_biset.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_pigeon_plumes_biset.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_pigeon_biset.webp",
+     "couleurs": [
+      "#788897",
+      "#A9AFB9",
+      "#363841"
+     ]
+    },
+    {
+     "id": "ecaille",
+     "nom": "Écaillé",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_pigeon_ecaille.webp",
+      "Yeux": "textures_web/T_animal_pigeon_oeil_ecaille.webp",
+      "Plumes": "textures_web/T_animal_pigeon_plumes_ecaille.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_pigeon_ecaille.png",
+       "normale": "textures/T_animal_pigeon_N.png",
+       "orm": "textures/T_animal_pigeon_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_pigeon_oeil_ecaille.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_pigeon_plumes_ecaille.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_pigeon_ecaille.webp",
+     "couleurs": [
+      "#60717F",
+      "#4C5162",
+      "#9A8A91"
+     ]
+    },
+    {
+     "id": "blanc",
+     "nom": "Blanc",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_pigeon_blanc.webp",
+      "Yeux": "textures_web/T_animal_pigeon_oeil_blanc.webp",
+      "Plumes": "textures_web/T_animal_pigeon_plumes_blanc.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_pigeon_blanc.png",
+       "normale": "textures/T_animal_pigeon_N.png",
+       "orm": "textures/T_animal_pigeon_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_pigeon_oeil_blanc.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_pigeon_plumes_blanc.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_pigeon_blanc.webp",
+     "couleurs": [
+      "#D3D3D4",
+      "#B4B7BA",
+      "#B97371"
+     ]
+    },
+    {
+     "id": "roux",
+     "nom": "Roux",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_pigeon_roux.webp",
+      "Yeux": "textures_web/T_animal_pigeon_oeil_roux.webp",
+      "Plumes": "textures_web/T_animal_pigeon_plumes_roux.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_pigeon_roux.png",
+       "normale": "textures/T_animal_pigeon_N.png",
+       "orm": "textures/T_animal_pigeon_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_pigeon_oeil_roux.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_pigeon_plumes_roux.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_pigeon_roux.webp",
+     "couleurs": [
+      "#A06F63",
+      "#885147",
+      "#B08B80"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_moineau",
+   "nom": "Moineau et rouge-gorge",
+   "famille": "Oiseau",
+   "lieux": [
+    "oiseaux",
+    "ville",
+    "foret"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    7.0,
+    18.2,
+    12.9
+   ],
+   "boite": [
+    [
+     -3.49,
+     -7.97,
+     -0.09
+    ],
+    [
+     3.49,
+     10.22,
+     12.86
+    ]
+   ],
+   "triangles": 25676,
+   "fbx": "fbx/SK_animal_moineau.fbx",
+   "fbx_anime": "fbx/SK_animal_moineau.fbx",
+   "glb": "glb/animal_moineau.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_moineau_LOD1.fbx",
+    "fbx/lods/SK_animal_moineau_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    25676,
+    14720,
+    5925
+   ],
+   "squelette": "oiseau",
+   "squelette_de": "SK_animal_pigeon",
+   "os": 79,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_moineau_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_moineau_Marche.fbx",
+     "duree": 0.4333,
+     "images": 14,
+     "boucle": true,
+     "vitesse_cm_s": 11.2
+    },
+    {
+     "nom": "Vol",
+     "fbx": "fbx/A_animal_moineau_Vol.fbx",
+     "duree": 0.2,
+     "images": 7,
+     "boucle": true,
+     "vitesse_cm_s": 4500.0
+    },
+    {
+     "nom": "Picore",
+     "fbx": "fbx/A_animal_moineau_Picore.fbx",
+     "duree": 3.0,
+     "images": 91,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_moineau_male.png",
+     "normale": "textures/T_animal_moineau_N.png",
+     "orm": "textures/T_animal_moineau_ORM.png"
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_moineau_oeil_male.png",
+     "rugosite": 0.06
+    },
+    "Plumes": {
+     "couleur": "textures/T_animal_moineau_plumes_male.png",
+     "deux_faces": true
+    }
+   },
+   "variantes": [
+    {
+     "id": "male",
+     "nom": "Moineau mâle",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_moineau_male.png",
+       "normale": "textures/T_animal_moineau_N.png",
+       "orm": "textures/T_animal_moineau_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_moineau_oeil_male.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_moineau_plumes_male.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_moineau_male.webp",
+     "couleurs": [
+      "#A39C99",
+      "#BFBDBA",
+      "#93664C"
+     ]
+    },
+    {
+     "id": "femelle",
+     "nom": "Moineau femelle",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_moineau_femelle.webp",
+      "Yeux": "textures_web/T_animal_moineau_oeil_femelle.webp",
+      "Plumes": "textures_web/T_animal_moineau_plumes_femelle.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_moineau_femelle.png",
+       "normale": "textures/T_animal_moineau_N.png",
+       "orm": "textures/T_animal_moineau_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_moineau_oeil_femelle.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_moineau_plumes_femelle.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_moineau_femelle.webp",
+     "couleurs": [
+      "#BBB6B0",
+      "#A69C92",
+      "#927760"
+     ]
+    },
+    {
+     "id": "rougegorge",
+     "nom": "Rouge-gorge",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_moineau_rougegorge.webp",
+      "Yeux": "textures_web/T_animal_moineau_oeil_rougegorge.webp",
+      "Plumes": "textures_web/T_animal_moineau_plumes_rougegorge.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_moineau_rougegorge.png",
+       "normale": "textures/T_animal_moineau_N.png",
+       "orm": "textures/T_animal_moineau_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_moineau_oeil_rougegorge.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_moineau_plumes_rougegorge.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_moineau_rougegorge.webp",
+     "couleurs": [
+      "#BAB8B5",
+      "#D07039",
+      "#907E68"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_corneille",
+   "nom": "Corneille",
+   "famille": "Oiseau",
+   "lieux": [
+    "oiseaux",
+    "ville",
+    "foret"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    17.8,
+    54.7,
+    39.0
+   ],
+   "boite": [
+    [
+     -8.88,
+     -25.08,
+     -0.04
+    ],
+    [
+     8.88,
+     29.66,
+     38.93
+    ]
+   ],
+   "triangles": 25238,
+   "fbx": "fbx/SK_animal_corneille.fbx",
+   "fbx_anime": "fbx/SK_animal_corneille.fbx",
+   "glb": "glb/animal_corneille.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_corneille_LOD1.fbx",
+    "fbx/lods/SK_animal_corneille_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    25238,
+    14523,
+    5865
+   ],
+   "squelette": "oiseau",
+   "squelette_de": "SK_animal_pigeon",
+   "os": 79,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_corneille_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_corneille_Marche.fbx",
+     "duree": 0.6667,
+     "images": 21,
+     "boucle": true,
+     "vitesse_cm_s": 41.3
+    },
+    {
+     "nom": "Vol",
+     "fbx": "fbx/A_animal_corneille_Vol.fbx",
+     "duree": 0.4,
+     "images": 13,
+     "boucle": true,
+     "vitesse_cm_s": 2750.0
+    },
+    {
+     "nom": "Plane",
+     "fbx": "fbx/A_animal_corneille_Plane.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true,
+     "vitesse_cm_s": 275.0
+    },
+    {
+     "nom": "Picore",
+     "fbx": "fbx/A_animal_corneille_Picore.fbx",
+     "duree": 3.0,
+     "images": 91,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_corneille_noire.png",
+     "normale": "textures/T_animal_corneille_N.png",
+     "orm": "textures/T_animal_corneille_ORM.png"
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_corneille_oeil_noire.png",
+     "rugosite": 0.06
+    },
+    "Plumes": {
+     "couleur": "textures/T_animal_corneille_plumes_noire.png",
+     "deux_faces": true
+    }
+   },
+   "variantes": [
+    {
+     "id": "noire",
+     "nom": "Noire",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_corneille_noire.png",
+       "normale": "textures/T_animal_corneille_N.png",
+       "orm": "textures/T_animal_corneille_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_corneille_oeil_noire.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_corneille_plumes_noire.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_corneille_noire.webp",
+     "couleurs": [
+      "#181B1E",
+      "#23262C",
+      "#404349"
+     ]
+    },
+    {
+     "id": "mantelee",
+     "nom": "Mantelée",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_corneille_mantelee.webp",
+      "Yeux": "textures_web/T_animal_corneille_oeil_mantelee.webp",
+      "Plumes": "textures_web/T_animal_corneille_plumes_mantelee.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_corneille_mantelee.png",
+       "normale": "textures/T_animal_corneille_N.png",
+       "orm": "textures/T_animal_corneille_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_corneille_oeil_mantelee.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_corneille_plumes_mantelee.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_corneille_mantelee.webp",
+     "couleurs": [
+      "#1F2226",
+      "#9C9EA1",
+      "#74797F"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_mouette",
+   "nom": "Goéland et mouette",
+   "famille": "Oiseau",
+   "lieux": [
+    "oiseaux",
+    "ville",
+    "aquatiques"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    20.2,
+    57.1,
+    41.0
+   ],
+   "boite": [
+    [
+     -10.11,
+     -27.3,
+     -0.16
+    ],
+    [
+     10.11,
+     29.79,
+     40.83
+    ]
+   ],
+   "triangles": 29674,
+   "fbx": "fbx/SK_animal_mouette.fbx",
+   "fbx_anime": "fbx/SK_animal_mouette.fbx",
+   "glb": "glb/animal_mouette.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_mouette_LOD1.fbx",
+    "fbx/lods/SK_animal_mouette_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    29674,
+    16519,
+    6486
+   ],
+   "squelette": "oiseau",
+   "squelette_de": "SK_animal_pigeon",
+   "os": 79,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_mouette_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_mouette_Marche.fbx",
+     "duree": 0.6667,
+     "images": 21,
+     "boucle": true,
+     "vitesse_cm_s": 42.0
+    },
+    {
+     "nom": "Vol",
+     "fbx": "fbx/A_animal_mouette_Vol.fbx",
+     "duree": 0.4667,
+     "images": 15,
+     "boucle": true,
+     "vitesse_cm_s": 2357.1
+    },
+    {
+     "nom": "Plane",
+     "fbx": "fbx/A_animal_mouette_Plane.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true,
+     "vitesse_cm_s": 275.0
+    },
+    {
+     "nom": "Picore",
+     "fbx": "fbx/A_animal_mouette_Picore.fbx",
+     "duree": 3.0,
+     "images": 91,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Nage",
+     "fbx": "fbx/A_animal_mouette_Nage.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": true,
+     "vitesse_cm_s": 25.0
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_mouette_goeland.png",
+     "normale": "textures/T_animal_mouette_N.png",
+     "orm": "textures/T_animal_mouette_ORM.png"
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_mouette_oeil_goeland.png",
+     "rugosite": 0.06
+    },
+    "Plumes": {
+     "couleur": "textures/T_animal_mouette_plumes_goeland.png",
+     "deux_faces": true
+    }
+   },
+   "variantes": [
+    {
+     "id": "goeland",
+     "nom": "Goéland argenté",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_mouette_goeland.png",
+       "normale": "textures/T_animal_mouette_N.png",
+       "orm": "textures/T_animal_mouette_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_mouette_oeil_goeland.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_mouette_plumes_goeland.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_mouette_goeland.webp",
+     "couleurs": [
+      "#B6B8BB",
+      "#D3D4D4",
+      "#918885"
+     ]
+    },
+    {
+     "id": "rieuse",
+     "nom": "Mouette rieuse",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_mouette_rieuse.webp",
+      "Yeux": "textures_web/T_animal_mouette_oeil_rieuse.webp",
+      "Plumes": "textures_web/T_animal_mouette_plumes_rieuse.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_mouette_rieuse.png",
+       "normale": "textures/T_animal_mouette_N.png",
+       "orm": "textures/T_animal_mouette_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_mouette_oeil_rieuse.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_mouette_plumes_rieuse.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_mouette_rieuse.webp",
+     "couleurs": [
+      "#C9CCCE",
+      "#A7ABB0",
+      "#453735"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_canard",
+   "nom": "Canard",
+   "famille": "Oiseau",
+   "lieux": [
+    "oiseaux",
+    "aquatiques",
+    "ville"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    23.8,
+    58.8,
+    39.4
+   ],
+   "boite": [
+    [
+     -11.91,
+     -30.28,
+     -0.31
+    ],
+    [
+     11.91,
+     28.55,
+     39.09
+    ]
+   ],
+   "triangles": 23882,
+   "fbx": "fbx/SK_animal_canard.fbx",
+   "fbx_anime": "fbx/SK_animal_canard.fbx",
+   "glb": "glb/animal_canard.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_canard_LOD1.fbx",
+    "fbx/lods/SK_animal_canard_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    23882,
+    13913,
+    5676
+   ],
+   "squelette": "oiseau",
+   "squelette_de": "SK_animal_pigeon",
+   "os": 79,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_canard_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_canard_Marche.fbx",
+     "duree": 0.6333,
+     "images": 20,
+     "boucle": true,
+     "vitesse_cm_s": 28.7
+    },
+    {
+     "nom": "Vol",
+     "fbx": "fbx/A_animal_canard_Vol.fbx",
+     "duree": 0.2,
+     "images": 7,
+     "boucle": true,
+     "vitesse_cm_s": 7500.0
+    },
+    {
+     "nom": "Picore",
+     "fbx": "fbx/A_animal_canard_Picore.fbx",
+     "duree": 3.0,
+     "images": 91,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Nage",
+     "fbx": "fbx/A_animal_canard_Nage.fbx",
+     "duree": 1.4,
+     "images": 43,
+     "boucle": true,
+     "vitesse_cm_s": 25.0
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_canard_colvert.png",
+     "normale": "textures/T_animal_canard_N.png",
+     "orm": "textures/T_animal_canard_ORM.png"
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_canard_oeil_colvert.png",
+     "rugosite": 0.06
+    },
+    "Plumes": {
+     "couleur": "textures/T_animal_canard_plumes_colvert.png",
+     "deux_faces": true
+    }
+   },
+   "variantes": [
+    {
+     "id": "colvert",
+     "nom": "Colvert mâle",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_canard_colvert.png",
+       "normale": "textures/T_animal_canard_N.png",
+       "orm": "textures/T_animal_canard_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_canard_oeil_colvert.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_canard_plumes_colvert.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_canard_colvert.webp",
+     "couleurs": [
+      "#613C2A",
+      "#B7AD9E",
+      "#6B768A"
+     ]
+    },
+    {
+     "id": "cane",
+     "nom": "Cane",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_canard_cane.webp",
+      "Yeux": "textures_web/T_animal_canard_oeil_cane.webp",
+      "Plumes": "textures_web/T_animal_canard_plumes_cane.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_canard_cane.png",
+       "normale": "textures/T_animal_canard_N.png",
+       "orm": "textures/T_animal_canard_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_canard_oeil_cane.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_canard_plumes_cane.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_canard_cane.webp",
+     "couleurs": [
+      "#BB9F86",
+      "#9A7555",
+      "#5F4633"
+     ]
+    },
+    {
+     "id": "blanc",
+     "nom": "Blanc",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_canard_blanc.webp",
+      "Yeux": "textures_web/T_animal_canard_oeil_blanc.webp",
+      "Plumes": "textures_web/T_animal_canard_plumes_blanc.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_canard_blanc.png",
+       "normale": "textures/T_animal_canard_N.png",
+       "orm": "textures/T_animal_canard_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_canard_oeil_blanc.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_canard_plumes_blanc.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_canard_blanc.webp",
+     "couleurs": [
+      "#D7D7D6",
+      "#B6B9BC",
+      "#B26630"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_chouette",
+   "nom": "Chouette",
+   "famille": "Oiseau",
+   "lieux": [
+    "oiseaux",
+    "foret"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    23.3,
+    30.5,
+    46.7
+   ],
+   "boite": [
+    [
+     -11.63,
+     -14.71,
+     -0.91
+    ],
+    [
+     11.63,
+     15.75,
+     45.78
+    ]
+   ],
+   "triangles": 25438,
+   "fbx": "fbx/SK_animal_chouette.fbx",
+   "fbx_anime": "fbx/SK_animal_chouette.fbx",
+   "glb": "glb/animal_chouette.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_chouette_LOD1.fbx",
+    "fbx/lods/SK_animal_chouette_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    25438,
+    14613,
+    5894
+   ],
+   "squelette": "oiseau",
+   "squelette_de": "SK_animal_pigeon",
+   "os": 79,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_chouette_Repos.fbx",
+     "duree": 8.0,
+     "images": 241,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Marche",
+     "fbx": "fbx/A_animal_chouette_Marche.fbx",
+     "duree": 0.8,
+     "images": 25,
+     "boucle": true,
+     "vitesse_cm_s": 26.0
+    },
+    {
+     "nom": "Vol",
+     "fbx": "fbx/A_animal_chouette_Vol.fbx",
+     "duree": 0.5333,
+     "images": 17,
+     "boucle": true,
+     "vitesse_cm_s": 1312.5
+    },
+    {
+     "nom": "Plane",
+     "fbx": "fbx/A_animal_chouette_Plane.fbx",
+     "duree": 4.0,
+     "images": 121,
+     "boucle": true,
+     "vitesse_cm_s": 175.0
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_chouette_hulotte.png",
+     "normale": "textures/T_animal_chouette_N.png",
+     "orm": "textures/T_animal_chouette_ORM.png"
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_chouette_oeil_hulotte.png",
+     "rugosite": 0.06
+    },
+    "Plumes": {
+     "couleur": "textures/T_animal_chouette_plumes_hulotte.png",
+     "deux_faces": true
+    }
+   },
+   "variantes": [
+    {
+     "id": "hulotte",
+     "nom": "Hulotte",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_chouette_hulotte.png",
+       "normale": "textures/T_animal_chouette_N.png",
+       "orm": "textures/T_animal_chouette_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_chouette_oeil_hulotte.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_chouette_plumes_hulotte.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_chouette_hulotte.webp",
+     "couleurs": [
+      "#C1B4A4",
+      "#7A5E48",
+      "#9C8977"
+     ]
+    },
+    {
+     "id": "effraie",
+     "nom": "Effraie",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_chouette_effraie.webp",
+      "Yeux": "textures_web/T_animal_chouette_oeil_effraie.webp",
+      "Plumes": "textures_web/T_animal_chouette_plumes_effraie.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_chouette_effraie.png",
+       "normale": "textures/T_animal_chouette_N.png",
+       "orm": "textures/T_animal_chouette_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_chouette_oeil_effraie.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_chouette_plumes_effraie.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_chouette_effraie.webp",
+     "couleurs": [
+      "#D0CDC7",
+      "#C1B2A1",
+      "#B18F67"
+     ]
+    },
+    {
+     "id": "harfang",
+     "nom": "Harfang des neiges",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_chouette_harfang.webp",
+      "Yeux": "textures_web/T_animal_chouette_oeil_harfang.webp",
+      "Plumes": "textures_web/T_animal_chouette_plumes_harfang.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_chouette_harfang.png",
+       "normale": "textures/T_animal_chouette_N.png",
+       "orm": "textures/T_animal_chouette_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_chouette_oeil_harfang.png",
+       "rugosite": 0.06
+      },
+      "Plumes": {
+       "couleur": "textures/T_animal_chouette_plumes_harfang.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_chouette_harfang.webp",
+     "couleurs": [
+      "#D1D1D2",
+      "#B5B8BA",
+      "#918F8D"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_grenouille",
+   "nom": "Grenouille",
+   "famille": "Amphibien",
+   "lieux": [
+    "foret",
+    "aquatiques"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    9.4,
+    9.1,
+    5.9
+   ],
+   "boite": [
+    [
+     -4.66,
+     -5.17,
+     -0.05
+    ],
+    [
+     4.74,
+     3.93,
+     5.81
+    ]
+   ],
+   "triangles": 23504,
+   "fbx": "fbx/SK_animal_grenouille.fbx",
+   "fbx_anime": "fbx/SK_animal_grenouille.fbx",
+   "glb": "glb/animal_grenouille.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_grenouille_LOD1.fbx",
+    "fbx/lods/SK_animal_grenouille_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    23504,
+    10575,
+    3548
+   ],
+   "squelette": "grenouille",
+   "squelette_de": "SK_animal_grenouille",
+   "os": 27,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_grenouille_Repos.fbx",
+     "duree": 6.0,
+     "images": 181,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Saut",
+     "fbx": "fbx/A_animal_grenouille_Saut.fbx",
+     "duree": 0.9,
+     "images": 28,
+     "boucle": true,
+     "vitesse_cm_s": 16.7
+    },
+    {
+     "nom": "Nage",
+     "fbx": "fbx/A_animal_grenouille_Nage.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": true,
+     "vitesse_cm_s": 12.5
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_grenouille_verte.png",
+     "normale": "textures/T_animal_grenouille_N.png",
+     "orm": "textures/T_animal_grenouille_ORM.png"
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_grenouille_oeil_verte.png",
+     "rugosite": 0.06
+    }
+   },
+   "variantes": [
+    {
+     "id": "verte",
+     "nom": "Grenouille verte",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_grenouille_verte.png",
+       "normale": "textures/T_animal_grenouille_N.png",
+       "orm": "textures/T_animal_grenouille_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_grenouille_oeil_verte.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_grenouille_verte.webp",
+     "couleurs": [
+      "#77994C",
+      "#3A4E24",
+      "#A4B094"
+     ]
+    },
+    {
+     "id": "rousse",
+     "nom": "Grenouille rousse",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_grenouille_rousse.webp",
+      "Yeux": "textures_web/T_animal_grenouille_oeil_rousse.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_grenouille_rousse.png",
+       "normale": "textures/T_animal_grenouille_N.png",
+       "orm": "textures/T_animal_grenouille_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_grenouille_oeil_rousse.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_grenouille_rousse.webp",
+     "couleurs": [
+      "#B2845F",
+      "#C0B4A6",
+      "#845C3D"
+     ]
+    },
+    {
+     "id": "rainette",
+     "nom": "Rainette",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_grenouille_rainette.webp",
+      "Yeux": "textures_web/T_animal_grenouille_oeil_rainette.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_grenouille_rainette.png",
+       "normale": "textures/T_animal_grenouille_N.png",
+       "orm": "textures/T_animal_grenouille_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_grenouille_oeil_rainette.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_grenouille_rainette.webp",
+     "couleurs": [
+      "#9CC36F",
+      "#BEC8B9",
+      "#79A33F"
+     ]
+    },
+    {
+     "id": "dendrobate",
+     "nom": "Dendrobate bleue",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_grenouille_dendrobate.webp",
+      "Yeux": "textures_web/T_animal_grenouille_oeil_dendrobate.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_grenouille_dendrobate.png",
+       "normale": "textures/T_animal_grenouille_N.png",
+       "orm": "textures/T_animal_grenouille_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_grenouille_oeil_dendrobate.png",
+       "rugosite": 0.06
+      }
+     },
+     "vignette": "vignettes/animal_grenouille_dendrobate.webp",
+     "couleurs": [
+      "#5F91D6",
+      "#265EA5",
+      "#1C293C"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_carpe",
+   "nom": "Carpe koï",
+   "famille": "Poisson",
+   "lieux": [
+    "aquatiques"
+   ],
+   "pose": "eau",
+   "type": "animal",
+   "dimensions": [
+    16.0,
+    51.8,
+    18.3
+   ],
+   "boite": [
+    [
+     -7.44,
+     -21.62,
+     4.25
+    ],
+    [
+     8.55,
+     30.19,
+     22.52
+    ]
+   ],
+   "triangles": 19016,
+   "fbx": "fbx/SK_animal_carpe.fbx",
+   "fbx_anime": "fbx/SK_animal_carpe.fbx",
+   "glb": "glb/animal_carpe.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_carpe_LOD1.fbx",
+    "fbx/lods/SK_animal_carpe_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    19016,
+    9450,
+    3505
+   ],
+   "squelette": "poisson",
+   "squelette_de": "SK_animal_carpe",
+   "os": 17,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_carpe_Repos.fbx",
+     "duree": 6.0,
+     "images": 181,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Nage",
+     "fbx": "fbx/A_animal_carpe_Nage.fbx",
+     "duree": 1.2,
+     "images": 37,
+     "boucle": true,
+     "vitesse_cm_s": 37.5
+    },
+    {
+     "nom": "Fuite",
+     "fbx": "fbx/A_animal_carpe_Fuite.fbx",
+     "duree": 0.4,
+     "images": 13,
+     "boucle": true,
+     "vitesse_cm_s": 175.0
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_carpe_kohaku.png",
+     "normale": "textures/T_animal_carpe_N.png",
+     "orm": "textures/T_animal_carpe_ORM.png"
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_carpe_oeil_kohaku.png",
+     "rugosite": 0.06
+    },
+    "Nageoires": {
+     "couleur": "textures/T_animal_carpe_plumes_kohaku.png",
+     "deux_faces": true
+    }
+   },
+   "variantes": [
+    {
+     "id": "kohaku",
+     "nom": "Kohaku",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_carpe_kohaku.png",
+       "normale": "textures/T_animal_carpe_N.png",
+       "orm": "textures/T_animal_carpe_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_carpe_oeil_kohaku.png",
+       "rugosite": 0.06
+      },
+      "Nageoires": {
+       "couleur": "textures/T_animal_carpe_plumes_kohaku.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_carpe_kohaku.webp",
+     "couleurs": [
+      "#D3D1D0",
+      "#C24529",
+      "#C0ADAB"
+     ]
+    },
+    {
+     "id": "sanke",
+     "nom": "Sanke",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_carpe_sanke.webp",
+      "Yeux": "textures_web/T_animal_carpe_oeil_sanke.webp",
+      "Nageoires": "textures_web/T_animal_carpe_plumes_sanke.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_carpe_sanke.png",
+       "normale": "textures/T_animal_carpe_N.png",
+       "orm": "textures/T_animal_carpe_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_carpe_oeil_sanke.png",
+       "rugosite": 0.06
+      },
+      "Nageoires": {
+       "couleur": "textures/T_animal_carpe_plumes_sanke.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_carpe_sanke.webp",
+     "couleurs": [
+      "#D0CFCF",
+      "#AFA1A0",
+      "#C04A35"
+     ]
+    },
+    {
+     "id": "ogon",
+     "nom": "Ogon doré",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_carpe_ogon.webp",
+      "Yeux": "textures_web/T_animal_carpe_oeil_ogon.webp",
+      "Nageoires": "textures_web/T_animal_carpe_plumes_ogon.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_carpe_ogon.png",
+       "normale": "textures/T_animal_carpe_N.png",
+       "orm": "textures/T_animal_carpe_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_carpe_oeil_ogon.png",
+       "rugosite": 0.06
+      },
+      "Nageoires": {
+       "couleur": "textures/T_animal_carpe_plumes_ogon.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_carpe_ogon.webp",
+     "couleurs": [
+      "#DAC6A3",
+      "#D7B484",
+      "#B39F75"
+     ]
+    },
+    {
+     "id": "showa",
+     "nom": "Showa",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_carpe_showa.webp",
+      "Yeux": "textures_web/T_animal_carpe_oeil_showa.webp",
+      "Nageoires": "textures_web/T_animal_carpe_plumes_showa.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_carpe_showa.png",
+       "normale": "textures/T_animal_carpe_N.png",
+       "orm": "textures/T_animal_carpe_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_carpe_oeil_showa.png",
+       "rugosite": 0.06
+      },
+      "Nageoires": {
+       "couleur": "textures/T_animal_carpe_plumes_showa.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_carpe_showa.webp",
+     "couleurs": [
+      "#C9C6C6",
+      "#2E2A2D",
+      "#C2442A"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animal_papillon",
+   "nom": "Papillon",
+   "famille": "Insecte",
+   "lieux": [
+    "insectes",
+    "foret"
+   ],
+   "pose": "sol",
+   "type": "animal",
+   "dimensions": [
+    8.6,
+    5.3,
+    1.9
+   ],
+   "boite": [
+    [
+     -4.3,
+     -2.55,
+     0.01
+    ],
+    [
+     4.3,
+     2.72,
+     1.92
+    ]
+   ],
+   "triangles": 9416,
+   "fbx": "fbx/SK_animal_papillon.fbx",
+   "fbx_anime": "fbx/SK_animal_papillon.fbx",
+   "glb": "glb/animal_papillon.glb",
+   "lods": 3,
+   "fbx_lods": [
+    "fbx/lods/SK_animal_papillon_LOD1.fbx",
+    "fbx/lods/SK_animal_papillon_LOD2.fbx"
+   ],
+   "triangles_lods": [
+    9416,
+    5335,
+    2296
+   ],
+   "squelette": "papillon",
+   "squelette_de": "SK_animal_papillon",
+   "os": 17,
+   "animations": [
+    {
+     "nom": "Repos",
+     "fbx": "fbx/A_animal_papillon_Repos.fbx",
+     "duree": 6.0,
+     "images": 181,
+     "boucle": true,
+     "vitesse_cm_s": 0.0
+    },
+    {
+     "nom": "Vol",
+     "fbx": "fbx/A_animal_papillon_Vol.fbx",
+     "duree": 0.3,
+     "images": 10,
+     "boucle": true,
+     "vitesse_cm_s": 150.0
+    },
+    {
+     "nom": "Plane",
+     "fbx": "fbx/A_animal_papillon_Plane.fbx",
+     "duree": 2.0,
+     "images": 61,
+     "boucle": true,
+     "vitesse_cm_s": 120.0
+    }
+   ],
+   "matieres": {
+    "Corps": {
+     "couleur": "textures/T_animal_papillon_monarque.png",
+     "normale": "textures/T_animal_papillon_N.png",
+     "orm": "textures/T_animal_papillon_ORM.png"
+    },
+    "Yeux": {
+     "couleur": "textures/T_animal_papillon_oeil_monarque.png",
+     "rugosite": 0.06
+    },
+    "Ailes": {
+     "couleur": "textures/T_animal_papillon_plumes_monarque.png",
+     "deux_faces": true
+    }
+   },
+   "variantes": [
+    {
+     "id": "monarque",
+     "nom": "Monarque",
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_papillon_monarque.png",
+       "normale": "textures/T_animal_papillon_N.png",
+       "orm": "textures/T_animal_papillon_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_papillon_oeil_monarque.png",
+       "rugosite": 0.06
+      },
+      "Ailes": {
+       "couleur": "textures/T_animal_papillon_plumes_monarque.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_papillon_monarque.webp",
+     "couleurs": [
+      "#E8AF8C",
+      "#6F5E54",
+      "#A58675"
+     ]
+    },
+    {
+     "id": "morpho",
+     "nom": "Morpho bleu",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_papillon_morpho.webp",
+      "Yeux": "textures_web/T_animal_papillon_oeil_morpho.webp",
+      "Ailes": "textures_web/T_animal_papillon_plumes_morpho.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_papillon_morpho.png",
+       "normale": "textures/T_animal_papillon_N.png",
+       "orm": "textures/T_animal_papillon_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_papillon_oeil_morpho.png",
+       "rugosite": 0.06
+      },
+      "Ailes": {
+       "couleur": "textures/T_animal_papillon_plumes_morpho.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_papillon_morpho.webp",
+     "couleurs": [
+      "#9DC3E8",
+      "#7AA4D7",
+      "#444A53"
+     ]
+    },
+    {
+     "id": "paon",
+     "nom": "Paon-du-jour",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_papillon_paon.webp",
+      "Yeux": "textures_web/T_animal_papillon_oeil_paon.webp",
+      "Ailes": "textures_web/T_animal_papillon_plumes_paon.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_papillon_paon.png",
+       "normale": "textures/T_animal_papillon_N.png",
+       "orm": "textures/T_animal_papillon_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_papillon_oeil_paon.png",
+       "rugosite": 0.06
+      },
+      "Ailes": {
+       "couleur": "textures/T_animal_papillon_plumes_paon.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_papillon_paon.webp",
+     "couleurs": [
+      "#C96655",
+      "#5E4843",
+      "#8A7976"
+     ]
+    },
+    {
+     "id": "pieride",
+     "nom": "Piéride",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_papillon_pieride.webp",
+      "Yeux": "textures_web/T_animal_papillon_oeil_pieride.webp",
+      "Ailes": "textures_web/T_animal_papillon_plumes_pieride.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_papillon_pieride.png",
+       "normale": "textures/T_animal_papillon_N.png",
+       "orm": "textures/T_animal_papillon_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_papillon_oeil_pieride.png",
+       "rugosite": 0.06
+      },
+      "Ailes": {
+       "couleur": "textures/T_animal_papillon_plumes_pieride.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_papillon_pieride.webp",
+     "couleurs": [
+      "#E3E3E0",
+      "#A4A4A3",
+      "#6A6969"
+     ]
+    },
+    {
+     "id": "citron",
+     "nom": "Citron",
+     "textures_web": {
+      "Corps": "textures_web/T_animal_papillon_citron.webp",
+      "Yeux": "textures_web/T_animal_papillon_oeil_citron.webp",
+      "Ailes": "textures_web/T_animal_papillon_plumes_citron.webp"
+     },
+     "matieres": {
+      "Corps": {
+       "couleur": "textures/T_animal_papillon_citron.png",
+       "normale": "textures/T_animal_papillon_N.png",
+       "orm": "textures/T_animal_papillon_ORM.png"
+      },
+      "Yeux": {
+       "couleur": "textures/T_animal_papillon_oeil_citron.png",
+       "rugosite": 0.06
+      },
+      "Ailes": {
+       "couleur": "textures/T_animal_papillon_plumes_citron.png",
+       "deux_faces": true
+      }
+     },
+     "vignette": "vignettes/animal_papillon_citron.webp",
+     "couleurs": [
+      "#E8DFB0",
+      "#E2D8A3",
+      "#CFBD8D"
+     ]
+    }
+   ]
+  }
+ ]
+}
