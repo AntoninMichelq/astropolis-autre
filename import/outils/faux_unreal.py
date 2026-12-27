@@ -66,7 +66,7 @@ def impl(c):
         a=meth(c._n,m);assert a is not None,f'{c._n}.{m} absent du stub'
         mien=list(inspect.signature(g).parameters);assert mien==a[:len(mien)],(c._n,m,mien,a)
     IMPL[c._n]=c;return c
-D={};LOG=[];AUD={};PANNES={};POSES=[];ANIM={}
+D={};LOG=[];AUD={};PANNES={};POSES=[];ANIM={};INST=[]
 def panne(k,n):return n in PANNES.get(k,())
 @impl
 class Vector(Obj):
@@ -74,7 +74,7 @@ class Vector(Obj):
     def to_tuple(self):return(self.x,self.y,self.z)
 @impl
 class LinearColor(Obj):
-    def __init__(s,r=0,g=0,b=0,a=0):s.c=(r,g,b,a);assert all(0<=v<=1 for v in s.c)
+    def __init__(s,r=0,g=0,b=0,a=0):s.c=(r,g,b,a);assert all(-1<=v<=1 for v in s.c)
 class Mesh(Obj):pass
 @impl
 class SkeletalMesh(Mesh):
@@ -95,7 +95,7 @@ class EditorAssetLibrary(Obj):
     @classmethod
     def does_asset_exist(cls,asset_path):return asset_path in D
     @classmethod
-    def load_asset(cls,asset_path):return D.get(asset_path.split('.')[0])
+    def load_asset(cls,asset_path):return mod('Texture2D')() if asset_path=='/Engine/EngineMaterials/DefaultNormal' else D.get(asset_path.split('.')[0])
     @classmethod
     def save_loaded_asset(cls,asset_to_save,only_if_is_dirty=True):assert asset_to_save is not None;return True
     @classmethod
@@ -144,14 +144,14 @@ class AssetTools(Obj):
         o=asset_class();D[package_path+'/'+asset_name]=o;return o
     def import_asset_tasks(self,import_tasks):
         for t in import_tasks:
-            p=t._p;n=os.path.basename(p['filename'])[:-4];assert p['automated']
-            if p['filename'].endswith('.png'):D[p['destination_path']+'/'+n]=mod('Texture2D')();continue
+            p=t._p;n=os.path.splitext(os.path.basename(p['filename']))[0];assert p['automated']
+            if p['filename'].endswith(('.png','.jpg')):D[p['destination_path']+'/'+n]=mod('Texture2D')();continue
             if panne('refus',n):t._p['imported_object_paths']=[];continue
             if n in ANIM:
                 o=AnimSequence();o.d=ANIM[n]*(2 if panne('duree',n) else 1);o._p['skeleton']=squel(p);assert squel(p);d=p['destination_path']+'/'+('autre' if panne('nom',n) else n);D[d]=o;t._p['imported_object_paths']=[d+'.x'];continue
-            a=AUD[n+'.fbx'];ma=[m for m in a['mail'] if m['nom'][:4]!='UCX_'];ue=lambda q:(q[0],-q[1],q[2])
+            a=AUD[n+'.fbx'];ma=[m for m in a['mail'] if m['nom'][:4]!='UCX_'];mt=sorted({x for m in ma for x in m['mats_utilises']});niv=len(ma);ma=[m for m in ma if m['nom'].endswith('_LOD0')] or ma;ue=lambda q:(q[0],-q[1],q[2])
             lo=[min(m['min'][i] for m in ma) for i in range(3)];hi=[max(m['max'][i] for m in ma) for i in range(3)];c=ue([(x+y)/2 for x,y in zip(lo,hi)]);h=[(y-x)/2 for x,y in zip(lo,hi)]
-            k=100 if panne('echelle',n) else 1;c=[k*x for x in c];h=[k*x for x in h];mt=sorted({x for m in ma for x in m['mats_utilises']})
+            k=100 if panne('echelle',n) else 1;c=[k*x for x in c];h=[k*x for x in h]
             if a['os']:
                 o=SkeletalMesh();c=(c[0],c[1],c[2]+.45*h[2]);h=(2*h[0],2*h[1],1.55*h[2]);o._p['materials']=slots(mt,'SkeletalMaterial');o.cles=[] if panne('cles',n) else [q[0] for m in ma for q in m.get('cles',[])]
                 import numpy as np;from scipy.spatial.transform import Rotation as Ro;W={}
@@ -166,7 +166,7 @@ class AssetTools(Obj):
                 op=p['options'];s=(op._p.get('skeleton') if op._n=='FbxImportUI' else op.pi[0]._p['common_skeletal_meshes_and_animations_properties']._p.get('skeleton')) if op else None
                 sk=s or mod('Skeleton')();o._p['skeleton']=sk
             else:
-                o=StaticMesh();o._p['static_materials']=slots(mt,'StaticMaterial');o.so=[];o.uc=len(a['mail'])-len(ma)
+                o=StaticMesh();o._p['static_materials']=slots(mt,'StaticMaterial');o.so=[];o.uc=sum(m['nom'][:4]=='UCX_' for m in a['mail']);o.niv=niv
                 if not panne('prises',n):
                     for q in a['nuls']:z=mod('StaticMeshSocket')();z._p.update(socket_name=q[0][7:],relative_location=Vector(*ue(q[2])));o.so.append(z)
             o.b=types.SimpleNamespace(origin=Vector(*c),box_extent=Vector(*h));o.nom=n;d=p['destination_path']+'/'+('autre' if panne('nom',n) else n);D[d]=o;t._p['imported_object_paths']=[d+'.x']
@@ -182,9 +182,14 @@ class InterchangePipelineStackOverride(Obj):
 class StaticMeshEditorSubsystem(Obj):
     def get_convex_collision_count(self,static_mesh):return static_mesh.uc
     def get_simple_collision_count(self,static_mesh):return 0
+    def get_lod_count(self,static_mesh):return static_mesh.niv
+    def set_lod_screen_sizes(self,static_mesh,screen_sizes):assert len(screen_sizes)==static_mesh.niv;return True
     def has_vertex_colors(self,static_mesh):return True
+    def set_lods(self,static_mesh,reduction_options):return len(reduction_options._p['reduction_settings'])
 @impl
 class SkeletalMeshEditorSubsystem(Obj):
+    @classmethod
+    def import_lod(cls,base_mesh,lod_index,source_filename):assert os.path.exists(source_filename);return lod_index
     @classmethod
     def regenerate_lod(cls,skeletal_mesh,new_lod_count=0):return True
 @impl
@@ -193,7 +198,7 @@ class EditorActorSubsystem(Obj):
     def spawn_actor_from_class(self,actor_class,location):a=Actor();a.m=None;return a
 @impl
 class Rotator(Obj):
-    def __init__(s,roll=0,pitch=0,yaw=0):s.yaw=yaw
+    def __init__(s,roll=0,pitch=0,yaw=0):s.yaw=yaw;s.pitch=pitch
 @impl
 class PointLightComponent(Obj):
     def set_mobility(self,new_mobility):pass
@@ -214,6 +219,25 @@ class LevelEditorSubsystem(Obj):
 class EditorLoadingAndSavingUtils(Obj):
     @classmethod
     def get_dirty_map_packages(cls):return []
+@impl
+class Transform(Obj):
+    def __init__(s,location=None,rotation=None,scale=None):s.t=(location,rotation)
+@impl
+class HierarchicalInstancedStaticMeshComponent(Obj):
+    def set_mobility(self,new_mobility):pass
+    def set_static_mesh(self,new_mesh):assert new_mesh;self.m=new_mesh;self.n=0;return True
+    def set_material_by_name(self,material_slot_name,material):MeshComponent.set_material_by_name(self,material_slot_name,material)
+    def add_instances(self,instance_transforms,should_return_indices,world_space=False,update_navigation=True):self.n+=len(instance_transforms);INST.extend((self.m,x.t) for x in instance_transforms);return []
+    def get_instance_count(self):return self.n
+@impl
+class SubobjectDataSubsystem(Obj):
+    def k2_gather_subobject_data_for_instance(self,context):return ['racine']
+    def add_new_subobject(self,params):assert params._p['parent_handle']=='racine';return params._p['new_class'](),''
+    def k2_find_subobject_data_from_handle(self,handle):return handle
+@impl
+class SubobjectDataBlueprintFunctionLibrary(Obj):
+    @classmethod
+    def get_associated_object(cls,data):return data
 @impl
 class Actor(Obj):
     def set_actor_label(self,new_actor_label):assert new_actor_label
@@ -244,5 +268,5 @@ class Paths(Obj):
     @classmethod
     def convert_relative_path_to_full(cls,path):return path
 def fonction(n):assert 'def '+n in API,n
-for n,f in dict(log=lambda a:print('LOG',a),log_warning=lambda a:print('WARN',a),log_error=lambda a:print('ERR',a),new_object=lambda type,outer=None:type(),get_editor_subsystem=lambda s:s()).items():fonction(n);setattr(U,n,f)
+for n,f in dict(log=lambda a:print('LOG',a),log_warning=lambda a:print('WARN',a),log_error=lambda a:print('ERR',a),new_object=lambda type,outer=None:type(),get_editor_subsystem=lambda s:s(),get_engine_subsystem=lambda s:s()).items():fonction(n);setattr(U,n,f)
 sys.modules['unreal']=U

@@ -2,7 +2,7 @@
 
 ## Télécharger les fichiers
 
-Télécharger [toute la branche `unreal` en ZIP](https://github.com/AntoninMichelq/astropolis-autre/archive/refs/heads/unreal.zip) et la décompresser dans un dossier au chemin court, par exemple `C:/astropolis`. Prévoir 10 Go libres pour le ZIP et les fichiers, plus la place du projet Unreal.
+Télécharger [toute la branche `unreal` en ZIP](https://github.com/AntoninMichelq/astropolis-autre/archive/refs/heads/unreal.zip) et la décompresser dans un dossier au chemin court, par exemple `C:/astropolis`. Prévoir 13 Go libres pour le ZIP et les fichiers, plus la place du projet Unreal.
 
 Avec Git, les mises à jour suivantes sont plus légères : `git clone --depth 1 --branch unreal https://github.com/AntoninMichelq/astropolis-autre.git C:/astropolis`, puis `git pull` à chaque nouveau lot.
 
@@ -16,15 +16,11 @@ Le ZIP crée un dossier `astropolis-autre-unreal` : adapter les chemins des comm
 
    `py "C:/astropolis/import/importer_astropolis.py" essai "C:/astropolis"`
 
-   44 assets, pris dans chaque sorte, s'importent, sont contrôlés et se posent en ligne dans le niveau.
-4. Si l'essai donne « 0 avec défaut » et que l'aspect te va, lancer la même commande avec `stable` à la place de `essai` : habits, persos, meubles, extérieur, portes, livres et coloris s'importent à la suite. Pour aller par étapes, lancer plutôt une sorte à la fois : `habits`, `persos`, `meubles`, `exterieur`, `portes`, `livres`, puis `coloris`.
+   57 assets, pris dans chaque sorte, s'importent, sont contrôlés et se posent en ligne dans le niveau.
+4. Si l'essai donne « 0 avec défaut » et que l'aspect te va, enregistrer le niveau (Ctrl + S), puis lancer la même commande avec `stable` à la place de `essai` : tout s'importe à la suite. Pour aller par étapes, lancer plutôt une sorte à la fois, dans cet ordre : `habits`, `persos`, `meubles`, `exterieur`, `portes`, `livres`, `produits`, `aliments`, `animaux`, `vegetation`, `interieurs`, puis `coloris`.
 5. S'il y a des défauts, envoyer le fichier `Saved/Astropolis/bilan_essai.json` du projet. Pour comparer avec l'ancien importeur, supprimer le dossier Astropolis du Content Browser et ajouter `ancien` à la fin de la commande.
 
 On peut arrêter et relancer : ce qui est déjà importé est sauté, et ce dont le FBX a changé est réimporté. Ajouter `lod` à la fin crée des versions allégées des habits et des persos pour la distance.
-
-## Pas encore dans `stable`
-
-Les intérieurs sont en train d'être refaits et les produits des magasins arrivent. Ils s'ajouteront ensuite, sans réimporter le reste : télécharger la nouvelle version, puis lancer la commande indiquée ici. `interieurs` fonctionne déjà avec la laverie, mais il vaut mieux attendre la nouvelle version. Pour refaire une pièce, supprimer d'abord son niveau `L_...`.
 
 ## Ce que le script règle
 
@@ -33,7 +29,7 @@ Les intérieurs sont en train d'être refaits et les produits des magasins arriv
 - Les textures des deux persos, que les FBX ne contiennent pas.
 - Les points d'accroche des meubles et des objets de rue, recréés si l'import les oublie.
 - Les 680 hauts que le pantalon traversait sous une veste : leurs FBX sont corrigés sur place, dans ton dossier, avant l'import.
-- Les pièces meublées : un niveau par pièce dans `/Game/Astropolis/Interieurs`, avec un acteur par meuble, à déplacer librement. Un niveau qui existe déjà n'est jamais refait. La force des lumières est une estimation à ajuster. Enregistrer le niveau ouvert avant de lancer `interieurs`.
+- Les pièces meublées : un niveau par pièce dans `/Game/Astropolis/Interieurs`, avec un acteur par meuble, à déplacer librement. Les livres et les articles en rayon sont des instances regroupées dans l'acteur « Articles en rayon », pour rester légers : pour en prendre un, le jeu retire l'instance et crée l'objet à sa place. Un niveau qui existe déjà n'est jamais refait : pour refaire une pièce, supprimer d'abord son niveau `L_...`. La force des lumières est une estimation à ajuster. Enregistrer le niveau ouvert avant de lancer `interieurs`.
 
 ## Données pour le jeu
 
@@ -43,6 +39,11 @@ L'axe des rotations suit la formule de FQuat (axe, angle).
 ## Portes
 
 Chaque porte existe en version fixe (`SM_`, avec collisions) et en version animée (`SK_`, avec les animations `Ouvrir` et `Fermer`). Les niveaux des pièces utilisent la version animée, qui n'a pas de collision : les blocs à placer sont dans `portes/catalogue.json`, champ `collisions`. Le déclenchement et l'interface d'ouverture restent à brancher dans le jeu.
+
+## Végétation et animaux
+
+Pour peindre une forêt, glisser les arbres et les fleurs dans le mode Foliage. Le vent coûte cher de loin : régler « World Position Offset Disable Distance » sur chaque type de feuillage.
+Les animaux ont chacun leurs animations, à brancher dans le jeu ; `vitesse_cm_s` dans `donnees_unreal.json` donne la vitesse d'avance qui évite le glissement des pattes.
 
 ## Livres
 

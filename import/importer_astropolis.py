@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Astropolis : importe les habits, les meubles, les objets d'extérieur, les portes, les livres et les persos dans Unreal Engine 5.9, puis contrôle chaque asset.
+"""Astropolis : importe les habits, les meubles, les objets d'extérieur, les portes, les livres, les produits, les aliments, les animaux, la végétation et les persos dans Unreal Engine 5.9, puis contrôle chaque asset.
 
 Dans Unreal, barre de commande en bas (mode « Cmd ») :
     py "C:/chemin/unreal/importer_astropolis.py" essai "C:/chemin/des/fbx"
 
 Commandes :
-    essai      44 assets pris dans chaque sorte, posés en ligne dans le niveau ouvert. À lancer en premier.
-    stable     tout ce qui est terminé, à la suite : habits, persos, meubles, exterieur, portes, livres, coloris
+    essai      57 assets pris dans chaque sorte, posés en ligne dans le niveau ouvert. À lancer en premier.
+    stable     tout, à la suite, des habits aux pièces meublées. Enregistrer d'abord le niveau ouvert.
 
 Ou une sorte à la fois, dans cet ordre :
     habits     les deux corps et tous les habits
@@ -14,9 +14,13 @@ Ou une sorte à la fois, dans cet ordre :
     exterieur  tous les objets de rue
     portes     les portes et leurs animations
     livres     les livres, leurs animations et leurs pages
+    produits   les articles des magasins, avec toutes leurs étiquettes
+    aliments   la nourriture et les boissons
+    animaux    les animaux, leurs robes et leurs animations
+    vegetation arbres, buissons, fleurs, champignons et rochers
     interieurs les pièces meublées, une par niveau (importe aussi les meubles qui leur manquent)
     persos     les deux persos complets, avec leurs textures
-    coloris    les matières de tous les autres coloris
+    coloris    les matières de tous les autres coloris des assets déjà importés
     verifier   recontrôle ce qui est déjà importé, sans rien importer
 
 Options après le dossier des FBX :
@@ -37,8 +41,8 @@ import unreal
 RACINE = "/Game/Astropolis"
 MATIERES = RACINE + "/Matieres"
 ICI = os.path.dirname(os.path.abspath(__file__))
-STABLE = ("habits", "persos", "meubles", "exterieur", "portes", "livres", "coloris")
-COMMANDES = ("essai", "stable", "habits", "meubles", "exterieur", "portes", "livres", "interieurs", "persos", "coloris", "verifier")
+STABLE = ("habits", "persos", "meubles", "exterieur", "portes", "livres", "produits", "aliments", "animaux", "vegetation", "interieurs", "coloris")
+COMMANDES = ("essai", "stable", "habits", "meubles", "exterieur", "portes", "livres", "produits", "aliments", "animaux", "vegetation", "interieurs", "persos", "coloris", "verifier")
 TRACE = "AstropolisFbx"  # empreinte du FBX, gardée sur l'asset pour voir s'il a changé
 CVAR = "Interchange.FeatureFlags.Import.FBX"
 ECART = 0.5  # cm, écart accepté sur les tailles et les positions
@@ -64,14 +68,22 @@ def regler(objet, valeur, *noms):
 
 # ---------------------------------------------------------------- matières
 
-def matiere_mere(nom):
-    """Couleur x ombrage des sommets, avec rugosité, métal, lumière et opacité réglables. Une variante a une texture."""
-    transparente = nom == "M_Astro_Verre"
+def matiere_mere(nom, orm=None):
+    """Couleur x ombrage des sommets, avec rugosité, métal, lumière et opacité réglables. Une variante a une texture.
+
+    M_Astro_Produit : texture x ombrage des sommets, relief et ORM (occlusion, rugosité, métal). « orm » est une première texture ORM,
+    car Unreal refuse une matière dont la texture de départ n'a pas le bon type.
+    """
+    transparente = nom.startswith("M_Astro_Verre")
     chemin = MATIERES + "/" + nom
     if lib.does_asset_exist(chemin):
         return lib.load_asset(chemin)
     m = unreal.AssetToolsHelpers.get_asset_tools().create_asset(nom, MATIERES, unreal.Material, unreal.MaterialFactoryNew())
     regler(m, True, "two_sided")
+    if nom.startswith("M_Astro_Vegetal"):
+        return finir_mere(m, nom, brancher_vegetal(m, nom, orm))
+    if nom in ("M_Astro_Produit", "M_Astro_Interieur"):
+        return finir_mere(m, nom, (brancher_produit if nom == "M_Astro_Produit" else brancher_interieur)(m, orm))
     if transparente:
         regler(m, unreal.BlendMode.BLEND_TRANSLUCENT, "blend_mode")
         regler(m, unreal.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING, "translucency_lighting_mode")
@@ -112,7 +124,180 @@ def matiere_mere(nom):
         mel.connect_material_property(lueur, "", P.MP_EMISSIVE_COLOR),
     ]
     if transparente:
-        ok.append(mel.connect_material_property(scalaire("Opacite", 0.3, 380), "", P.MP_OPACITY))
+        opacite = scalaire("Opacite", 0.3, 380)
+        if nom == "M_Astro_Verre_Reflet":  # boissons et bocaux : les bords, vus de biais, sont plus opaques et plus brillants
+            bord = noeud(unreal.MaterialExpressionLinearInterpolate, -220, 420)
+            ok += [mel.connect_material_expressions(opacite, "", bord, "A"),
+                   mel.connect_material_expressions(scalaire("OpaciteBord", 0.75, 460), "", bord, "B"),
+                   mel.connect_material_expressions(noeud(unreal.MaterialExpressionFresnel, -700, 540, exponent=4.0, base_reflect_fraction=0.02), "", bord, "Alpha")]
+            opacite = bord
+        ok.append(mel.connect_material_property(opacite, "", P.MP_OPACITY))
+    return finir_mere(m, nom, ok)
+
+
+def parametre_texture(m, nom, y, sorte, depart=None):
+    n = mel.create_material_expression(m, unreal.MaterialExpressionTextureSampleParameter2D, -700, y)
+    regler(n, nom, "parameter_name")
+    if depart:
+        regler(n, depart, "texture")
+    regler(n, sorte, "sampler_type")
+    return n
+
+
+def brancher_interieur(m, orm):
+    """Couleur x gain x texture neutre x ombrage des sommets ; rugosité décalée par le vert de l'ORM."""
+    T, P, ok = unreal.MaterialSamplerType, unreal.MaterialProperty, []
+
+    def scalaire(nom, valeur, y):
+        n = mel.create_material_expression(m, unreal.MaterialExpressionScalarParameter, -700, y)
+        regler(n, nom, "parameter_name")
+        regler(n, valeur, "default_value")
+        return n
+
+    def calcul(classe, a, sortie_a, b, sortie_b, x, y):
+        n = mel.create_material_expression(m, classe, x, y)
+        ok.append(mel.connect_material_expressions(a, sortie_a, n, "A"))
+        ok.append(mel.connect_material_expressions(b, sortie_b, n, "B"))
+        return n
+
+    fois, plus = unreal.MaterialExpressionMultiply, unreal.MaterialExpressionAdd
+    couleur = mel.create_material_expression(m, unreal.MaterialExpressionVectorParameter, -700, -600)
+    regler(couleur, "Couleur", "parameter_name")
+    regler(couleur, unreal.LinearColor(1, 1, 1, 1), "default_value")
+    ombre = mel.create_material_expression(m, unreal.MaterialExpressionLinearInterpolate, -450, -150)
+    regler(ombre, 1.0, "const_b")
+    sommets = mel.create_material_expression(m, unreal.MaterialExpressionVertexColor, -700, -100)
+    ok += [mel.connect_material_expressions(scalaire("OmbreMin", 0.45, 60), "", ombre, "A"),
+           mel.connect_material_expressions(sommets, "R", ombre, "Alpha")]
+    image = parametre_texture(m, "Texture", -350, T.SAMPLERTYPE_COLOR)
+    canaux = parametre_texture(m, "Orm", 250, T.SAMPLERTYPE_MASKS, orm)
+    relief = parametre_texture(m, "Normale", 500, T.SAMPLERTYPE_NORMAL, lib.load_asset("/Engine/EngineMaterials/DefaultNormal"))
+    base = calcul(fois, calcul(fois, couleur, "", image, "RGB", -450, -500), "", scalaire("Gain", 2.0, 0), "", -300, -500)
+    base = calcul(fois, base, "", ombre, "", -150, -400)
+    # le décalage est rangé dans le paramètre : Rugosite = rugosité voulue - 0,5
+    brillance = calcul(plus, scalaire("Rugosite", 0.0, 150), "", canaux, "G", -300, 200)
+    lueur = calcul(fois, base, "", scalaire("Lumiere", 0.0, 400), "", 0, 350)
+    return ok + [mel.connect_material_property(base, "", P.MP_BASE_COLOR),
+                 mel.connect_material_property(brillance, "", P.MP_ROUGHNESS),
+                 mel.connect_material_property(scalaire("Metal", 0.0, 330), "", P.MP_METALLIC),
+                 mel.connect_material_property(lueur, "", P.MP_EMISSIVE_COLOR),
+                 mel.connect_material_property(relief, "RGB", P.MP_NORMAL)]
+
+
+def brancher_produit(m, orm):
+    T, P = unreal.MaterialSamplerType, unreal.MaterialProperty
+    couleur = mel.create_material_expression(m, unreal.MaterialExpressionVectorParameter, -700, -600)
+    regler(couleur, "Couleur", "parameter_name")
+    regler(couleur, unreal.LinearColor(1, 1, 1, 1), "default_value")
+    teinte = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -350, -450)
+    ombre = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -150, -450)
+    sommets = mel.create_material_expression(m, unreal.MaterialExpressionVertexColor, -350, -250)  # blanc si le maillage n'en a pas
+    canaux = parametre_texture(m, "Orm", 0, T.SAMPLERTYPE_MASKS, orm)
+    relief = parametre_texture(m, "Normale", 300, T.SAMPLERTYPE_NORMAL, lib.load_asset("/Engine/EngineMaterials/DefaultNormal"))
+    return [
+        mel.connect_material_expressions(parametre_texture(m, "Texture", -300, T.SAMPLERTYPE_COLOR), "RGB", teinte, "A"),
+        mel.connect_material_expressions(couleur, "", teinte, "B"),
+        mel.connect_material_expressions(teinte, "", ombre, "A"),
+        mel.connect_material_expressions(sommets, "", ombre, "B"),
+        mel.connect_material_property(ombre, "", P.MP_BASE_COLOR),
+        mel.connect_material_property(canaux, "R", P.MP_AMBIENT_OCCLUSION),
+        mel.connect_material_property(canaux, "G", P.MP_ROUGHNESS),
+        mel.connect_material_property(canaux, "B", P.MP_METALLIC),
+        mel.connect_material_property(relief, "RGB", P.MP_NORMAL),
+    ]
+
+
+def brancher_vegetal(m, nom, orm):
+    """Écorces, feuillages et mousses, avec le vent.
+
+    M_Astro_Vegetal : opaque, avec ORM. M_Astro_Vegetal_Feuille : masquée, lumière à travers la feuille.
+    M_Astro_Vegetal_Coque : mousse et neige, l'alpha des sommets adoucit le bord.
+    Couleurs de sommets : R ombrage, G décalage du vent, B souplesse (0 au pied, 1 au bout), A bord des mousses.
+    """
+    T, P, ok = unreal.MaterialSamplerType, unreal.MaterialProperty, []
+    feuille, masquee = nom.endswith("_Feuille"), nom != "M_Astro_Vegetal"
+    if masquee:
+        regler(m, unreal.BlendMode.BLEND_MASKED, "blend_mode")
+        regler(m, 0.4, "opacity_mask_clip_value")
+    if feuille:
+        regler(m, unreal.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE, "shading_model")
+    regler(m, masquee, "two_sided")
+
+    def noeud(classe, x, y, **reglages):
+        n = mel.create_material_expression(m, getattr(unreal, "MaterialExpression" + classe), x, y)
+        for k, v in reglages.items():
+            regler(n, v, k)
+        return n
+
+    def scalaire(nom_, valeur, y):
+        return noeud("ScalarParameter", -1300, y, parameter_name=nom_, default_value=valeur)
+
+    def relier(a, sortie, b, entree):
+        ok.append(mel.connect_material_expressions(a, sortie, b, entree))
+
+    def calcul(classe, a, sortie_a, b, sortie_b, x, y):
+        """b : un nœud, ou un nombre pour une constante"""
+        n = noeud(classe, x, y)
+        relier(a, sortie_a, n, "A")
+        if isinstance(b, (int, float)):
+            regler(n, float(b), "const_b")
+        else:
+            relier(b, sortie_b, n, "B")
+        return n
+
+    def sortie(n, s, propriete):
+        ok.append(mel.connect_material_property(n, s, propriete))
+
+    couleur = noeud("VectorParameter", -1300, -800, parameter_name="Couleur", default_value=unreal.LinearColor(1, 1, 1, 1))
+    image = parametre_texture(m, "Texture", -550, T.SAMPLERTYPE_COLOR)
+    relief = parametre_texture(m, "Normale", 500, T.SAMPLERTYPE_NORMAL, lib.load_asset("/Engine/EngineMaterials/DefaultNormal"))
+    sommets = noeud("VertexColor", -1300, -250)
+
+    # couleur : texture x coloris x ombrage x petit écart d'une instance à l'autre
+    ombre = noeud("LinearInterpolate", -900, -300, const_b=1.0)
+    relier(scalaire("OmbreMin", 0.25, -120), "", ombre, "A")
+    relier(sommets, "R", ombre, "Alpha")
+    hasard = calcul("Subtract", noeud("PerInstanceRandom", -1300, -1000), "", 0.5, "", -1100, -1000)
+    ecart = calcul("Add", calcul("Multiply", hasard, "", scalaire("Variation", 0.25, -900), "", -950, -1000), "", 1.0, "", -800, -1000)
+    base = calcul("Multiply", image, "RGB", couleur, "", -600, -600)
+    base = calcul("Multiply", base, "", ombre, "", -450, -500)
+    base = calcul("Multiply", base, "", ecart, "", -300, -500)
+    sortie(base, "", P.MP_BASE_COLOR)
+    sortie(relief, "RGB", P.MP_NORMAL)
+    sortie(calcul("Multiply", base, "", scalaire("Lumiere", 0.0, 60), "", -150, 60), "", P.MP_EMISSIVE_COLOR)
+    if masquee:
+        sortie(scalaire("Rugosite", 0.7, 140), "", P.MP_ROUGHNESS)
+        sortie(sommets, "R", P.MP_AMBIENT_OCCLUSION)
+        sortie(calcul("Multiply", image, "A", sommets, "A", -600, 250), "", P.MP_OPACITY_MASK)
+    else:
+        canaux = parametre_texture(m, "Orm", 250, T.SAMPLERTYPE_MASKS, orm)
+        # comme M_Astro_Interieur : Rugosite = rugosité voulue - 0,5
+        sortie(calcul("Add", canaux, "G", scalaire("Rugosite", 0.0, 140), "", -300, 200), "", P.MP_ROUGHNESS)
+        sortie(calcul("Multiply", canaux, "R", sommets, "R", -300, 330), "", P.MP_AMBIENT_OCCLUSION)
+    if feuille:
+        sortie(calcul("Multiply", base, "", scalaire("Translucide", 0.4, 220), "", -150, 200), "", P.MP_SUBSURFACE_COLOR)
+
+    # vent : une houle lente qui traverse la forêt et un frisson rapide, tous deux nuls au pied de la plante
+    lieu = noeud("WorldPosition", -1300, 800)
+    if hasattr(unreal, "WorldPositionIncludedOffsets"):
+        regler(lieu, unreal.WorldPositionIncludedOffsets.WPT_EXCLUDE_ALL_SHADER_OFFSETS, "world_position_shader_offset")
+    onde = calcul("DotProduct", lieu, "", noeud("Constant3Vector", -1300, 900, constant=unreal.LinearColor(0.0025, 0.0016, 0, 0)), "", -1100, 800)
+    temps = calcul("Multiply", noeud("Time", -1300, 1000), "", scalaire("VentVitesse", 1.0, 1080), "", -1100, 1000)
+    phase = calcul("Add", onde, "", calcul("Multiply", sommets, "G", 6.283, "", -1100, 1150), "", -950, 900)
+
+    def vague(vitesse, frequence, direction, y):
+        t = calcul("Multiply", temps, "", vitesse, "", -900, y)
+        s = noeud("Sine", -600, y, period=6.283185)
+        relier(calcul("Add", t, "", calcul("Multiply", phase, "", frequence, "", -900, y + 90), "", -750, y), "", s, "")
+        return calcul("Multiply", noeud("Constant3Vector", -600, y + 90, constant=unreal.LinearColor(*direction, 0)), "", s, "", -450, y)
+
+    houle = calcul("Add", vague(1.3, 1.0, (1.0, 0.55, -0.12), 850), "", vague(4.3, 3.0, (0.12, -0.18, 0.2), 1100), "", -300, 950)
+    force = calcul("Multiply", sommets, "B", scalaire("Vent", 0.0, 1250), "", -450, 1300)
+    sortie(calcul("Multiply", houle, "", force, "", -150, 1000), "", P.MP_WORLD_POSITION_OFFSET)
+    return ok
+
+
+def finir_mere(m, nom, ok):
     if not all(ok):
         unreal.log_error("Astropolis : %s, %d liaison(s) refusée(s) dans la matière" % (nom, ok.count(False)))
     U = unreal.MaterialUsage
@@ -125,18 +310,36 @@ def matiere_mere(nom):
     return m
 
 
-_meres, _instances, _fichiers = {}, {}, {}
+_meres, _instances, _fichiers, _textures = {}, {}, {}, {}
 
 
-def importer_texture(nom, dossier):
-    if not lib.does_asset_exist(dossier + "/" + nom):
+def importer_texture(nom, dossier, sorte=None):
+    """« sorte » : orm ou normale, des données et non des couleurs. Une image qui a changé est réimporté."""
+    chemin = dossier + "/" + nom
+    if chemin in _textures:
+        return _textures[chemin]
+    trace = empreinte(_fichiers[nom]) if nom in _fichiers else ""
+    existe = lib.does_asset_exist(chemin)
+    if not existe or trace and lib.get_metadata_tag(lib.load_asset(chemin), TRACE) != trace:
         if nom not in _fichiers:
-            raise RuntimeError("texture %s.png introuvable" % nom)
+            raise RuntimeError("texture %s introuvable" % nom)
         t = unreal.AssetImportTask()
-        for champ, v in (("filename", _fichiers[nom]), ("destination_path", dossier), ("automated", True), ("save", True)):
+        for champ, v in (("filename", _fichiers[nom]), ("destination_path", dossier), ("automated", True),
+                         ("replace_existing", existe), ("save", False)):
             regler(t, v, champ)
         unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t])
-    return lib.load_asset(dossier + "/" + nom)
+        image = lib.load_asset(chemin)
+        if image is None:
+            raise RuntimeError("texture %s refusée" % nom)
+        if sorte:
+            C = unreal.TextureCompressionSettings
+            regler(image, C.TC_NORMALMAP if sorte == "normale" else C.TC_MASKS, "compression_settings")
+            regler(image, False, "srgb")
+            regler(image, sorte == "normale", "flip_green_channel")  # nos reliefs ont le vert vers le haut, Unreal vers le bas
+        lib.set_metadata_tag(image, TRACE, trace)
+        lib.save_loaded_asset(image)
+    _textures[chemin] = lib.load_asset(chemin)
+    return _textures[chemin]
 
 
 def instance(cle, donnees):
@@ -144,23 +347,30 @@ def instance(cle, donnees):
     if cle in _instances:
         return _instances[cle]
     v = donnees["matieres"][cle]
+    images = {champ: importer_texture(v[champ], v["dossier"], None if champ == "texture" else champ)
+              for champ in ("texture", "orm", "normale") if v.get(champ)}
     chemin = MATIERES + "/Couleurs/" + cle
     if lib.does_asset_exist(chemin):
         mi = lib.load_asset(chemin)
     else:
-        mere = "M_Astro_Page" if v.get("page") else "M_Astro_Texture" if v.get("texture") else "M_Astro_Verre" if v["opacite"] < 1 else "M_Astro"
+        mere = v["mere"] if v.get("mere") else "M_Astro_Produit" if v.get("orm") else "M_Astro_Page" if v.get("page") else "M_Astro_Texture" if v.get("texture") else "M_Astro_Verre" if v["opacite"] < 1 else "M_Astro"
         if mere not in _meres:
-            _meres[mere] = matiere_mere(mere)
+            _meres[mere] = matiere_mere(mere, images.get("orm"))
         mi = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
             cle, MATIERES + "/Couleurs", unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
         mel.set_material_instance_parent(mi, _meres[mere])
         mel.set_material_instance_vector_parameter_value(mi, "Couleur", unreal.LinearColor(*v["couleur"], 1.0))
-        for nom, champ in (("Rugosite", "rugosite"), ("Metal", "metal"), ("Lumiere", "lumiere"), ("OmbreMin", "ombre_min")):
-            mel.set_material_instance_scalar_parameter_value(mi, nom, v[champ])
+        for nom, champ in () if mere == "M_Astro_Produit" else (
+                ("Rugosite", "rugosite"), ("Metal", "metal"), ("Lumiere", "lumiere"), ("OmbreMin", "ombre_min"), ("Gain", "gain")):
+            if champ in v:
+                mel.set_material_instance_scalar_parameter_value(mi, nom, v[champ])
+        for nom, valeur in v.get("reglages", {}).items():
+            mel.set_material_instance_scalar_parameter_value(mi, nom, valeur)
         if v["opacite"] < 1:
             mel.set_material_instance_scalar_parameter_value(mi, "Opacite", v["opacite"])
-        if v.get("texture"):
-            mel.set_material_instance_texture_parameter_value(mi, mere[8:], importer_texture(v["texture"], v["dossier"]))
+        for champ, image in images.items():
+            nom = "Page" if v.get("page") else champ.capitalize()
+            mel.set_material_instance_texture_parameter_value(mi, nom, image)
         mel.update_material_instance(mi)
         lib.save_loaded_asset(mi)
     _instances[cle] = mi
@@ -198,6 +408,7 @@ def options_interchange(anime, squelette, animation):
     regler(c, False, "recompute_normals")
     regler(c, True, "import_sockets")
     regler(c, True, "bake_meshes")
+    regler(c, True, "import_lods")
     s = p.get_editor_property("common_skeletal_meshes_and_animations_properties")
     if squelette:
         regler(s, squelette, "skeleton")
@@ -247,6 +458,7 @@ def options_anciennes(anime, squelette, animation):
         regler(d, True, "import_morph_targets")
         regler(d, False, "update_skeleton_reference_pose")
     else:
+        regler(d, True, "import_mesh_lods")
         regler(d, True, "one_convex_hull_per_ucx")
         regler(d, False, "auto_generate_collision")
         regler(d, False, "generate_lightmap_u_vs")
@@ -358,10 +570,13 @@ def controler(mesh, fiche, donnees):
         if fiche.get("squelette_de"):
             corps = charger(donnees["assets"][fiche["squelette_de"]])
             if corps and mesh.get_editor_property("skeleton") != corps.get_editor_property("skeleton"):
-                e.append("squelette différent de celui du corps")
+                e.append("squelette différent de celui de " + fiche["squelette_de"])
     else:
         sous = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
         n = sous.get_convex_collision_count(mesh) + sous.get_simple_collision_count(mesh)
+        niveaux = sous.get_lod_count(mesh)
+        if niveaux < len(fiche.get("tailles_lod", [])):
+            e.append("niveaux de détail : %d au lieu de %d" % (niveaux, len(fiche["tailles_lod"])))
         if n < fiche["collisions"]:
             e.append("collisions : %d au lieu de %d" % (n, fiche["collisions"]))
         if not fiche.get("sans_couleurs") and not sous.has_vertex_colors(mesh):
@@ -383,8 +598,8 @@ def trouver_fichiers(dossier):
     for d, sous, fichiers in os.walk(dossier):
         sous[:] = [x for x in sous if not (x[:1] == "v" and x[1:].isdigit())]  # anciennes versions des persos
         for f in fichiers:
-            if f.lower().endswith((".fbx", ".png")):
-                out.setdefault(f[:-4], os.path.join(d, f).replace("\\", "/"))
+            if f.lower().endswith((".fbx", ".png", ".jpg")):
+                out.setdefault(os.path.splitext(f)[0], os.path.join(d, f).replace("\\", "/"))
     return out
 
 
@@ -410,9 +625,6 @@ def corriger_hauts(fbx, bilan):
 def pieces(donnees, bilan, fournir):
     """Un niveau par pièce, un acteur par meuble. Un niveau qui existe déjà n'est jamais refait."""
     niveaux = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
-    if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
-        unreal.log_error("Astropolis : le niveau ouvert n'est pas enregistré. L'enregistrer, puis relancer.")
-        return
     bilan["niveaux"], bilan["niveaux_deja_la"] = 0, 0
     with unreal.ScopedSlowTask(len(donnees["pieces"]), "Astropolis : pièces") as barre:
         barre.make_dialog(True)
@@ -426,7 +638,7 @@ def pieces(donnees, bilan, fournir):
                 bilan["niveaux_deja_la"] += 1
                 continue
             try:
-                manque = [n for n in sorted({piece["coque"]} | {o["asset"] for o in piece["objets"]}) if not fournir(n)]
+                manque = [n for n in sorted({piece["coque"]} | {o["asset"] for o in piece["objets"] + piece["rangees"]}) if not fournir(n)]
                 if manque:
                     bilan["defauts"]["L_" + cle] = ["assets absents : %s" % manque]
                     continue
@@ -434,6 +646,11 @@ def pieces(donnees, bilan, fournir):
                     bilan["defauts"]["L_" + cle] = ["niveau refusé"]
                     continue
                 poses = monter(piece, donnees)
+                rangs = ranger(piece, donnees)
+                attendus = sum(len(r["poses"]) for r in piece["rangees"])
+                bilan["instances"] = bilan.get("instances", 0) + rangs
+                if rangs != attendus:
+                    bilan["defauts"]["L_" + cle] = ["%d livres ou articles posés au lieu de %d" % (rangs, attendus)]
                 if poses != 1 + len(piece["objets"]):
                     bilan["defauts"]["L_" + cle] = ["%d acteurs posés au lieu de %d" % (poses, 1 + len(piece["objets"]))]
                 niveaux.save_current_level()
@@ -471,14 +688,42 @@ def monter(piece, donnees):
     return n
 
 
+def ranger(piece, donnees):
+    """Livres et articles en rayon : un composant d'instances par modèle et par étiquette, au lieu de milliers d'acteurs."""
+    if not piece["rangees"]:
+        return 0
+    acteur = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(0, 0, 0))
+    acteur.set_actor_label("Articles en rayon")
+    acteur.set_folder_path("Rayons")
+    objets, F, n = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem), unreal.SubobjectDataBlueprintFunctionLibrary, 0
+    parent = objets.k2_gather_subobject_data_for_instance(acteur)[0]
+    for r in piece["rangees"]:
+        fiche = donnees["assets"][r["asset"]]
+        reglages = unreal.AddNewSubobjectParams()
+        regler(reglages, parent, "parent_handle")
+        regler(reglages, unreal.HierarchicalInstancedStaticMeshComponent, "new_class")
+        nouveau, refus = objets.add_new_subobject(reglages)
+        c = F.get_associated_object(objets.k2_find_subobject_data_from_handle(nouveau))
+        if c is None:
+            raise RuntimeError("composant d'instances refusé : %s" % refus)
+        c.set_mobility(unreal.ComponentMobility.STATIC)
+        c.set_static_mesh(charger(fiche))
+        for emplacement, cle in fiche.get("coloris", {}).get(r["coloris"], {"matieres": {}})["matieres"].items():
+            c.set_material_by_name(emplacement, instance(cle, donnees))
+        c.add_instances([unreal.Transform(unreal.Vector(x, y, z), unreal.Rotator(roll=0, pitch=pitch, yaw=yaw)) for x, y, z, yaw, pitch in r["poses"]],
+                        False, True)
+        n += c.get_instance_count()
+    return n
+
+
 def choisir(commande, donnees):
     A = donnees["assets"]
     if commande == "essai":
         return [A[n] for n in donnees["essai"]]
     if commande == "verifier":
         return [a for a in A.values() if lib.does_asset_exist(a["dossier"] + "/" + a["nom"])]
-    # les corps d'abord, les animations à la fin : elles ont besoin des squelettes
-    return sorted((a for a in A.values() if a["genre"] == commande), key=lambda a: (not a.get("corps"), "duree" in a))
+    # les corps et les modèles qui créent un squelette d'abord, les animations à la fin : elles ont besoin des squelettes
+    return sorted((a for a in A.values() if a["genre"] == commande), key=lambda a: (not a.get("corps"), "duree" in a, "squelette_de" in a))
 
 
 def exposer(faits):
@@ -503,14 +748,18 @@ def lancer(commande, dossier, reglages):
              "sans_defaut": 0, "prises_creees": 0, "fbx_introuvables": [], "defauts": {}}
     ancien, refaire, lod = ("ancien" in reglages), ("refaire" in reglages), ("lod" in reglages)
     if commande == "coloris":
-        cles = sorted(donnees["matieres"])
+        _fichiers.update(trouver_fichiers(dossier))
+        cles = sorted({c for a in choisir("verifier", donnees) for v in [a, *a.get("coloris", {}).values()] for c in v.get("matieres", {}).values()})
         with unreal.ScopedSlowTask(len(cles), "Astropolis : coloris") as barre:
             barre.make_dialog(True)
             for c in cles:
                 if barre.should_cancel():
                     break
                 barre.enter_progress_frame(1, c)
-                instance(c, donnees)
+                try:
+                    instance(c, donnees)
+                except Exception as err:
+                    bilan["defauts"][c] = ["erreur : %s" % err]
         bilan["matieres"] = len(_instances)
         return finir(bilan)
 
@@ -562,17 +811,35 @@ def lancer(commande, dossier, reglages):
     return finir(bilan)
 
 
-def empreinte(chemin):
+def alleger(mesh, fiche):
+    """Niveaux de détail des petits objets posés en grand nombre."""
+    if fiche["triangles"] < 500:
+        return
+    o = unreal.StaticMeshReductionOptions()
+    regler(o, False, "auto_compute_lod_screen_size")
+    niveaux = []
+    for part, ecran in ((1.0, 1.0), (0.4, 0.15), (0.12, 0.05), (0.04, 0.02))[:fiche["lods"]]:
+        r = unreal.StaticMeshReductionSettings()
+        regler(r, part, "percent_triangles")
+        regler(r, ecran, "screen_size")
+        niveaux.append(r)
+    regler(o, niveaux, "reduction_settings")
+    if unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).set_lods(mesh, o) < fiche["lods"]:
+        unreal.log_warning("Astropolis : niveaux de détail refusés pour " + fiche["nom"])
+
+
+def empreinte(*chemins):
     h = hashlib.md5()
-    with open(chemin, "rb") as f:
-        for bloc in iter(lambda: f.read(1 << 20), b""):
-            h.update(bloc)
+    for chemin in chemins:
+        with open(chemin, "rb") as f:
+            for bloc in iter(lambda: f.read(1 << 20), b""):
+                h.update(bloc)
     return h.hexdigest()
 
 
 def traiter(fiche, fbx, commande, donnees, bilan, ancien, refaire, lod):
     mesh = charger(fiche)
-    trace = empreinte(fbx[fiche["nom"]]) if fiche["nom"] in fbx else ""
+    trace = empreinte(*(fbx[n] for n in [fiche["nom"], *fiche.get("fbx_lods", [])] if n in fbx)) if fiche["nom"] in fbx else ""
     if mesh and trace and not refaire and lib.get_metadata_tag(mesh, TRACE) != trace:
         refaire = True
         bilan["fbx_changes"] = bilan.get("fbx_changes", 0) + 1
@@ -590,18 +857,31 @@ def traiter(fiche, fbx, commande, donnees, bilan, ancien, refaire, lod):
         if mesh is None:
             return ["import refusé, voir le journal"]
         bilan["importes"] += 1
+        niveaux = []
+        for i, n in enumerate(fiche.get("fbx_lods", []), 1):  # niveaux de détail faits à la main, en fichiers séparés
+            if n not in fbx:
+                niveaux.append("niveau de détail introuvable : " + n)
+            elif unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem).import_lod(mesh, i, fbx[n]) != i:
+                niveaux.append("niveau de détail refusé : " + n)
         inconnus = [] if "duree" in fiche else habiller(mesh, fiche, donnees)
+        for v in fiche.get("coloris", {}).values() if fiche["genre"] in ("produits", "aliments", "animaux", "vegetation") else ():
+            for c in v["matieres"].values():
+                instance(c, donnees)
         for t in fiche.get("pages", []):
             importer_texture(t, fiche["dossier"] + "/Textures")
         if isinstance(mesh, unreal.StaticMesh):
             bilan["prises_creees"] += prises(mesh, fiche)
+        if fiche.get("tailles_lod"):  # niveaux de détail contenus dans le FBX
+            unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).set_lod_screen_sizes(mesh, fiche["tailles_lod"])
+        if isinstance(mesh, unreal.StaticMesh) and fiche.get("lods"):
+            alleger(mesh, fiche)
         elif lod and fiche["genre"] in ("habits", "persos"):
             unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem).regenerate_lod(mesh, 3)
         lib.set_metadata_tag(mesh, TRACE, trace)
         if not isinstance(mesh, unreal.StaticMesh):  # un premier import crée ou complète aussi le squelette
             lib.save_loaded_asset(mesh.get_editor_property("skeleton"))
         lib.save_loaded_asset(mesh)
-        return controler(mesh, fiche, donnees) + (["matière inconnue : %s" % inconnus] if inconnus else [])
+        return controler(mesh, fiche, donnees) + niveaux + (["matière inconnue : %s" % inconnus] if inconnus else [])
     if commande != "verifier":
         bilan["deja_la"] += 1
     return controler(mesh, fiche, donnees)
@@ -627,6 +907,10 @@ def principal(arguments):
         unreal.log_error("Astropolis : commande attendue, une parmi " + ", ".join(COMMANDES))
         return None
     commande = arguments[0]
+    if commande in ("stable", "interieurs") and unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
+        # les pièces ouvrent de nouveaux niveaux : ne rien perdre de celui qui est ouvert
+        unreal.log_error("Astropolis : le niveau ouvert n'est pas enregistré. L'enregistrer, puis relancer.")
+        return None
     if commande == "stable":
         bilans = {}
         for c in STABLE:

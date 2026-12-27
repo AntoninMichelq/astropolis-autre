@@ -9,7 +9,10 @@
 - `meubles/<lieu>/` : `SM_` pour le meuble fixe, `SK_` pour la version avec des parties mobiles.
 - `exterieur/<famille>/` : mobilier urbain, signalisation, éclairage, voirie, etc., rangés comme les meubles.
 - `portes/` : 56 portes d'immeubles animées, avec leur mode d'emploi [portes/LISEZMOI.md](portes/LISEZMOI.md).
-- `interieurs/` : coques des intérieurs de bâtiments, ajoutées au fur et à mesure.
+- `interieurs/` : laverie, bibliothèque et épicerie : coques, meubles, livres et plans, avec leur mode d'emploi [interieurs/LISEZMOI.md](interieurs/LISEZMOI.md). Le script d'import monte les pièces.
+- `produits/` : articles des magasins, un FBX par modèle et une étiquette par version.
+- `aliments/` : 397 aliments. `animaux/` : 26 espèces animées, versions allégées dans `animaux/fbx/lods/`. `vegetation/` : 376 plantes, arbres, champignons et rochers.
+- Ces cinq dossiers ont tous un dossier `fbx/`, un dossier `textures/` et un `catalogue.json` qui relie les deux.
 - `livres/` : 12 livres animés, avec leur mode d'emploi [livres/LISEZMOI.md](livres/LISEZMOI.md).
 - `marques/` : logos des marques fictives.
 - `personnages/`, `textures/`, `outils/` : personnages complets, textures d'origine et add-on Blender.
