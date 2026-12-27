@@ -83,6 +83,8 @@ footer { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px }
 #vue:has(#vues:empty) #cadre { bottom: 8px }
 #scene { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -4px }
 #photo { width: 100%; height: 100%; object-fit: contain }
+#grand { height: 100%; display: grid; place-content: center }
+#grand .mini { width: 220px; aspect-ratio: 1 }
 #charge { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; padding: 8px 16px; border-radius: 20px; background: #ffffffe6; color: #15171f; pointer-events: none }
 #vue button { background: #ffffffd9; color: #15171f }
 #fermer { position: absolute; right: 12px; top: 12px }

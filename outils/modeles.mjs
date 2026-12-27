@@ -14,6 +14,7 @@ import zlib from 'node:zlib';
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads';
 
 const PAR_PAQUET = 6, PAR_PAQUET_OBJETS = 24, PAR_PAQUET_LOURDS = { aliment: 12, animal: 2, vegetation: 12 }; // mêmes valeurs que dans outils/construire.py
+const SANS_3D = ['vegetation', 'aliment', 'animal']; // absents de la version claude.ai, même liste que dans outils/leger.py
 const COEURS = 4;
 
 /** Répartit les modèles, catégorie par catégorie, dans l'ordre du catalogue : un ajout ne change que le dernier paquet. */
@@ -118,7 +119,7 @@ if (!isMainThread) {
   fs.mkdirSync(sortie, { recursive: true });
   fs.mkdirSync(cache, { recursive: true });
   const lire = (d) => { const f = path.join(source, d, 'catalogue.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)).modeles : []; };
-  const paquets = Object.entries(repartir(lire('habits'), ['meubles', 'exterieur', 'portes', 'produits', 'vegetation'].flatMap((dossier) => lire(dossier).map((m) => ({ ...m, dossier })))));
+  const paquets = Object.entries(repartir(lire('habits'), ['meubles', 'exterieur', 'portes', 'produits', 'vegetation'].flatMap((dossier) => lire(dossier).map((m) => ({ ...m, dossier }))))).filter(([nom]) => !leger || !SANS_3D.includes(nom.replace(/_\d+$/, '')));
   const changes = [];
   await Promise.all(Array.from({ length: COEURS }, (_, k) => new Promise((ok, ko) => {
     const w = new Worker(import.meta.filename, { workerData: { source, sortie, cache, leger, liste: paquets.filter((_, i) => i % COEURS === k) } });

@@ -326,10 +326,12 @@ async function montrer(garderVue = false) {
       $('scene').hidden = true; $('charge').hidden = true;
       $('photo').hidden = !a.image;
       if (a.image) $('photo').src = adresse(a.image);
+      $('grand').hidden = !!a.image || !a.variantes; // version claude.ai : pas de place pour tous les modèles
+      if (!$('grand').hidden) $('grand').innerHTML = mini(a, varianteDe(a, coloris));
       return;
     }
   }
-  $('photo').hidden = true; $('scene').hidden = false;
+  $('photo').hidden = $('grand').hidden = true; $('scene').hidden = false;
   const lent = setTimeout(() => { if (ceTour === demande) { $('charge').textContent = 'Chargement du modèle…'; $('charge').hidden = false; } }, 200);
   let rate;
   try { await preparerScene(); if (ceTour === demande) rate = await scene.montrer({ ...reglage, garderVue }); } catch { rate = 1; }
