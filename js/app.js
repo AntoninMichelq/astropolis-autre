@@ -283,6 +283,8 @@ function dessinerVues(a) {
     : a.paquet ? duo([['seul', { batiment: 'Bâtiment', porte: 'Porte', exterieur: 'Objet', produit: 'Produit', aliment: 'Aliment', animal: 'Animal', vegetation: 'Plante' }[a.cat] || 'Meuble'], ['porte', 'À côté d’un perso']], porte ? 'porte' : 'seul', 'vue')
       + (base.mobiles ? `<div class="duo"><button data-mobiles aria-pressed="${enMouvement}">${verbeMobiles(base.mobiles)[+enMouvement]}</button></div>` : '')
       + (base.animations ? duo(base.animations.map((n) => [n, n]), clip || base.animations[0], 'clip') : '') : '';
+  const joue = $('vues').querySelector('[data-clip][aria-pressed=true]');
+  if (joue) joue.parentElement.scrollLeft = joue.offsetLeft - 60; // la liste des animations peut dépasser l'écran
 }
 
 function dessinerFiche() {

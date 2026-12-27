@@ -84,7 +84,7 @@ export class Scene3D {
     const noms = [...(seul ? [] : [`corps_${sexe}`]), ...pieces.map((p) => p.modele)];
     for (const p of pieces) this.adresses.set(p.modele, p.asset.paquet);
     const images = Promise.allSettled(pieces.map((p) => this.#images(p.modele, p.textures)));
-    const lus = await Promise.allSettled(noms.map((n, i) => this.#lire(n, pieces[i - noms.length + pieces.length]?.asset.reel)));
+    const lus = await Promise.allSettled(noms.map((n, i) => this.#lire(n, pieces[i - noms.length + pieces.length]?.asset)));
     const etiquettes = await images;
     if (tour !== this.tour) return null;
     this.monde.clear();
@@ -232,15 +232,13 @@ export class Scene3D {
     cancelAnimationFrame(this.mouvement);
     const clip = objet && THREE.AnimationClip.findByName(objet.userData.clips || [], nom);
     if (!clip) return;
-    const mixer = objet.userData.mixer ||= new THREE.AnimationMixer(objet), avant = objet.userData.action, action = mixer.clipAction(clip);
+    const { mixer } = objet.userData, avant = objet.userData.action, action = mixer.clipAction(clip);
     if (avant !== action) {
       action.reset().play();
-      if (avant) action.crossFadeFrom(avant, 0.25);
+      action.crossFadeFrom(avant, 0.25);
       objet.userData.action = action;
     }
-    const cadre = objet.userData.cadre;
-    if (!cadre) { mixer.update(0); objet.userData.cadre = true; this.#cadrer(); }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { avant?.stop(); mixer.update(0); this.demander(); return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { if (avant !== action) avant.stop(); mixer.update(0); this.demander(); return; }
     let t0 = performance.now();
     const image = (t) => {
       if (!this.monde.children.includes(objet) || !this.canvas.offsetParent) return;
@@ -251,20 +249,26 @@ export class Scene3D {
     this.mouvement = requestAnimationFrame(image);
   }
 
-  #lire(nom, reel) {
+  #lire(nom, asset) {
     let p = this.cache.get(nom);
     if (p) { this.cache.delete(nom); this.cache.set(nom, p); return p; }
     p = this.#octets(nom)
       .then((b) => new Promise((ok, ko) => this.lecteur.parse(b, '', ok, ko)))
-      .then((g) => (reel ? this.#soigner(g) : this.#preparer(g.scene)));
+      .then((g) => (asset?.reel ? this.#soigner(g, asset.animations?.[0]) : this.#preparer(g.scene)));
     p.catch(() => this.cache.delete(nom));
     this.cache.set(nom, p);
     return p;
   }
 
   /** Modèle réaliste : il garde ses matières et ses textures, sans contour, avec un studio qui se reflète dessus. */
-  #soigner({ scene: objet, animations }) {
+  #soigner({ scene: objet, animations }, depart) {
     objet.userData.clips = animations;
+    const clip = THREE.AnimationClip.findByName(animations, depart);
+    if (clip) { // la pose du squelette, ailes ouvertes par exemple, ne doit servir ni à montrer ni à mesurer
+      const mixer = objet.userData.mixer = new THREE.AnimationMixer(objet);
+      objet.userData.action = mixer.clipAction(clip).play();
+      mixer.update(0);
+    }
     this.studio ||= studio(this.rendu);
     objet.traverse((n) => {
       if (!n.isMesh) return;
