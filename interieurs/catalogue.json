@@ -1,0 +1,10242 @@
+{
+ "version": 2,
+ "unite": "cm",
+ "matieres": {
+  "interieur_laque_noire": {
+   "couleur": "#1d1f24",
+   "gain": 2,
+   "rugosite": 0.34,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_laque_couleur.png",
+    "normale": "textures/T_interieur_laque_normale.png",
+    "orm": "textures/T_interieur_laque_orm.png"
+   }
+  },
+  "interieur_affiches": {
+   "couleur": "#ffffff",
+   "gain": 1,
+   "rugosite": 0.42,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_affiches.png"
+   }
+  },
+  "interieur_laque_blanche": {
+   "couleur": "#f4f3ef",
+   "gain": 2,
+   "rugosite": 0.32,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_laque_couleur.png",
+    "normale": "textures/T_interieur_laque_normale.png",
+    "orm": "textures/T_interieur_laque_orm.png"
+   }
+  },
+  "interieur_chrome": {
+   "couleur": "#e6e9ec",
+   "gain": 2,
+   "rugosite": 0.1,
+   "metal": 1,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {}
+  },
+  "interieur_laque_corail": {
+   "couleur": "#e8604c",
+   "gain": 2,
+   "rugosite": 0.34,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_laque_couleur.png",
+    "normale": "textures/T_interieur_laque_normale.png",
+    "orm": "textures/T_interieur_laque_orm.png"
+   }
+  },
+  "interieur_liege": {
+   "couleur": "#c69a63",
+   "gain": 2,
+   "rugosite": 0.9,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_moquette_couleur.png",
+    "normale": "textures/T_interieur_moquette_normale.png",
+    "orm": "textures/T_interieur_moquette_orm.png"
+   }
+  },
+  "interieur_chene": {
+   "couleur": "#c79a68",
+   "gain": 2,
+   "rugosite": 0.5,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_bois_couleur.png",
+    "normale": "textures/T_interieur_bois_normale.png",
+    "orm": "textures/T_interieur_bois_orm.png"
+   }
+  },
+  "interieur_affiches_lumineuses": {
+   "couleur": "#ffffff",
+   "gain": 1,
+   "rugosite": 0.25,
+   "metal": 0,
+   "lumiere": 2,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_affiches.png"
+   }
+  },
+  "interieur_laque_marine": {
+   "couleur": "#1b2744",
+   "gain": 2,
+   "rugosite": 0.3,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_laque_couleur.png",
+    "normale": "textures/T_interieur_laque_normale.png",
+    "orm": "textures/T_interieur_laque_orm.png"
+   }
+  },
+  "interieur_cuir_vert": {
+   "couleur": "#1d4236",
+   "gain": 2,
+   "rugosite": 0.46,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_cuir_couleur.png",
+    "normale": "textures/T_interieur_cuir_normale.png",
+    "orm": "textures/T_interieur_cuir_orm.png"
+   }
+  },
+  "interieur_papier": {
+   "couleur": "#f4eee0",
+   "gain": 2,
+   "rugosite": 0.85,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_papier_couleur.png",
+    "normale": "textures/T_interieur_papier_normale.png",
+    "orm": "textures/T_interieur_papier_orm.png"
+   }
+  },
+  "interieur_noyer_fonce": {
+   "couleur": "#553020",
+   "gain": 2,
+   "rugosite": 0.42,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_bois_couleur.png",
+    "normale": "textures/T_interieur_bois_normale.png",
+    "orm": "textures/T_interieur_bois_orm.png"
+   }
+  },
+  "interieur_laque_jaune": {
+   "couleur": "#ffc23d",
+   "gain": 2,
+   "rugosite": 0.34,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_laque_couleur.png",
+    "normale": "textures/T_interieur_laque_normale.png",
+    "orm": "textures/T_interieur_laque_orm.png"
+   }
+  },
+  "interieur_noyer": {
+   "couleur": "#7c4d30",
+   "gain": 2,
+   "rugosite": 0.42,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_bois_couleur.png",
+    "normale": "textures/T_interieur_bois_normale.png",
+    "orm": "textures/T_interieur_bois_orm.png"
+   }
+  },
+  "interieur_laiton": {
+   "couleur": "#d8a545",
+   "gain": 2,
+   "rugosite": 0.24,
+   "metal": 1,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {}
+  },
+  "interieur_plastique_vert": {
+   "couleur": "#1f9a5b",
+   "gain": 2,
+   "rugosite": 0.42,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_plastique_couleur.png",
+    "normale": "textures/T_interieur_plastique_normale.png",
+    "orm": "textures/T_interieur_plastique_orm.png"
+   }
+  },
+  "interieur_plastique_bleu": {
+   "couleur": "#2f73c4",
+   "gain": 2,
+   "rugosite": 0.4,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_plastique_couleur.png",
+    "normale": "textures/T_interieur_plastique_normale.png",
+    "orm": "textures/T_interieur_plastique_orm.png"
+   }
+  },
+  "interieur_plastique_blanc": {
+   "couleur": "#eef0f1",
+   "gain": 2,
+   "rugosite": 0.42,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_plastique_couleur.png",
+    "normale": "textures/T_interieur_plastique_normale.png",
+    "orm": "textures/T_interieur_plastique_orm.png"
+   }
+  },
+  "interieur_plastique_rouge": {
+   "couleur": "#d8433a",
+   "gain": 2,
+   "rugosite": 0.42,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_plastique_couleur.png",
+    "normale": "textures/T_interieur_plastique_normale.png",
+    "orm": "textures/T_interieur_plastique_orm.png"
+   }
+  },
+  "interieur_lumiere_froide": {
+   "couleur": "#eaf6ff",
+   "gain": 2,
+   "rugosite": 0.5,
+   "metal": 0,
+   "lumiere": 3,
+   "opacite": 1,
+   "textures": {}
+  },
+  "interieur_diode": {
+   "couleur": "#6dffa0",
+   "gain": 2,
+   "rugosite": 0.5,
+   "metal": 0,
+   "lumiere": 2,
+   "opacite": 1,
+   "textures": {}
+  },
+  "interieur_inox": {
+   "couleur": "#d2d6da",
+   "gain": 2,
+   "rugosite": 0.42,
+   "metal": 1,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_brosse_couleur.png",
+    "normale": "textures/T_interieur_brosse_normale.png",
+    "orm": "textures/T_interieur_brosse_orm.png"
+   }
+  },
+  "interieur_plastique_noir": {
+   "couleur": "#22242a",
+   "gain": 2,
+   "rugosite": 0.5,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_plastique_couleur.png",
+    "normale": "textures/T_interieur_plastique_normale.png",
+    "orm": "textures/T_interieur_plastique_orm.png"
+   }
+  },
+  "interieur_laiton_mat": {
+   "couleur": "#b98a3c",
+   "gain": 2,
+   "rugosite": 0.42,
+   "metal": 1,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_brosse_couleur.png",
+    "normale": "textures/T_interieur_brosse_normale.png",
+    "orm": "textures/T_interieur_brosse_orm.png"
+   }
+  },
+  "interieur_tissu_blanc": {
+   "couleur": "#f1eee6",
+   "gain": 2,
+   "rugosite": 0.92,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_tissu_couleur.png",
+    "normale": "textures/T_interieur_tissu_normale.png",
+    "orm": "textures/T_interieur_tissu_orm.png"
+   }
+  },
+  "interieur_caoutchouc_gris": {
+   "couleur": "#6d7278",
+   "gain": 2,
+   "rugosite": 0.7,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_plastique_couleur.png",
+    "normale": "textures/T_interieur_plastique_normale.png",
+    "orm": "textures/T_interieur_plastique_orm.png"
+   }
+  },
+  "interieur_tissu_jaune": {
+   "couleur": "#eec04f",
+   "gain": 2,
+   "rugosite": 0.92,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_tissu_couleur.png",
+    "normale": "textures/T_interieur_tissu_normale.png",
+    "orm": "textures/T_interieur_tissu_orm.png"
+   }
+  },
+  "interieur_tissu_bleu": {
+   "couleur": "#3f6fb5",
+   "gain": 2,
+   "rugosite": 0.92,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_tissu_couleur.png",
+    "normale": "textures/T_interieur_tissu_normale.png",
+    "orm": "textures/T_interieur_tissu_orm.png"
+   }
+  },
+  "interieur_tissu_corail": {
+   "couleur": "#e27563",
+   "gain": 2,
+   "rugosite": 0.92,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_tissu_couleur.png",
+    "normale": "textures/T_interieur_tissu_normale.png",
+    "orm": "textures/T_interieur_tissu_orm.png"
+   }
+  },
+  "interieur_caoutchouc": {
+   "couleur": "#2a2b2f",
+   "gain": 2,
+   "rugosite": 0.78,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_plastique_couleur.png",
+    "normale": "textures/T_interieur_plastique_normale.png",
+    "orm": "textures/T_interieur_plastique_orm.png"
+   }
+  },
+  "interieur_laque_creme": {
+   "couleur": "#f0e6d2",
+   "gain": 2,
+   "rugosite": 0.36,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_laque_couleur.png",
+    "normale": "textures/T_interieur_laque_normale.png",
+    "orm": "textures/T_interieur_laque_orm.png"
+   }
+  },
+  "interieur_verre": {
+   "couleur": "#dff1f3",
+   "gain": 2,
+   "rugosite": 0.03,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 0.16,
+   "textures": {}
+  },
+  "interieur_laque_teal": {
+   "couleur": "#14918c",
+   "gain": 2,
+   "rugosite": 0.32,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_laque_couleur.png",
+    "normale": "textures/T_interieur_laque_normale.png",
+    "orm": "textures/T_interieur_laque_orm.png"
+   }
+  },
+  "interieur_chene_clair": {
+   "couleur": "#ddb988",
+   "gain": 2,
+   "rugosite": 0.52,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_bois_couleur.png",
+    "normale": "textures/T_interieur_bois_normale.png",
+    "orm": "textures/T_interieur_bois_orm.png"
+   }
+  },
+  "interieur_verre_fume": {
+   "couleur": "#5b6a72",
+   "gain": 2,
+   "rugosite": 0.04,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 0.42,
+   "textures": {}
+  },
+  "interieur_laque_verte": {
+   "couleur": "#1f8a55",
+   "gain": 2,
+   "rugosite": 0.34,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_laque_couleur.png",
+    "normale": "textures/T_interieur_laque_normale.png",
+    "orm": "textures/T_interieur_laque_orm.png"
+   }
+  },
+  "interieur_neon": {
+   "couleur": "#48e2ff",
+   "gain": 2,
+   "rugosite": 0.5,
+   "metal": 0,
+   "lumiere": 3,
+   "opacite": 1,
+   "textures": {}
+  },
+  "interieur_diode_rouge": {
+   "couleur": "#ff4a3d",
+   "gain": 2,
+   "rugosite": 0.5,
+   "metal": 0,
+   "lumiere": 2,
+   "opacite": 1,
+   "textures": {}
+  },
+  "interieur_lumiere": {
+   "couleur": "#ffe9c4",
+   "gain": 2,
+   "rugosite": 0.5,
+   "metal": 0,
+   "lumiere": 3,
+   "opacite": 1,
+   "textures": {}
+  },
+  "interieur_chocolat": {
+   "couleur": "#5c3425",
+   "gain": 2,
+   "rugosite": 0.5,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {}
+  },
+  "interieur_pain": {
+   "couleur": "#d8954a",
+   "gain": 2,
+   "rugosite": 0.75,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_pierre_couleur.png",
+    "normale": "textures/T_interieur_pierre_normale.png",
+    "orm": "textures/T_interieur_pierre_orm.png"
+   }
+  },
+  "interieur_tissu_rose": {
+   "couleur": "#eeb1bb",
+   "gain": 2,
+   "rugosite": 0.92,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_tissu_couleur.png",
+    "normale": "textures/T_interieur_tissu_normale.png",
+    "orm": "textures/T_interieur_tissu_orm.png"
+   }
+  },
+  "interieur_creme": {
+   "couleur": "#fff1d6",
+   "gain": 2,
+   "rugosite": 0.6,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_papier_couleur.png",
+    "normale": "textures/T_interieur_papier_normale.png",
+    "orm": "textures/T_interieur_papier_orm.png"
+   }
+  },
+  "interieur_tomate": {
+   "couleur": "#dc3a26",
+   "gain": 2,
+   "rugosite": 0.2,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {}
+  },
+  "interieur_feuille": {
+   "couleur": "#3f8f4e",
+   "gain": 2,
+   "rugosite": 0.5,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_papier_couleur.png",
+    "normale": "textures/T_interieur_papier_normale.png",
+    "orm": "textures/T_interieur_papier_orm.png"
+   }
+  },
+  "interieur_orange_f": {
+   "couleur": "#f08a1e",
+   "gain": 2,
+   "rugosite": 0.48,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_plastique_couleur.png",
+    "normale": "textures/T_interieur_plastique_normale.png",
+    "orm": "textures/T_interieur_plastique_orm.png"
+   }
+  },
+  "interieur_pomme": {
+   "couleur": "#c5302b",
+   "gain": 2,
+   "rugosite": 0.28,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {}
+  },
+  "interieur_tissu_vert": {
+   "couleur": "#6da088",
+   "gain": 2,
+   "rugosite": 0.92,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_tissu_couleur.png",
+    "normale": "textures/T_interieur_tissu_normale.png",
+    "orm": "textures/T_interieur_tissu_orm.png"
+   }
+  },
+  "interieur_aubergine": {
+   "couleur": "#3a1f3f",
+   "gain": 2,
+   "rugosite": 0.2,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {}
+  },
+  "interieur_patate": {
+   "couleur": "#b98d57",
+   "gain": 2,
+   "rugosite": 0.8,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_pierre_couleur.png",
+    "normale": "textures/T_interieur_pierre_normale.png",
+    "orm": "textures/T_interieur_pierre_orm.png"
+   }
+  },
+  "interieur_cagette": {
+   "couleur": "#cfa56f",
+   "gain": 2,
+   "rugosite": 0.75,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_bois_couleur.png",
+    "normale": "textures/T_interieur_bois_normale.png",
+    "orm": "textures/T_interieur_bois_orm.png"
+   }
+  },
+  "interieur_tissu_marine": {
+   "couleur": "#2b3557",
+   "gain": 2,
+   "rugosite": 0.92,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_tissu_couleur.png",
+    "normale": "textures/T_interieur_tissu_normale.png",
+    "orm": "textures/T_interieur_tissu_orm.png"
+   }
+  },
+  "interieur_carton": {
+   "couleur": "#c99f6b",
+   "gain": 2,
+   "rugosite": 0.85,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_carton_couleur.png",
+    "normale": "textures/T_interieur_carton_normale.png",
+    "orm": "textures/T_interieur_carton_orm.png"
+   }
+  },
+  "interieur_citron": {
+   "couleur": "#f5cf35",
+   "gain": 2,
+   "rugosite": 0.45,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_plastique_couleur.png",
+    "normale": "textures/T_interieur_plastique_normale.png",
+    "orm": "textures/T_interieur_plastique_orm.png"
+   }
+  },
+  "interieur_kiwi": {
+   "couleur": "#7a6236",
+   "gain": 2,
+   "rugosite": 0.85,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_moquette_couleur.png",
+    "normale": "textures/T_interieur_moquette_normale.png",
+    "orm": "textures/T_interieur_moquette_orm.png"
+   }
+  },
+  "interieur_pomme_verte": {
+   "couleur": "#8fb93a",
+   "gain": 2,
+   "rugosite": 0.28,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {}
+  },
+  "interieur_plastique_gris": {
+   "couleur": "#aeb4ba",
+   "gain": 2,
+   "rugosite": 0.48,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_plastique_couleur.png",
+    "normale": "textures/T_interieur_plastique_normale.png",
+    "orm": "textures/T_interieur_plastique_orm.png"
+   }
+  },
+  "interieur_laque_grise": {
+   "couleur": "#8d949c",
+   "gain": 2,
+   "rugosite": 0.4,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_laque_couleur.png",
+    "normale": "textures/T_interieur_laque_normale.png",
+    "orm": "textures/T_interieur_laque_orm.png"
+   }
+  },
+  "interieur_acier": {
+   "couleur": "#8b9097",
+   "gain": 2,
+   "rugosite": 0.38,
+   "metal": 1,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_brosse_couleur.png",
+    "normale": "textures/T_interieur_brosse_normale.png",
+    "orm": "textures/T_interieur_brosse_orm.png"
+   }
+  },
+  "interieur_tissu_gris": {
+   "couleur": "#8b919b",
+   "gain": 2,
+   "rugosite": 0.92,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_tissu_couleur.png",
+    "normale": "textures/T_interieur_tissu_normale.png",
+    "orm": "textures/T_interieur_tissu_orm.png"
+   }
+  },
+  "interieur_marbre": {
+   "couleur": "#ece7de",
+   "gain": 2,
+   "rugosite": 0.16,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_marbre_couleur.png",
+    "normale": "textures/T_interieur_marbre_normale.png",
+    "orm": "textures/T_interieur_marbre_orm.png"
+   }
+  },
+  "interieur_verre_vert": {
+   "couleur": "#0f6b41",
+   "gain": 2,
+   "rugosite": 0.1,
+   "metal": 0,
+   "lumiere": 0.5,
+   "opacite": 1,
+   "textures": {}
+  },
+  "interieur_laverie_joint": {
+   "couleur": "#8f8b82",
+   "gain": 2,
+   "rugosite": 0.8,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_beton_couleur.png",
+    "normale": "textures/T_interieur_beton_normale.png",
+    "orm": "textures/T_interieur_beton_orm.png"
+   }
+  },
+  "interieur_laverie_mur": {
+   "couleur": "#f3efe6",
+   "gain": 2,
+   "rugosite": 0.7,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_platre_couleur.png",
+    "normale": "textures/T_interieur_platre_normale.png",
+    "orm": "textures/T_interieur_platre_orm.png"
+   }
+  },
+  "interieur_laverie_mur_ext": {
+   "couleur": "#c9c4bb",
+   "gain": 2,
+   "rugosite": 0.8,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_brique_couleur.png",
+    "normale": "textures/T_interieur_brique_normale.png",
+    "orm": "textures/T_interieur_brique_orm.png"
+   }
+  },
+  "interieur_laverie_sol": {
+   "couleur": "#e9e2d3",
+   "gain": 2,
+   "rugosite": 0.22,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_terrazzo_couleur.png",
+    "normale": "textures/T_interieur_terrazzo_normale.png",
+    "orm": "textures/T_interieur_terrazzo_orm.png"
+   }
+  },
+  "interieur_laverie_cadre": {
+   "couleur": "#23262d",
+   "gain": 2,
+   "rugosite": 0.4,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_laque_couleur.png",
+    "normale": "textures/T_interieur_laque_normale.png",
+    "orm": "textures/T_interieur_laque_orm.png"
+   }
+  },
+  "interieur_laverie_filet": {
+   "couleur": "#ffc23d",
+   "gain": 2,
+   "rugosite": 0.2,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_email_couleur.png",
+    "normale": "textures/T_interieur_email_normale.png",
+    "orm": "textures/T_interieur_email_orm.png"
+   }
+  },
+  "interieur_laverie_plinthe": {
+   "couleur": "#176168",
+   "gain": 2,
+   "rugosite": 0.3,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_email_couleur.png",
+    "normale": "textures/T_interieur_email_normale.png",
+    "orm": "textures/T_interieur_email_orm.png"
+   }
+  },
+  "interieur_laverie_trame": {
+   "couleur": "#dfe2e4",
+   "gain": 2,
+   "rugosite": 0.5,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_laque_couleur.png",
+    "normale": "textures/T_interieur_laque_normale.png",
+    "orm": "textures/T_interieur_laque_orm.png"
+   }
+  },
+  "interieur_laverie_zellige": {
+   "couleur": "#2aa39c",
+   "gain": 2,
+   "rugosite": 0.16,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_zellige_couleur.png",
+    "normale": "textures/T_interieur_zellige_normale.png",
+    "orm": "textures/T_interieur_zellige_orm.png"
+   }
+  },
+  "interieur_laverie_plafond": {
+   "couleur": "#f7f5ef",
+   "gain": 2,
+   "rugosite": 0.9,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_dalle_plafond_couleur.png",
+    "normale": "textures/T_interieur_dalle_plafond_normale.png",
+    "orm": "textures/T_interieur_dalle_plafond_orm.png"
+   }
+  },
+  "interieur_laverie_sol2": {
+   "couleur": "#7cc3bb",
+   "gain": 2,
+   "rugosite": 0.22,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_terrazzo_couleur.png",
+    "normale": "textures/T_interieur_terrazzo_normale.png",
+    "orm": "textures/T_interieur_terrazzo_orm.png"
+   }
+  },
+  "interieur_neon_rose": {
+   "couleur": "#ff5fae",
+   "gain": 2,
+   "rugosite": 0.5,
+   "metal": 0,
+   "lumiere": 3,
+   "opacite": 1,
+   "textures": {}
+  },
+  "interieur_bibliotheque_bord": {
+   "couleur": "#c4973f",
+   "gain": 2,
+   "rugosite": 0.9,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_moquette_couleur.png",
+    "normale": "textures/T_interieur_moquette_normale.png",
+    "orm": "textures/T_interieur_moquette_orm.png"
+   }
+  },
+  "interieur_bibliotheque_tapis": {
+   "couleur": "#7d2229",
+   "gain": 2,
+   "rugosite": 0.95,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_moquette_couleur.png",
+    "normale": "textures/T_interieur_moquette_normale.png",
+    "orm": "textures/T_interieur_moquette_orm.png"
+   }
+  },
+  "interieur_bibliotheque_mur": {
+   "couleur": "#e8dcc4",
+   "gain": 2,
+   "rugosite": 0.8,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_platre_couleur.png",
+    "normale": "textures/T_interieur_platre_normale.png",
+    "orm": "textures/T_interieur_platre_orm.png"
+   }
+  },
+  "interieur_bibliotheque_damas": {
+   "couleur": "#2f5a4c",
+   "gain": 2,
+   "rugosite": 0.75,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_tissu_couleur.png",
+    "normale": "textures/T_interieur_tissu_normale.png",
+    "orm": "textures/T_interieur_tissu_orm.png"
+   }
+  },
+  "interieur_bibliotheque_plinthe": {
+   "couleur": "#553020",
+   "gain": 2,
+   "rugosite": 0.42,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_bois_couleur.png",
+    "normale": "textures/T_interieur_bois_normale.png",
+    "orm": "textures/T_interieur_bois_orm.png"
+   }
+  },
+  "interieur_bibliotheque_plafond": {
+   "couleur": "#f1e6d0",
+   "gain": 2,
+   "rugosite": 0.85,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_platre_couleur.png",
+    "normale": "textures/T_interieur_platre_normale.png",
+    "orm": "textures/T_interieur_platre_orm.png"
+   }
+  },
+  "interieur_bibliotheque_sol2": {
+   "couleur": "#8a5631",
+   "gain": 2,
+   "rugosite": 0.36,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_bois_couleur.png",
+    "normale": "textures/T_interieur_bois_normale.png",
+    "orm": "textures/T_interieur_bois_orm.png"
+   }
+  },
+  "interieur_bibliotheque_sol": {
+   "couleur": "#a8703f",
+   "gain": 2,
+   "rugosite": 0.36,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_bois_couleur.png",
+    "normale": "textures/T_interieur_bois_normale.png",
+    "orm": "textures/T_interieur_bois_orm.png"
+   }
+  },
+  "interieur_bibliotheque_mur_bas": {
+   "couleur": "#24473d",
+   "gain": 2,
+   "rugosite": 0.7,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_platre_couleur.png",
+    "normale": "textures/T_interieur_platre_normale.png",
+    "orm": "textures/T_interieur_platre_orm.png"
+   }
+  },
+  "interieur_bibliotheque_mur_ext": {
+   "couleur": "#c9b79a",
+   "gain": 2,
+   "rugosite": 0.8,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_pierre_couleur.png",
+    "normale": "textures/T_interieur_pierre_normale.png",
+    "orm": "textures/T_interieur_pierre_orm.png"
+   }
+  },
+  "interieur_epicerie_filet": {
+   "couleur": "#ff8a3c",
+   "gain": 2,
+   "rugosite": 0.4,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_laque_couleur.png",
+    "normale": "textures/T_interieur_laque_normale.png",
+    "orm": "textures/T_interieur_laque_orm.png"
+   }
+  },
+  "interieur_epicerie_joint": {
+   "couleur": "#a9a397",
+   "gain": 2,
+   "rugosite": 0.7,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_beton_couleur.png",
+    "normale": "textures/T_interieur_beton_normale.png",
+    "orm": "textures/T_interieur_beton_orm.png"
+   }
+  },
+  "interieur_epicerie_mur": {
+   "couleur": "#f4efe3",
+   "gain": 2,
+   "rugosite": 0.75,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_platre_couleur.png",
+    "normale": "textures/T_interieur_platre_normale.png",
+    "orm": "textures/T_interieur_platre_orm.png"
+   }
+  },
+  "interieur_epicerie_plinthe": {
+   "couleur": "#1d3b2e",
+   "gain": 2,
+   "rugosite": 0.4,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_laque_couleur.png",
+    "normale": "textures/T_interieur_laque_normale.png",
+    "orm": "textures/T_interieur_laque_orm.png"
+   }
+  },
+  "interieur_epicerie_plafond": {
+   "couleur": "#f5f2ea",
+   "gain": 2,
+   "rugosite": 0.85,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_platre_couleur.png",
+    "normale": "textures/T_interieur_platre_normale.png",
+    "orm": "textures/T_interieur_platre_orm.png"
+   }
+  },
+  "interieur_epicerie_sol": {
+   "couleur": "#dcd6c9",
+   "gain": 2,
+   "rugosite": 0.2,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_terrazzo_couleur.png",
+    "normale": "textures/T_interieur_terrazzo_normale.png",
+    "orm": "textures/T_interieur_terrazzo_orm.png"
+   }
+  },
+  "interieur_epicerie_bande": {
+   "couleur": "#1c6b4a",
+   "gain": 2,
+   "rugosite": 0.4,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_laque_couleur.png",
+    "normale": "textures/T_interieur_laque_normale.png",
+    "orm": "textures/T_interieur_laque_orm.png"
+   }
+  },
+  "interieur_epicerie_mur_ext": {
+   "couleur": "#c9c4bb",
+   "gain": 2,
+   "rugosite": 0.8,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_brique_couleur.png",
+    "normale": "textures/T_interieur_brique_normale.png",
+    "orm": "textures/T_interieur_brique_orm.png"
+   }
+  },
+  "interieur_epicerie_metro": {
+   "couleur": "#f3f0e6",
+   "gain": 2,
+   "rugosite": 0.14,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_metro_couleur.png",
+    "normale": "textures/T_interieur_metro_normale.png",
+    "orm": "textures/T_interieur_metro_orm.png"
+   }
+  },
+  "interieur_epicerie_cadre": {
+   "couleur": "#17684a",
+   "gain": 2,
+   "rugosite": 0.35,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_laque_couleur.png",
+    "normale": "textures/T_interieur_laque_normale.png",
+    "orm": "textures/T_interieur_laque_orm.png"
+   }
+  },
+  "interieur_livres_1": {
+   "couleur": "#ffffff",
+   "gain": 1,
+   "rugosite": 0.55,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_livres_1.png"
+   }
+  },
+  "interieur_livres_2": {
+   "couleur": "#ffffff",
+   "gain": 1,
+   "rugosite": 0.55,
+   "metal": 0,
+   "lumiere": 0,
+   "opacite": 1,
+   "textures": {
+    "couleur": "textures/T_interieur_livres_2.png"
+   }
+  }
+ },
+ "modeles": [
+  {
+   "id": "interieur_laverie",
+   "nom": "Laverie automatique",
+   "type": "batiment",
+   "genre": "Services",
+   "lieux": [
+    "laverie"
+   ],
+   "dimensions": [
+    940,
+    700,
+    310
+   ],
+   "fbx": "fbx/SM_interieur_coque_laverie.fbx",
+   "plan": "plans/laverie.json",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#f3f2ee",
+      "#46b9b4",
+      "#ffd166"
+     ]
+    }
+   ],
+   "matieres": [
+    "interieur_chene",
+    "interieur_laque_blanche",
+    "interieur_laque_marine",
+    "interieur_laverie_cadre",
+    "interieur_laverie_filet",
+    "interieur_laverie_joint",
+    "interieur_laverie_mur",
+    "interieur_laverie_mur_ext",
+    "interieur_laverie_plafond",
+    "interieur_laverie_plinthe",
+    "interieur_laverie_sol",
+    "interieur_laverie_sol2",
+    "interieur_laverie_trame",
+    "interieur_laverie_zellige",
+    "interieur_lumiere",
+    "interieur_lumiere_froide",
+    "interieur_neon",
+    "interieur_neon_rose",
+    "interieur_verre"
+   ]
+  },
+  {
+   "id": "interieur_bibliotheque",
+   "nom": "Grande bibliothèque",
+   "type": "batiment",
+   "genre": "Culture",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1600,
+    1300,
+    640
+   ],
+   "fbx": "fbx/SM_interieur_coque_bibliotheque.fbx",
+   "plan": "plans/bibliotheque.json",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#7a4a2e",
+      "#2f5d50",
+      "#d2a85a"
+     ]
+    }
+   ],
+   "matieres": [
+    "interieur_bibliotheque_bord",
+    "interieur_bibliotheque_damas",
+    "interieur_bibliotheque_mur",
+    "interieur_bibliotheque_mur_bas",
+    "interieur_bibliotheque_mur_ext",
+    "interieur_bibliotheque_plafond",
+    "interieur_bibliotheque_plinthe",
+    "interieur_bibliotheque_sol",
+    "interieur_bibliotheque_sol2",
+    "interieur_bibliotheque_tapis",
+    "interieur_laiton",
+    "interieur_laiton_mat",
+    "interieur_marbre",
+    "interieur_noyer",
+    "interieur_noyer_fonce",
+    "interieur_verre"
+   ]
+  },
+  {
+   "id": "interieur_epicerie",
+   "nom": "Épicerie Coin Vert",
+   "type": "batiment",
+   "genre": "Commerce",
+   "lieux": [
+    "epicerie"
+   ],
+   "dimensions": [
+    1180,
+    920,
+    330
+   ],
+   "fbx": "fbx/SM_interieur_coque_epicerie.fbx",
+   "plan": "plans/epicerie.json",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#2f8f5b",
+      "#f3efe4",
+      "#ff9f43"
+     ]
+    }
+   ],
+   "matieres": [
+    "interieur_chene",
+    "interieur_epicerie_bande",
+    "interieur_epicerie_cadre",
+    "interieur_epicerie_filet",
+    "interieur_epicerie_joint",
+    "interieur_epicerie_metro",
+    "interieur_epicerie_mur",
+    "interieur_epicerie_mur_ext",
+    "interieur_epicerie_plafond",
+    "interieur_epicerie_plinthe",
+    "interieur_epicerie_sol",
+    "interieur_lumiere_froide",
+    "interieur_verre"
+   ]
+  },
+  {
+   "id": "lieu_affiche_cadre",
+   "nom": "Affiche encadrée",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "mur",
+   "dimensions": [
+    54.0,
+    2.4,
+    75.0
+   ],
+   "triangles": 178,
+   "fbx": "fbx/SM_lieu_affiche_cadre.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laque_noire"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_affiche_mode_emploi",
+   "nom": "Mode d’emploi",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "mur",
+   "dimensions": [
+    67.6,
+    2.6,
+    93.6
+   ],
+   "triangles": 222,
+   "fbx": "fbx/SM_lieu_affiche_mode_emploi.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laque_blanche",
+    "interieur_laque_noire"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_affiche_nuit",
+   "nom": "Affiche ouvert la nuit",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "mur",
+   "dimensions": [
+    53.6,
+    2.6,
+    73.6
+   ],
+   "triangles": 222,
+   "fbx": "fbx/SM_lieu_affiche_nuit.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laque_noire"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_affiche_tarifs",
+   "nom": "Tarifs",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "mur",
+   "dimensions": [
+    66.8,
+    2.6,
+    82.8
+   ],
+   "triangles": 222,
+   "fbx": "fbx/SM_lieu_affiche_tarifs.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_chrome",
+    "interieur_laque_noire"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_annonces",
+   "nom": "Panneau de petites annonces",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "mur",
+   "dimensions": [
+    104.0,
+    3.0,
+    74.0
+   ],
+   "triangles": 320,
+   "fbx": "fbx/SM_lieu_annonces.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_chene",
+    "interieur_laque_corail",
+    "interieur_liege"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_banque_pret",
+   "nom": "Banque de prêt",
+   "type": "meuble",
+   "famille": "Comptoir",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    260.0,
+    76.5,
+    150.7
+   ],
+   "triangles": 7242,
+   "fbx": "fbx/SM_lieu_banque_pret.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 4,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_affiches_lumineuses",
+    "interieur_cuir_vert",
+    "interieur_laiton",
+    "interieur_laque_corail",
+    "interieur_laque_jaune",
+    "interieur_laque_marine",
+    "interieur_laque_noire",
+    "interieur_noyer",
+    "interieur_noyer_fonce",
+    "interieur_papier"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_bidons_lessive",
+   "nom": "Bidons de lessive",
+   "type": "meuble",
+   "famille": "Linge",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "table",
+   "dimensions": [
+    44.4,
+    12.4,
+    27.8
+   ],
+   "triangles": 3468,
+   "fbx": "fbx/SM_lieu_bidons_lessive.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_papier",
+    "interieur_plastique_blanc",
+    "interieur_plastique_bleu",
+    "interieur_plastique_rouge",
+    "interieur_plastique_vert"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_borne_paiement",
+   "nom": "Borne de paiement",
+   "type": "meuble",
+   "famille": "Borne",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    72.0,
+    44.0,
+    188.0
+   ],
+   "triangles": 486,
+   "fbx": "fbx/SM_lieu_borne_paiement.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 3,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_chrome",
+    "interieur_diode",
+    "interieur_inox",
+    "interieur_laque_blanche",
+    "interieur_laque_jaune",
+    "interieur_laque_noire",
+    "interieur_lumiere_froide",
+    "interieur_plastique_noir"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_carte_ancienne",
+   "nom": "Tableau encadré",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "mur",
+   "dimensions": [
+    161.6,
+    2.6,
+    116.6
+   ],
+   "triangles": 222,
+   "fbx": "fbx/SM_lieu_carte_ancienne.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton_mat",
+    "interieur_laque_noire"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_chaise_lecture",
+   "nom": "Chaise de lecture",
+   "type": "meuble",
+   "famille": "Chaise",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    45.5,
+    56.4,
+    93.9
+   ],
+   "triangles": 3720,
+   "fbx": "fbx/SM_lieu_chaise_lecture.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 7,
+   "points": {
+    "assise_1": [
+     0.0,
+     -5.2,
+     50.27
+    ]
+   },
+   "matieres": [
+    "interieur_cuir_vert",
+    "interieur_laiton",
+    "interieur_noyer"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_chariot_linge",
+   "nom": "Chariot à linge",
+   "type": "meuble",
+   "famille": "Chariot",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    82.4,
+    60.4,
+    175.6
+   ],
+   "triangles": 9492,
+   "fbx": "fbx/SM_lieu_chariot_linge.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 10,
+   "points": {},
+   "matieres": [
+    "interieur_caoutchouc_gris",
+    "interieur_chene",
+    "interieur_chrome",
+    "interieur_tissu_blanc",
+    "interieur_tissu_bleu",
+    "interieur_tissu_corail",
+    "interieur_tissu_jaune"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_chariot_livres",
+   "nom": "Chariot de livres",
+   "type": "meuble",
+   "famille": "Chariot",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    79.3,
+    40.0,
+    105.0
+   ],
+   "triangles": 1360,
+   "fbx": "fbx/SM_lieu_chariot_livres.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 6,
+   "points": {},
+   "matieres": [
+    "interieur_caoutchouc",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.33,
+     "y": -10.0,
+     "z": 18.5,
+     "l": 70,
+     "p": 17,
+     "h": 30,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.33,
+     "y": 10.0,
+     "z": 18.5,
+     "l": 70,
+     "p": 17,
+     "h": 30,
+     "sorte": "livres",
+     "rz": 180.0
+    },
+    {
+     "x": 0.33,
+     "y": -10.0,
+     "z": 54.5,
+     "l": 70,
+     "p": 17,
+     "h": 30,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.33,
+     "y": 10.0,
+     "z": 54.5,
+     "l": 70,
+     "p": 17,
+     "h": 30,
+     "sorte": "livres",
+     "rz": 180.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_comptoir_caisse",
+   "nom": "Comptoir de caisse",
+   "type": "meuble",
+   "famille": "Comptoir",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    240.0,
+    89.3,
+    132.3
+   ],
+   "triangles": 4938,
+   "fbx": "fbx/SM_lieu_comptoir_caisse.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 3,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_affiches_lumineuses",
+    "interieur_chene",
+    "interieur_chene_clair",
+    "interieur_chrome",
+    "interieur_diode_rouge",
+    "interieur_laiton",
+    "interieur_laque_blanche",
+    "interieur_laque_corail",
+    "interieur_laque_creme",
+    "interieur_laque_jaune",
+    "interieur_laque_noire",
+    "interieur_laque_teal",
+    "interieur_laque_verte",
+    "interieur_neon",
+    "interieur_plastique_blanc",
+    "interieur_plastique_bleu",
+    "interieur_plastique_noir",
+    "interieur_plastique_rouge",
+    "interieur_verre",
+    "interieur_verre_fume"
+   ],
+   "tablettes": [
+    {
+     "x": -70.0,
+     "y": -33.65,
+     "z": 22.3,
+     "l": 63,
+     "p": 18.5,
+     "h": 17,
+     "sorte": "caisse",
+     "rz": 0.0
+    },
+    {
+     "x": -70.0,
+     "y": -32.15,
+     "z": 42.3,
+     "l": 63,
+     "p": 15.5,
+     "h": 17,
+     "sorte": "caisse",
+     "rz": 0.0
+    },
+    {
+     "x": -70.0,
+     "y": -30.65,
+     "z": 62.3,
+     "l": 63,
+     "p": 12.5,
+     "h": 17,
+     "sorte": "caisse",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_comptoir_chaud",
+   "nom": "Vitrine de pain et plats chauds",
+   "type": "meuble",
+   "famille": "Vitrine",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    120.0,
+    62.0,
+    153.0
+   ],
+   "triangles": 48220,
+   "fbx": "fbx/SM_lieu_comptoir_chaud.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 8,
+   "points": {},
+   "matieres": [
+    "interieur_chene",
+    "interieur_chene_clair",
+    "interieur_chocolat",
+    "interieur_creme",
+    "interieur_inox",
+    "interieur_laque_blanche",
+    "interieur_laque_corail",
+    "interieur_laque_noire",
+    "interieur_lumiere",
+    "interieur_pain",
+    "interieur_tissu_rose",
+    "interieur_verre"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_congelateur_vitre",
+   "nom": "Congélateur à glaces",
+   "type": "meuble",
+   "famille": "Froid",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    152.0,
+    72.0,
+    87.4
+   ],
+   "triangles": 16906,
+   "fbx": "fbx/SM_lieu_congelateur_vitre.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 7,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_chrome",
+    "interieur_laque_blanche",
+    "interieur_laque_jaune",
+    "interieur_laque_noire",
+    "interieur_laque_teal",
+    "interieur_plastique_blanc",
+    "interieur_plastique_bleu",
+    "interieur_plastique_noir",
+    "interieur_plastique_rouge",
+    "interieur_tissu_rose",
+    "interieur_verre"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_distributeur_lessive",
+   "nom": "Distributeur de lessive",
+   "type": "meuble",
+   "famille": "Distributeur",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    88.0,
+    49.7,
+    185.0
+   ],
+   "triangles": 354,
+   "fbx": "fbx/SM_lieu_distributeur_lessive.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 2,
+   "points": {},
+   "matieres": [
+    "interieur_affiches_lumineuses",
+    "interieur_chrome",
+    "interieur_laque_noire",
+    "interieur_plastique_bleu"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_echelle_bibliotheque",
+   "nom": "Échelle de bibliothèque",
+   "type": "meuble",
+   "famille": "Échelle",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    48.9,
+    61.1,
+    246.7
+   ],
+   "triangles": 1396,
+   "fbx": "fbx/SM_lieu_echelle_bibliotheque.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 3,
+   "points": {},
+   "matieres": [
+    "interieur_laiton",
+    "interieur_noyer"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_enseigne_coin_vert",
+   "nom": "Enseigne Coin Vert",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "mur",
+   "dimensions": [
+    302.8,
+    2.6,
+    49.8
+   ],
+   "triangles": 222,
+   "fbx": "fbx/SM_lieu_enseigne_coin_vert.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_affiches_lumineuses",
+    "interieur_laque_noire",
+    "interieur_laque_verte"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_etal_fruits",
+   "nom": "Étal de fruits et légumes",
+   "type": "meuble",
+   "famille": "Étal",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    150.0,
+    67.1,
+    148.0
+   ],
+   "triangles": 58896,
+   "fbx": "fbx/SM_lieu_etal_fruits.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 8,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_aubergine",
+    "interieur_cagette",
+    "interieur_carton",
+    "interieur_chene",
+    "interieur_citron",
+    "interieur_feuille",
+    "interieur_kiwi",
+    "interieur_laque_verte",
+    "interieur_noyer",
+    "interieur_orange_f",
+    "interieur_papier",
+    "interieur_patate",
+    "interieur_plastique_blanc",
+    "interieur_pomme",
+    "interieur_pomme_verte",
+    "interieur_tissu_marine",
+    "interieur_tissu_vert",
+    "interieur_tomate"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_extincteur_mural",
+   "nom": "Extincteur",
+   "type": "meuble",
+   "famille": "Sécurité",
+   "lieux": [
+    "laverie",
+    "lieux"
+   ],
+   "pose": "mur",
+   "dimensions": [
+    18.9,
+    19.5,
+    55.9
+   ],
+   "triangles": 1316,
+   "fbx": "fbx/SM_lieu_extincteur_mural.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_caoutchouc",
+    "interieur_laiton",
+    "interieur_laque_corail",
+    "interieur_laque_noire",
+    "interieur_papier"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_froid_ouvert",
+   "nom": "Armoire froide ouverte",
+   "type": "meuble",
+   "famille": "Froid",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    125.0,
+    81.4,
+    222.0
+   ],
+   "triangles": 3268,
+   "fbx": "fbx/SM_lieu_froid_ouvert.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_affiches_lumineuses",
+    "interieur_chrome",
+    "interieur_inox",
+    "interieur_laque_noire",
+    "interieur_lumiere_froide",
+    "interieur_plastique_blanc",
+    "interieur_plastique_gris"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": -1.3,
+     "z": 35.1,
+     "l": 114,
+     "p": 58,
+     "h": 32,
+     "sorte": "froid",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 5.7,
+     "z": 71.1,
+     "l": 114,
+     "p": 49,
+     "h": 30,
+     "sorte": "froid",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 7.7,
+     "z": 105.1,
+     "l": 114,
+     "p": 45,
+     "h": 30,
+     "sorte": "froid",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 9.7,
+     "z": 138.1,
+     "l": 114,
+     "p": 41,
+     "h": 28,
+     "sorte": "froid",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 11.7,
+     "z": 169.1,
+     "l": 114,
+     "p": 37,
+     "h": 26,
+     "sorte": "froid",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_froid_portes",
+   "nom": "Armoire froide vitrée",
+   "type": "meuble",
+   "famille": "Froid",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    150.0,
+    87.9,
+    222.0
+   ],
+   "triangles": 5664,
+   "fbx": "fbx/SM_lieu_froid_portes.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 10,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_affiches_lumineuses",
+    "interieur_chrome",
+    "interieur_inox",
+    "interieur_laque_noire",
+    "interieur_lumiere_froide",
+    "interieur_plastique_blanc",
+    "interieur_plastique_gris",
+    "interieur_verre"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 1.93,
+     "z": 35.1,
+     "l": 139,
+     "p": 58,
+     "h": 32,
+     "sorte": "froid",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 8.93,
+     "z": 71.1,
+     "l": 139,
+     "p": 49,
+     "h": 30,
+     "sorte": "froid",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 10.93,
+     "z": 105.1,
+     "l": 139,
+     "p": 45,
+     "h": 30,
+     "sorte": "froid",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 12.93,
+     "z": 138.1,
+     "l": 139,
+     "p": 41,
+     "h": 28,
+     "sorte": "froid",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 14.93,
+     "z": 169.1,
+     "l": 139,
+     "p": 37,
+     "h": 26,
+     "sorte": "froid",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_globe_terrestre",
+   "nom": "Grand globe",
+   "type": "meuble",
+   "famille": "Globe",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    83.2,
+    83.2,
+    117.2
+   ],
+   "triangles": 5870,
+   "fbx": "fbx/SM_lieu_globe_terrestre.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 4,
+   "points": {},
+   "matieres": [
+    "interieur_carton",
+    "interieur_chene",
+    "interieur_feuille",
+    "interieur_laiton",
+    "interieur_laque_creme",
+    "interieur_noyer",
+    "interieur_tissu_vert"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_gondole",
+   "nom": "Gondole de magasin",
+   "type": "meuble",
+   "famille": "Rayon",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    100.0,
+    94.5,
+    152.0
+   ],
+   "triangles": 5384,
+   "fbx": "fbx/SM_lieu_gondole.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laque_blanche",
+    "interieur_laque_grise",
+    "interieur_laque_noire",
+    "interieur_laque_verte",
+    "interieur_plastique_blanc"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": -24.0,
+     "z": 15.7,
+     "l": 93,
+     "p": 40,
+     "h": 36,
+     "sorte": "gondole",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": -21.0,
+     "z": 56.1,
+     "l": 93,
+     "p": 34,
+     "h": 29,
+     "sorte": "gondole",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": -20.0,
+     "z": 89.1,
+     "l": 93,
+     "p": 32,
+     "h": 27,
+     "sorte": "gondole",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": -19.0,
+     "z": 120.1,
+     "l": 93,
+     "p": 30,
+     "h": 32,
+     "sorte": "gondole",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 24.0,
+     "z": 15.7,
+     "l": 93,
+     "p": 40,
+     "h": 36,
+     "sorte": "gondole",
+     "rz": 180.0
+    },
+    {
+     "x": 0.0,
+     "y": 21.0,
+     "z": 56.1,
+     "l": 93,
+     "p": 34,
+     "h": 29,
+     "sorte": "gondole",
+     "rz": 180.0
+    },
+    {
+     "x": 0.0,
+     "y": 20.0,
+     "z": 89.1,
+     "l": 93,
+     "p": 32,
+     "h": 27,
+     "sorte": "gondole",
+     "rz": 180.0
+    },
+    {
+     "x": 0.0,
+     "y": 19.0,
+     "z": 120.1,
+     "l": 93,
+     "p": 30,
+     "h": 32,
+     "sorte": "gondole",
+     "rz": 180.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_gondole_tete",
+   "nom": "Tête de gondole",
+   "type": "meuble",
+   "famille": "Rayon",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    92.4,
+    46.0,
+    185.0
+   ],
+   "triangles": 758,
+   "fbx": "fbx/SM_lieu_gondole_tete.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 8,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_chene_clair",
+    "interieur_laque_blanche",
+    "interieur_laque_corail",
+    "interieur_laque_creme",
+    "interieur_laque_noire",
+    "interieur_plastique_blanc"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 15.7,
+     "l": 84,
+     "p": 37,
+     "h": 36,
+     "sorte": "tete",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 56.1,
+     "l": 84,
+     "p": 37,
+     "h": 29,
+     "sorte": "tete",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 90.1,
+     "l": 84,
+     "p": 37,
+     "h": 29,
+     "sorte": "tete",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 124.1,
+     "l": 84,
+     "p": 37,
+     "h": 34,
+     "sorte": "tete",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_horloge_galerie",
+   "nom": "Grande horloge",
+   "type": "meuble",
+   "famille": "Horloge",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "mur",
+   "dimensions": [
+    103.5,
+    10.2,
+    103.5
+   ],
+   "triangles": 2096,
+   "fbx": "fbx/SM_lieu_horloge_galerie.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_horloge_laverie",
+   "nom": "Horloge",
+   "type": "meuble",
+   "famille": "Horloge",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "mur",
+   "dimensions": [
+    39.2,
+    5.0,
+    39.2
+   ],
+   "triangles": 560,
+   "fbx": "fbx/SM_lieu_horloge_laverie.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laque_noire",
+    "interieur_verre"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_laveuse_geante_1",
+   "nom": "Machine à laver maxi 18 kg",
+   "type": "meuble",
+   "famille": "Lave-linge",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    92.6,
+    100.7,
+    142.0
+   ],
+   "triangles": 9150,
+   "fbx": "fbx/SM_lieu_laveuse_geante_1.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_acier",
+    "interieur_affiches",
+    "interieur_affiches_lumineuses",
+    "interieur_caoutchouc_gris",
+    "interieur_chrome",
+    "interieur_diode",
+    "interieur_inox",
+    "interieur_laque_blanche",
+    "interieur_laque_corail",
+    "interieur_laque_jaune",
+    "interieur_laque_noire",
+    "interieur_neon",
+    "interieur_plastique_noir",
+    "interieur_tissu_blanc",
+    "interieur_tissu_bleu",
+    "interieur_tissu_corail",
+    "interieur_tissu_jaune",
+    "interieur_verre"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_laveuse_geante_2",
+   "nom": "Machine à laver maxi 18 kg",
+   "type": "meuble",
+   "famille": "Lave-linge",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    92.6,
+    100.7,
+    142.0
+   ],
+   "triangles": 6238,
+   "fbx": "fbx/SM_lieu_laveuse_geante_2.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_acier",
+    "interieur_affiches",
+    "interieur_affiches_lumineuses",
+    "interieur_caoutchouc_gris",
+    "interieur_chrome",
+    "interieur_diode",
+    "interieur_inox",
+    "interieur_laque_blanche",
+    "interieur_laque_corail",
+    "interieur_laque_jaune",
+    "interieur_laque_noire",
+    "interieur_neon",
+    "interieur_plastique_noir",
+    "interieur_verre"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_laveuse_pro_1",
+   "nom": "Machine à laver pro 11 kg",
+   "type": "meuble",
+   "famille": "Lave-linge",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    72.6,
+    86.7,
+    128.0
+   ],
+   "triangles": 8422,
+   "fbx": "fbx/SM_lieu_laveuse_pro_1.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_acier",
+    "interieur_affiches",
+    "interieur_affiches_lumineuses",
+    "interieur_caoutchouc_gris",
+    "interieur_chrome",
+    "interieur_diode",
+    "interieur_inox",
+    "interieur_laque_blanche",
+    "interieur_laque_corail",
+    "interieur_laque_noire",
+    "interieur_laque_teal",
+    "interieur_neon",
+    "interieur_plastique_noir",
+    "interieur_tissu_blanc",
+    "interieur_tissu_bleu",
+    "interieur_tissu_corail",
+    "interieur_verre"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_laveuse_pro_2",
+   "nom": "Machine à laver pro 11 kg",
+   "type": "meuble",
+   "famille": "Lave-linge",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    72.6,
+    86.7,
+    128.0
+   ],
+   "triangles": 6238,
+   "fbx": "fbx/SM_lieu_laveuse_pro_2.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_acier",
+    "interieur_affiches",
+    "interieur_affiches_lumineuses",
+    "interieur_caoutchouc_gris",
+    "interieur_chrome",
+    "interieur_diode",
+    "interieur_inox",
+    "interieur_laque_blanche",
+    "interieur_laque_corail",
+    "interieur_laque_noire",
+    "interieur_neon",
+    "interieur_plastique_noir",
+    "interieur_verre"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_laveuse_pro_3",
+   "nom": "Machine à laver pro 11 kg",
+   "type": "meuble",
+   "famille": "Lave-linge",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    72.6,
+    86.7,
+    128.0
+   ],
+   "triangles": 7694,
+   "fbx": "fbx/SM_lieu_laveuse_pro_3.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_acier",
+    "interieur_affiches",
+    "interieur_affiches_lumineuses",
+    "interieur_caoutchouc_gris",
+    "interieur_chrome",
+    "interieur_diode",
+    "interieur_inox",
+    "interieur_laque_blanche",
+    "interieur_laque_corail",
+    "interieur_laque_noire",
+    "interieur_laque_teal",
+    "interieur_neon",
+    "interieur_plastique_noir",
+    "interieur_tissu_jaune",
+    "interieur_tissu_marine",
+    "interieur_verre"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_laveuse_pro_4",
+   "nom": "Machine à laver pro 11 kg",
+   "type": "meuble",
+   "famille": "Lave-linge",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    72.6,
+    86.7,
+    128.0
+   ],
+   "triangles": 8422,
+   "fbx": "fbx/SM_lieu_laveuse_pro_4.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_acier",
+    "interieur_affiches",
+    "interieur_affiches_lumineuses",
+    "interieur_caoutchouc_gris",
+    "interieur_chrome",
+    "interieur_diode",
+    "interieur_inox",
+    "interieur_laque_blanche",
+    "interieur_laque_corail",
+    "interieur_laque_noire",
+    "interieur_neon",
+    "interieur_plastique_noir",
+    "interieur_tissu_blanc",
+    "interieur_tissu_rose",
+    "interieur_tissu_vert",
+    "interieur_verre"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_laveuse_pro_5",
+   "nom": "Machine à laver pro 11 kg",
+   "type": "meuble",
+   "famille": "Lave-linge",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    72.6,
+    86.7,
+    128.0
+   ],
+   "triangles": 6238,
+   "fbx": "fbx/SM_lieu_laveuse_pro_5.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_acier",
+    "interieur_affiches",
+    "interieur_affiches_lumineuses",
+    "interieur_caoutchouc_gris",
+    "interieur_chrome",
+    "interieur_diode",
+    "interieur_inox",
+    "interieur_laque_blanche",
+    "interieur_laque_corail",
+    "interieur_laque_noire",
+    "interieur_laque_teal",
+    "interieur_neon",
+    "interieur_plastique_noir",
+    "interieur_verre"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_laveuse_pro_6",
+   "nom": "Machine à laver pro 11 kg",
+   "type": "meuble",
+   "famille": "Lave-linge",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    72.6,
+    86.7,
+    128.0
+   ],
+   "triangles": 7694,
+   "fbx": "fbx/SM_lieu_laveuse_pro_6.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_acier",
+    "interieur_affiches",
+    "interieur_affiches_lumineuses",
+    "interieur_caoutchouc_gris",
+    "interieur_chrome",
+    "interieur_diode",
+    "interieur_inox",
+    "interieur_laque_blanche",
+    "interieur_laque_corail",
+    "interieur_laque_noire",
+    "interieur_neon",
+    "interieur_plastique_noir",
+    "interieur_tissu_corail",
+    "interieur_tissu_gris",
+    "interieur_verre"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_lustre_couronne",
+   "nom": "Lustre à couronne",
+   "type": "meuble",
+   "famille": "Lustre",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "plafond",
+   "dimensions": [
+    140.0,
+    140.0,
+    155.2
+   ],
+   "triangles": 15180,
+   "fbx": "fbx/SM_lieu_lustre_couronne.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 6,
+   "points": {},
+   "matieres": [
+    "interieur_laiton",
+    "interieur_lumiere"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_machine_cafe_libre",
+   "nom": "Machine à café libre-service",
+   "type": "meuble",
+   "famille": "Machine à café",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    100.0,
+    68.6,
+    151.4
+   ],
+   "triangles": 9770,
+   "fbx": "fbx/SM_lieu_machine_cafe_libre.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 4,
+   "points": {},
+   "matieres": [
+    "interieur_affiches_lumineuses",
+    "interieur_carton",
+    "interieur_chene",
+    "interieur_chrome",
+    "interieur_inox",
+    "interieur_laiton",
+    "interieur_laque_corail",
+    "interieur_laque_noire",
+    "interieur_laque_teal",
+    "interieur_laque_verte",
+    "interieur_marbre",
+    "interieur_papier",
+    "interieur_plastique_noir"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_meuble_fiches",
+   "nom": "Meuble à fiches",
+   "type": "meuble",
+   "famille": "Rangement",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    134.4,
+    53.2,
+    121.0
+   ],
+   "triangles": 9944,
+   "fbx": "fbx/SM_lieu_meuble_fiches.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 2,
+   "points": {},
+   "matieres": [
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce",
+    "interieur_papier"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_paniers_courses",
+   "nom": "Pile de paniers",
+   "type": "meuble",
+   "famille": "Panier",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    52.0,
+    38.0,
+    70.9
+   ],
+   "triangles": 1762,
+   "fbx": "fbx/SM_lieu_paniers_courses.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 3,
+   "points": {},
+   "matieres": [
+    "interieur_chrome",
+    "interieur_plastique_noir",
+    "interieur_plastique_vert"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_panneau_boissons",
+   "nom": "Panneau de rayon suspendu",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "plafond",
+   "dimensions": [
+    104.0,
+    2.7,
+    62.0
+   ],
+   "triangles": 88,
+   "fbx": "fbx/SM_lieu_panneau_boissons.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 3,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_chrome",
+    "interieur_laque_noire"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_panneau_dejeuner",
+   "nom": "Panneau de rayon suspendu",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "plafond",
+   "dimensions": [
+    104.0,
+    2.7,
+    62.0
+   ],
+   "triangles": 88,
+   "fbx": "fbx/SM_lieu_panneau_dejeuner.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 3,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_chrome",
+    "interieur_laque_noire"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_panneau_epicerie",
+   "nom": "Panneau de rayon suspendu",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "plafond",
+   "dimensions": [
+    104.0,
+    2.7,
+    62.0
+   ],
+   "triangles": 88,
+   "fbx": "fbx/SM_lieu_panneau_epicerie.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 3,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_chrome",
+    "interieur_laque_noire"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_panneau_frais",
+   "nom": "Panneau de rayon suspendu",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "plafond",
+   "dimensions": [
+    104.0,
+    2.7,
+    62.0
+   ],
+   "triangles": 88,
+   "fbx": "fbx/SM_lieu_panneau_frais.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 3,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_chrome",
+    "interieur_laque_noire"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_panneau_snacks",
+   "nom": "Panneau de rayon suspendu",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "plafond",
+   "dimensions": [
+    104.0,
+    2.7,
+    62.0
+   ],
+   "triangles": 88,
+   "fbx": "fbx/SM_lieu_panneau_snacks.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 3,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_chrome",
+    "interieur_laque_noire"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_panneau_sortie",
+   "nom": "Panneau de sortie",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "mur",
+   "dimensions": [
+    37.6,
+    2.6,
+    19.6
+   ],
+   "triangles": 222,
+   "fbx": "fbx/SM_lieu_panneau_sortie.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_affiches_lumineuses",
+    "interieur_laque_noire",
+    "interieur_plastique_blanc"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_piles_linge",
+   "nom": "Piles de linge plié",
+   "type": "meuble",
+   "famille": "Linge",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "table",
+   "dimensions": [
+    84.5,
+    32.2,
+    25.9
+   ],
+   "triangles": 23040,
+   "fbx": "fbx/SM_lieu_piles_linge.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 3,
+   "points": {},
+   "matieres": [
+    "interieur_tissu_blanc",
+    "interieur_tissu_corail",
+    "interieur_tissu_gris",
+    "interieur_tissu_jaune",
+    "interieur_tissu_marine",
+    "interieur_tissu_rose"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_poubelle_inox",
+   "nom": "Poubelle inox",
+   "type": "meuble",
+   "famille": "Poubelle",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    36.1,
+    39.1,
+    67.0
+   ],
+   "triangles": 1608,
+   "fbx": "fbx/SM_lieu_poubelle_inox.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 3,
+   "points": {},
+   "matieres": [
+    "interieur_chrome",
+    "interieur_inox",
+    "interieur_laque_noire",
+    "interieur_plastique_noir"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_promo_glace",
+   "nom": "Affiche glaces",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "mur",
+   "dimensions": [
+    52.0,
+    2.6,
+    72.0
+   ],
+   "triangles": 222,
+   "fbx": "fbx/SM_lieu_promo_glace.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_chrome",
+    "interieur_laque_noire"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_promo_ramen",
+   "nom": "Affiche ramen",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "mur",
+   "dimensions": [
+    52.0,
+    2.6,
+    72.0
+   ],
+   "triangles": 222,
+   "fbx": "fbx/SM_lieu_promo_ramen.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_chrome",
+    "interieur_laque_noire"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_promo_the",
+   "nom": "Affiche thé",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "mur",
+   "dimensions": [
+    52.0,
+    2.6,
+    72.0
+   ],
+   "triangles": 222,
+   "fbx": "fbx/SM_lieu_promo_the.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_chrome",
+    "interieur_laque_noire"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_rayon_mural_vide",
+   "nom": "Rayon mural éclairé",
+   "type": "meuble",
+   "famille": "Rayon",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    100.4,
+    48.7,
+    216.0
+   ],
+   "triangles": 3706,
+   "fbx": "fbx/SM_lieu_rayon_mural_vide.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 10,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laque_blanche",
+    "interieur_laque_grise",
+    "interieur_laque_noire",
+    "interieur_laque_verte",
+    "interieur_lumiere_froide",
+    "interieur_plastique_blanc"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 0.35,
+     "z": 15.7,
+     "l": 94,
+     "p": 40,
+     "h": 36,
+     "sorte": "mural",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 2.85,
+     "z": 56.1,
+     "l": 94,
+     "p": 35,
+     "h": 29,
+     "sorte": "mural",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 3.85,
+     "z": 89.1,
+     "l": 94,
+     "p": 33,
+     "h": 28,
+     "sorte": "mural",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.85,
+     "z": 121.1,
+     "l": 94,
+     "p": 31,
+     "h": 27,
+     "sorte": "mural",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 5.85,
+     "z": 152.1,
+     "l": 94,
+     "p": 29,
+     "h": 30,
+     "sorte": "mural",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_arts",
+   "nom": "Rayonnage en noyer",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    272.0
+   ],
+   "triangles": 3726,
+   "fbx": "fbx/SM_lieu_rayonnage_arts.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 10,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 72.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 102.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 133.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 164.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 194.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 225.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_bd",
+   "nom": "Rayonnage en noyer",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    272.0
+   ],
+   "triangles": 3726,
+   "fbx": "fbx/SM_lieu_rayonnage_bd.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 10,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 72.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 102.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 133.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 164.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 194.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 225.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_haut_arts",
+   "nom": "Rayonnage de galerie",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    236.0
+   ],
+   "triangles": 3638,
+   "fbx": "fbx/SM_lieu_rayonnage_haut_arts.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 58.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 90.45,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 122.85,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 155.25,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 187.65,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_haut_bd",
+   "nom": "Rayonnage de galerie",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    236.0
+   ],
+   "triangles": 3638,
+   "fbx": "fbx/SM_lieu_rayonnage_haut_bd.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 58.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 90.45,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 122.85,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 155.25,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 187.65,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_haut_histoire",
+   "nom": "Rayonnage de galerie",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    236.0
+   ],
+   "triangles": 3638,
+   "fbx": "fbx/SM_lieu_rayonnage_haut_histoire.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 58.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 90.45,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 122.85,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 155.25,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 187.65,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_haut_poesie",
+   "nom": "Rayonnage de galerie",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    236.0
+   ],
+   "triangles": 3638,
+   "fbx": "fbx/SM_lieu_rayonnage_haut_poesie.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 58.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 90.45,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 122.85,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 155.25,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 187.65,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_haut_romans",
+   "nom": "Rayonnage de galerie",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    236.0
+   ],
+   "triangles": 3638,
+   "fbx": "fbx/SM_lieu_rayonnage_haut_romans.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 58.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 90.45,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 122.85,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 155.25,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 187.65,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_haut_romans2",
+   "nom": "Rayonnage de galerie",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    236.0
+   ],
+   "triangles": 3638,
+   "fbx": "fbx/SM_lieu_rayonnage_haut_romans2.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 58.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 90.45,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 122.85,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 155.25,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 187.65,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_haut_sciences",
+   "nom": "Rayonnage de galerie",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    236.0
+   ],
+   "triangles": 3638,
+   "fbx": "fbx/SM_lieu_rayonnage_haut_sciences.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 58.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 90.45,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 122.85,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 155.25,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 187.65,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_haut_voyages",
+   "nom": "Rayonnage de galerie",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    236.0
+   ],
+   "triangles": 3638,
+   "fbx": "fbx/SM_lieu_rayonnage_haut_voyages.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 9,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 58.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 90.45,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 122.85,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 155.25,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 187.65,
+     "l": 114.6,
+     "p": 29,
+     "h": 29.4,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_histoire",
+   "nom": "Rayonnage en noyer",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    272.0
+   ],
+   "triangles": 3726,
+   "fbx": "fbx/SM_lieu_rayonnage_histoire.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 10,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 72.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 102.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 133.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 164.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 194.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 225.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_poesie",
+   "nom": "Rayonnage en noyer",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    272.0
+   ],
+   "triangles": 3726,
+   "fbx": "fbx/SM_lieu_rayonnage_poesie.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 10,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 72.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 102.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 133.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 164.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 194.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 225.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_romans",
+   "nom": "Rayonnage en noyer",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    272.0
+   ],
+   "triangles": 3726,
+   "fbx": "fbx/SM_lieu_rayonnage_romans.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 10,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 72.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 102.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 133.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 164.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 194.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 225.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_romans2",
+   "nom": "Rayonnage en noyer",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    272.0
+   ],
+   "triangles": 3726,
+   "fbx": "fbx/SM_lieu_rayonnage_romans2.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 10,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 72.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 102.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 133.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 164.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 194.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 225.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_sciences",
+   "nom": "Rayonnage en noyer",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    272.0
+   ],
+   "triangles": 3726,
+   "fbx": "fbx/SM_lieu_rayonnage_sciences.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 10,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 72.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 102.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 133.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 164.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 194.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 225.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_rayonnage_voyages",
+   "nom": "Rayonnage en noyer",
+   "type": "meuble",
+   "famille": "Bibliothèque",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    144.0,
+    46.0,
+    272.0
+   ],
+   "triangles": 3726,
+   "fbx": "fbx/SM_lieu_rayonnage_voyages.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 10,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton",
+    "interieur_noyer",
+    "interieur_noyer_fonce"
+   ],
+   "tablettes": [
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 72.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 102.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 133.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 164.05,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 194.72,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    },
+    {
+     "x": 0.0,
+     "y": 4.0,
+     "z": 225.38,
+     "l": 114.6,
+     "p": 29,
+     "h": 27.67,
+     "sorte": "livres",
+     "rz": 0.0
+    }
+   ]
+  },
+  {
+   "id": "lieu_sechoir_double_1",
+   "nom": "Séchoirs superposés",
+   "type": "meuble",
+   "famille": "Sèche-linge",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    82.6,
+    92.7,
+    208.6
+   ],
+   "triangles": 10224,
+   "fbx": "fbx/SM_lieu_sechoir_double_1.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 10,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_affiches_lumineuses",
+    "interieur_caoutchouc_gris",
+    "interieur_chrome",
+    "interieur_inox",
+    "interieur_laque_blanche",
+    "interieur_laque_corail",
+    "interieur_laque_noire",
+    "interieur_plastique_noir",
+    "interieur_tissu_blanc",
+    "interieur_tissu_rose",
+    "interieur_verre"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_sechoir_double_2",
+   "nom": "Séchoirs superposés",
+   "type": "meuble",
+   "famille": "Sèche-linge",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    82.6,
+    92.7,
+    208.6
+   ],
+   "triangles": 10952,
+   "fbx": "fbx/SM_lieu_sechoir_double_2.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 10,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_affiches_lumineuses",
+    "interieur_caoutchouc_gris",
+    "interieur_chrome",
+    "interieur_inox",
+    "interieur_laque_blanche",
+    "interieur_laque_corail",
+    "interieur_laque_noire",
+    "interieur_plastique_noir",
+    "interieur_tissu_blanc",
+    "interieur_tissu_bleu",
+    "interieur_tissu_gris",
+    "interieur_verre"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_sechoir_double_3",
+   "nom": "Séchoirs superposés",
+   "type": "meuble",
+   "famille": "Sèche-linge",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    82.6,
+    92.7,
+    208.6
+   ],
+   "triangles": 11680,
+   "fbx": "fbx/SM_lieu_sechoir_double_3.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 10,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_affiches_lumineuses",
+    "interieur_caoutchouc_gris",
+    "interieur_chrome",
+    "interieur_inox",
+    "interieur_laque_blanche",
+    "interieur_laque_corail",
+    "interieur_laque_noire",
+    "interieur_plastique_noir",
+    "interieur_tissu_blanc",
+    "interieur_tissu_jaune",
+    "interieur_tissu_marine",
+    "interieur_tissu_vert",
+    "interieur_verre"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_sieges_poutre",
+   "nom": "Sièges sur poutre",
+   "type": "meuble",
+   "famille": "Banc",
+   "lieux": [
+    "laverie",
+    "gare"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    214.0,
+    50.1,
+    83.0
+   ],
+   "triangles": 7724,
+   "fbx": "fbx/SM_lieu_sieges_poutre.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 2,
+   "points": {
+    "assise_1": [
+     -81.0,
+     -3.04,
+     44.0
+    ],
+    "assise_2": [
+     -27.0,
+     -3.04,
+     44.0
+    ],
+    "assise_3": [
+     27.0,
+     -3.04,
+     44.0
+    ],
+    "assise_4": [
+     81.0,
+     -3.04,
+     44.0
+    ]
+   },
+   "matieres": [
+    "interieur_chrome",
+    "interieur_laque_corail",
+    "interieur_laque_jaune",
+    "interieur_laque_noire",
+    "interieur_laque_teal"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_spot_rail",
+   "nom": "Rail de spots",
+   "type": "meuble",
+   "famille": "Spot",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "plafond",
+   "dimensions": [
+    220.0,
+    18.9,
+    40.2
+   ],
+   "triangles": 1844,
+   "fbx": "fbx/SM_lieu_spot_rail.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_laque_noire",
+    "interieur_lumiere"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_table_lecture",
+   "nom": "Table de lecture",
+   "type": "meuble",
+   "famille": "Table",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    260.0,
+    116.0,
+    114.7
+   ],
+   "triangles": 15512,
+   "fbx": "fbx/SM_lieu_table_lecture.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 4,
+   "points": {
+    "lampe_1": [
+     -68.0,
+     -20.0,
+     108.12
+    ],
+    "lampe_2": [
+     -68.0,
+     20.0,
+     108.12
+    ],
+    "lampe_3": [
+     68.0,
+     -20.0,
+     108.12
+    ],
+    "lampe_4": [
+     68.0,
+     20.0,
+     108.12
+    ]
+   },
+   "matieres": [
+    "interieur_cuir_vert",
+    "interieur_laiton",
+    "interieur_lumiere",
+    "interieur_noyer",
+    "interieur_noyer_fonce",
+    "interieur_verre_vert"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_table_pliage",
+   "nom": "Table de pliage",
+   "type": "meuble",
+   "famille": "Table",
+   "lieux": [
+    "laverie"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    184.0,
+    74.0,
+    90.0
+   ],
+   "triangles": 1724,
+   "fbx": "fbx/SM_lieu_table_pliage.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 3,
+   "points": {},
+   "matieres": [
+    "interieur_caoutchouc",
+    "interieur_chene_clair",
+    "interieur_chrome",
+    "interieur_inox",
+    "interieur_laque_blanche"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_tableau_pont",
+   "nom": "Tableau encadré",
+   "type": "meuble",
+   "famille": "Affiche",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "pose": "mur",
+   "dimensions": [
+    131.6,
+    2.6,
+    95.6
+   ],
+   "triangles": 222,
+   "fbx": "fbx/SM_lieu_tableau_pont.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 5,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_laiton_mat",
+    "interieur_laque_noire"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "lieu_tapis_accueil",
+   "nom": "Tapis d’entrée",
+   "type": "meuble",
+   "famille": "Tapis",
+   "lieux": [
+    "epicerie",
+    "supermarche",
+    "superette"
+   ],
+   "pose": "sol",
+   "dimensions": [
+    150.0,
+    84.0,
+    0.9
+   ],
+   "triangles": 46,
+   "fbx": "fbx/SM_lieu_tapis_accueil.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {},
+   "matieres": [
+    "interieur_affiches",
+    "interieur_caoutchouc"
+   ],
+   "tablettes": []
+  },
+  {
+   "id": "interieur_livre_000",
+   "nom": "Demain, la mer",
+   "type": "livre",
+   "titre": "Demain, la mer",
+   "auteur": "Éva Lindor",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.2,
+    14.0,
+    19.5
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_000.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     9.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_001",
+   "nom": "Le silence des ascenseurs",
+   "type": "livre",
+   "titre": "Le silence des ascenseurs",
+   "auteur": "Judith Bram",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.1,
+    14.0,
+    19.5
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_001.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     9.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_002",
+   "nom": "Mémoires d’un allumeur",
+   "type": "livre",
+   "titre": "Mémoires d’un allumeur",
+   "auteur": "L. Tersac",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.8,
+    18.0,
+    25
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_002.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_003",
+   "nom": "Le vent dans les câbles",
+   "type": "livre",
+   "titre": "Le vent dans les câbles",
+   "auteur": "Oscar Delting",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.3,
+    13.0,
+    18
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_003.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     9.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_004",
+   "nom": "Thés du monde",
+   "type": "livre",
+   "titre": "Thés du monde",
+   "auteur": "Y. Senzaki",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.1,
+    21.0,
+    25
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_004.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_005",
+   "nom": "Trois chats et un violon",
+   "type": "livre",
+   "titre": "Trois chats et un violon",
+   "auteur": "Milo Peyrac",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.2,
+    13.0,
+    18
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_005.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     9.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_006",
+   "nom": "Dessiner la figure",
+   "type": "livre",
+   "titre": "Dessiner la figure",
+   "auteur": "C. Valade",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.5,
+    24.4,
+    29
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_006.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_007",
+   "nom": "NEON RUNNER",
+   "type": "livre",
+   "titre": "NEON RUNNER",
+   "auteur": "Ryo Hanabi",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_007.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_008",
+   "nom": "La Sorcière du 5e",
+   "type": "livre",
+   "titre": "La Sorcière du 5e",
+   "auteur": "Emi Sorano",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_008.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_009",
+   "nom": "NEON RUNNER",
+   "type": "livre",
+   "titre": "NEON RUNNER",
+   "auteur": "Ryo Hanabi",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_009.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_010",
+   "nom": "Rail Zéro",
+   "type": "livre",
+   "titre": "Rail Zéro",
+   "auteur": "Jun Arata",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_010.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_011",
+   "nom": "La ville sous les toits",
+   "type": "livre",
+   "titre": "La ville sous les toits",
+   "auteur": "Mara Vellin",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.8,
+    16.2,
+    22.5
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_011.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.2
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_012",
+   "nom": "Affiches 1950",
+   "type": "livre",
+   "titre": "Affiches 1950",
+   "auteur": "Musée des Enseignes",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.6,
+    24.4,
+    29
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_012.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_013",
+   "nom": "Encyclopédie d’Astropolis",
+   "type": "livre",
+   "titre": "Encyclopédie d’Astropolis",
+   "auteur": "D",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    20.2,
+    28
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_013.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_014",
+   "nom": "Encyclopédie d’Astropolis",
+   "type": "livre",
+   "titre": "Encyclopédie d’Astropolis",
+   "auteur": "B",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    20.2,
+    28
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_014.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_015",
+   "nom": "Nos vies en néon",
+   "type": "livre",
+   "titre": "Nos vies en néon",
+   "auteur": "Yuna Morel",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.0,
+    16.2,
+    22.5
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_015.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.2
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_016",
+   "nom": "Orbital Hearts",
+   "type": "livre",
+   "titre": "Orbital Hearts",
+   "auteur": "Rin Mizuki",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_016.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_017",
+   "nom": "La femme au parapluie rouge",
+   "type": "livre",
+   "titre": "La femme au parapluie rouge",
+   "auteur": "Gaspard Niel",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.0,
+    13.0,
+    18
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_017.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     9.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_018",
+   "nom": "Fables",
+   "type": "livre",
+   "titre": "Fables",
+   "auteur": "L. Tersac",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.9,
+    15.1,
+    21
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_018.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     10.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_019",
+   "nom": "Poésies",
+   "type": "livre",
+   "titre": "Poésies",
+   "auteur": "H. Vauquelin",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.0,
+    18.0,
+    25
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_019.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_020",
+   "nom": "Cuisine du port",
+   "type": "livre",
+   "titre": "Cuisine du port",
+   "auteur": "Chef Baldo",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.6,
+    18.0,
+    25
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_020.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_021",
+   "nom": "GARAGE 88",
+   "type": "livre",
+   "titre": "GARAGE 88",
+   "auteur": "Dan Koba",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_021.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_022",
+   "nom": "Atlas des nuages",
+   "type": "livre",
+   "titre": "Atlas des nuages",
+   "auteur": "P. Imbert",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.9,
+    16.6,
+    23
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_022.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_023",
+   "nom": "Théâtre",
+   "type": "livre",
+   "titre": "Théâtre",
+   "auteur": "Anne de Brume",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.6,
+    16.6,
+    23
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_023.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_024",
+   "nom": "Chroniques",
+   "type": "livre",
+   "titre": "Chroniques",
+   "auteur": "H. Vauquelin",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.0,
+    18.0,
+    25
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_024.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_025",
+   "nom": "Océans",
+   "type": "livre",
+   "titre": "Océans",
+   "auteur": "V. Kermadec",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.7,
+    18.7,
+    26
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_025.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     13.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_026",
+   "nom": "Chat, café, crime",
+   "type": "livre",
+   "titre": "Chat, café, crime",
+   "auteur": "Nana Orimo",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_026.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_027",
+   "nom": "Vélos",
+   "type": "livre",
+   "titre": "Vélos",
+   "auteur": "L’Atelier du Pignon",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.7,
+    24.4,
+    29
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_027.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_028",
+   "nom": "Encyclopédie d’Astropolis",
+   "type": "livre",
+   "titre": "Encyclopédie d’Astropolis",
+   "auteur": "L",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    20.2,
+    28
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_028.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_029",
+   "nom": "Mobilier 1970",
+   "type": "livre",
+   "titre": "Mobilier 1970",
+   "auteur": "R. Castel",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    21.0,
+    25
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_029.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_030",
+   "nom": "Minuit, place des Grues",
+   "type": "livre",
+   "titre": "Minuit, place des Grues",
+   "auteur": "Lou Santerre",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.4,
+    13.0,
+    18
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_030.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     9.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_031",
+   "nom": "L’eau et la ville",
+   "type": "livre",
+   "titre": "L’eau et la ville",
+   "auteur": "N. Haddad",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.9,
+    17.3,
+    24
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_031.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_032",
+   "nom": "Le cerveau et la nuit",
+   "type": "livre",
+   "titre": "Le cerveau et la nuit",
+   "auteur": "D. Wexler",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.0,
+    17.3,
+    24
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_032.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_033",
+   "nom": "Les amants du viaduc",
+   "type": "livre",
+   "titre": "Les amants du viaduc",
+   "auteur": "Victor Lanne",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.5,
+    15.1,
+    21
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_033.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     10.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_034",
+   "nom": "Voyage en haute mer",
+   "type": "livre",
+   "titre": "Voyage en haute mer",
+   "auteur": "H. Vauquelin",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.5,
+    18.0,
+    25
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_034.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_035",
+   "nom": "GARAGE 88",
+   "type": "livre",
+   "titre": "GARAGE 88",
+   "auteur": "Dan Koba",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_035.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_036",
+   "nom": "Chats de gouttière",
+   "type": "livre",
+   "titre": "Chats de gouttière",
+   "auteur": "Collectif Moustache",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.4,
+    22.7,
+    27
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_036.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     13.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_037",
+   "nom": "Encyclopédie d’Astropolis",
+   "type": "livre",
+   "titre": "Encyclopédie d’Astropolis",
+   "auteur": "G",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    20.2,
+    28
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_037.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_038",
+   "nom": "Histoire naturelle",
+   "type": "livre",
+   "titre": "Histoire naturelle",
+   "auteur": "L. Tersac",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.0,
+    18.0,
+    25
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_038.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_039",
+   "nom": "Sous la verrière",
+   "type": "livre",
+   "titre": "Sous la verrière",
+   "auteur": "Alma Quérin",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.5,
+    15.1,
+    21
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_039.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     10.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_040",
+   "nom": "L’homme qui comptait les ponts",
+   "type": "livre",
+   "titre": "L’homme qui comptait les ponts",
+   "auteur": "Marius Oyen",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.0,
+    13.0,
+    18
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_040.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     9.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_041",
+   "nom": "Géométrie sensible",
+   "type": "livre",
+   "titre": "Géométrie sensible",
+   "auteur": "T. Akane",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    17.3,
+    24
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_041.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_042",
+   "nom": "Rail Zéro",
+   "type": "livre",
+   "titre": "Rail Zéro",
+   "auteur": "Jun Arata",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_042.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_043",
+   "nom": "Le vivant",
+   "type": "livre",
+   "titre": "Le vivant",
+   "auteur": "F. Garnier",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    17.3,
+    24
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_043.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_044",
+   "nom": "Encyclopédie d’Astropolis",
+   "type": "livre",
+   "titre": "Encyclopédie d’Astropolis",
+   "auteur": "E",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    20.2,
+    28
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_044.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_045",
+   "nom": "Encyclopédie d’Astropolis",
+   "type": "livre",
+   "titre": "Encyclopédie d’Astropolis",
+   "auteur": "I",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    20.2,
+    28
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_045.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_046",
+   "nom": "Tragédies",
+   "type": "livre",
+   "titre": "Tragédies",
+   "auteur": "Anne de Brume",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.8,
+    18.0,
+    25
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_046.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_047",
+   "nom": "Le goût de la pluie",
+   "type": "livre",
+   "titre": "Le goût de la pluie",
+   "auteur": "Sana Orell",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.7,
+    16.2,
+    22.5
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_047.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.2
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_048",
+   "nom": "Architecture de verre",
+   "type": "livre",
+   "titre": "Architecture de verre",
+   "auteur": "K. Lindqvist",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.2,
+    20.9,
+    29
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_048.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_049",
+   "nom": "Club du toit",
+   "type": "livre",
+   "titre": "Club du toit",
+   "auteur": "Mio Tachi",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_049.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_050",
+   "nom": "Essais",
+   "type": "livre",
+   "titre": "Essais",
+   "auteur": "L. Tersac",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.4,
+    18.0,
+    25
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_050.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_051",
+   "nom": "Mathématiques, terminale",
+   "type": "livre",
+   "titre": "Mathématiques, terminale",
+   "auteur": "Collectif",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.2,
+    18.7,
+    26
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_051.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     13.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_052",
+   "nom": "La mécanique des adieux",
+   "type": "livre",
+   "titre": "La mécanique des adieux",
+   "auteur": "Jules Ferrand-Roy",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    15.1,
+    21
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_052.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     10.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_053",
+   "nom": "Orbital Hearts",
+   "type": "livre",
+   "titre": "Orbital Hearts",
+   "auteur": "Rin Mizuki",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_053.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_054",
+   "nom": "Physique des ponts",
+   "type": "livre",
+   "titre": "Physique des ponts",
+   "auteur": "R. Oster",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.3,
+    18.7,
+    26
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_054.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     13.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_055",
+   "nom": "Botanique des toits",
+   "type": "livre",
+   "titre": "Botanique des toits",
+   "auteur": "L. Fauvel",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.9,
+    16.6,
+    23
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_055.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_056",
+   "nom": "Lame de brume",
+   "type": "livre",
+   "titre": "Lame de brume",
+   "auteur": "Kei Asato",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_056.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_057",
+   "nom": "Poussière d’étoiles basses",
+   "type": "livre",
+   "titre": "Poussière d’étoiles basses",
+   "auteur": "Karim Solal",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.9,
+    16.2,
+    22.5
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_057.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.2
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_058",
+   "nom": "Lettres persanes du port",
+   "type": "livre",
+   "titre": "Lettres persanes du port",
+   "auteur": "Anne de Brume",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    16.6,
+    23
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_058.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_059",
+   "nom": "Typographie",
+   "type": "livre",
+   "titre": "Typographie",
+   "auteur": "I. Moreau",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.2,
+    22.7,
+    27
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_059.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     13.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_060",
+   "nom": "Une chambre avec vue",
+   "type": "livre",
+   "titre": "Une chambre avec vue",
+   "auteur": "Paola Verdier",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.0,
+    15.1,
+    21
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_060.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     10.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_061",
+   "nom": "Costumes de scène",
+   "type": "livre",
+   "titre": "Costumes de scène",
+   "auteur": "Opéra d’Astropolis",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.3,
+    20.9,
+    29
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_061.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_062",
+   "nom": "NEON RUNNER",
+   "type": "livre",
+   "titre": "NEON RUNNER",
+   "auteur": "Ryo Hanabi",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_062.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_063",
+   "nom": "Jardins secs",
+   "type": "livre",
+   "titre": "Jardins secs",
+   "auteur": "M. Hayashi",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.2,
+    19.4,
+    27
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_063.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     13.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_1"
+   ]
+  },
+  {
+   "id": "interieur_livre_064",
+   "nom": "Photographier la nuit",
+   "type": "livre",
+   "titre": "Photographier la nuit",
+   "auteur": "D. Orsini",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.6,
+    22.7,
+    27
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_064.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     13.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_065",
+   "nom": "Œuvres complètes",
+   "type": "livre",
+   "titre": "Œuvres complètes",
+   "auteur": "Anne de Brume",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    15.1,
+    21
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_065.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     10.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_066",
+   "nom": "Orbital Hearts",
+   "type": "livre",
+   "titre": "Orbital Hearts",
+   "auteur": "Rin Mizuki",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_066.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_067",
+   "nom": "Chimie de la cuisine",
+   "type": "livre",
+   "titre": "Chimie de la cuisine",
+   "auteur": "M. Sorel",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.6,
+    18.7,
+    26
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_067.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     13.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_068",
+   "nom": "Ce que disent les murs",
+   "type": "livre",
+   "titre": "Ce que disent les murs",
+   "auteur": "Hélio Marchand",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.0,
+    16.2,
+    22.5
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_068.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.2
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_069",
+   "nom": "Les heures bleues",
+   "type": "livre",
+   "titre": "Les heures bleues",
+   "auteur": "Ambre Tissol",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.5,
+    13.0,
+    18
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_069.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     9.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_070",
+   "nom": "Cartographier le ciel",
+   "type": "livre",
+   "titre": "Cartographier le ciel",
+   "auteur": "O. Tellier",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.7,
+    18.7,
+    26
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_070.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     13.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_071",
+   "nom": "Chat, café, crime",
+   "type": "livre",
+   "titre": "Chat, café, crime",
+   "auteur": "Nana Orimo",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_071.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_072",
+   "nom": "Lame de brume",
+   "type": "livre",
+   "titre": "Lame de brume",
+   "auteur": "Kei Asato",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_072.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_073",
+   "nom": "Les invisibles",
+   "type": "livre",
+   "titre": "Les invisibles",
+   "auteur": "Lina Garance",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.6,
+    16.2,
+    22.5
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_073.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.2
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_074",
+   "nom": "Les ombres longues",
+   "type": "livre",
+   "titre": "Les ombres longues",
+   "auteur": "Basile Morvan",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.7,
+    16.2,
+    22.5
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_074.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.2
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_075",
+   "nom": "Électronique, tome 2",
+   "type": "livre",
+   "titre": "Électronique, tome 2",
+   "auteur": "J. Lentz",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.0,
+    18.7,
+    26
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_075.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     13.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_076",
+   "nom": "Lame de brume",
+   "type": "livre",
+   "titre": "Lame de brume",
+   "auteur": "Kei Asato",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_076.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_077",
+   "nom": "L’étage manquant",
+   "type": "livre",
+   "titre": "L’étage manquant",
+   "auteur": "Aurèle Pons",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.3,
+    13.0,
+    18
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_077.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     9.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_078",
+   "nom": "Machines simples",
+   "type": "livre",
+   "titre": "Machines simples",
+   "auteur": "B. Ohm",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.7,
+    16.6,
+    23
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_078.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_079",
+   "nom": "Petite musique de garage",
+   "type": "livre",
+   "titre": "Petite musique de garage",
+   "auteur": "Zoé Ringard",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.4,
+    13.0,
+    18
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_079.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     9.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_080",
+   "nom": "La Sorcière du 5e",
+   "type": "livre",
+   "titre": "La Sorcière du 5e",
+   "auteur": "Emi Sorano",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_080.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_081",
+   "nom": "Cent ramens",
+   "type": "livre",
+   "titre": "Cent ramens",
+   "auteur": "Aki Tomaru",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.5,
+    24.4,
+    29
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_081.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_082",
+   "nom": "GARAGE 88",
+   "type": "livre",
+   "titre": "GARAGE 88",
+   "auteur": "Dan Koba",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_082.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_083",
+   "nom": "Encyclopédie d’Astropolis",
+   "type": "livre",
+   "titre": "Encyclopédie d’Astropolis",
+   "auteur": "A",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    20.2,
+    28
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_083.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_084",
+   "nom": "Encyclopédie d’Astropolis",
+   "type": "livre",
+   "titre": "Encyclopédie d’Astropolis",
+   "auteur": "H",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    20.2,
+    28
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_084.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_085",
+   "nom": "L’art du néon",
+   "type": "livre",
+   "titre": "L’art du néon",
+   "auteur": "S. Ferrero",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.2,
+    21.0,
+    25
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_085.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_086",
+   "nom": "Zoologie urbaine",
+   "type": "livre",
+   "titre": "Zoologie urbaine",
+   "auteur": "S. Perrot",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.1,
+    16.6,
+    23
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_086.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_087",
+   "nom": "Astronomie pratique",
+   "type": "livre",
+   "titre": "Astronomie pratique",
+   "auteur": "H. Valmont",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.6,
+    16.6,
+    23
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_087.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_088",
+   "nom": "Contes de la vieille ville",
+   "type": "livre",
+   "titre": "Contes de la vieille ville",
+   "auteur": "H. Vauquelin",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.5,
+    16.6,
+    23
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_088.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_089",
+   "nom": "Le pain",
+   "type": "livre",
+   "titre": "Le pain",
+   "auteur": "Maison Lubin",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.0,
+    18.0,
+    25
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_089.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_090",
+   "nom": "Encyclopédie d’Astropolis",
+   "type": "livre",
+   "titre": "Encyclopédie d’Astropolis",
+   "auteur": "J",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    20.2,
+    28
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_090.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_091",
+   "nom": "Le sommeil",
+   "type": "livre",
+   "titre": "Le sommeil",
+   "auteur": "A. Brissac",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.8,
+    16.6,
+    23
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_091.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_092",
+   "nom": "Rue des Tisserands",
+   "type": "livre",
+   "titre": "Rue des Tisserands",
+   "auteur": "Colette Arnavon",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.2,
+    13.0,
+    18
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_092.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     9.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_093",
+   "nom": "Guitares",
+   "type": "livre",
+   "titre": "Guitares",
+   "auteur": "T. Renko",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.2,
+    21.0,
+    25
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_093.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_094",
+   "nom": "Le facteur de l’aube",
+   "type": "livre",
+   "titre": "Le facteur de l’aube",
+   "auteur": "Rose Tanguy",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.1,
+    16.2,
+    22.5
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_094.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.2
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_095",
+   "nom": "Encyclopédie d’Astropolis",
+   "type": "livre",
+   "titre": "Encyclopédie d’Astropolis",
+   "auteur": "K",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    20.2,
+    28
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_095.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_096",
+   "nom": "Rail Zéro",
+   "type": "livre",
+   "titre": "Rail Zéro",
+   "auteur": "Jun Arata",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_096.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_097",
+   "nom": "Le bruit des glaçons",
+   "type": "livre",
+   "titre": "Le bruit des glaçons",
+   "auteur": "Tom Bressac",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.0,
+    16.2,
+    22.5
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_097.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.2
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_098",
+   "nom": "Histoire des nombres",
+   "type": "livre",
+   "titre": "Histoire des nombres",
+   "auteur": "E. Karim",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.6,
+    17.3,
+    24
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_098.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_099",
+   "nom": "Minéraux et roches",
+   "type": "livre",
+   "titre": "Minéraux et roches",
+   "auteur": "G. Stern",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.2,
+    17.3,
+    24
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_099.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_100",
+   "nom": "Dernière rame pour Osmonde",
+   "type": "livre",
+   "titre": "Dernière rame pour Osmonde",
+   "auteur": "Théo Karsky",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.4,
+    14.0,
+    19.5
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_100.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     9.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_101",
+   "nom": "Mécanique des fluides",
+   "type": "livre",
+   "titre": "Mécanique des fluides",
+   "auteur": "C. Brandt",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.8,
+    17.3,
+    24
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_101.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_102",
+   "nom": "Couleurs",
+   "type": "livre",
+   "titre": "Couleurs",
+   "auteur": "J. Alberon",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.6,
+    20.9,
+    29
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_102.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_103",
+   "nom": "La Sorcière du 5e",
+   "type": "livre",
+   "titre": "La Sorcière du 5e",
+   "auteur": "Emi Sorano",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_103.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_104",
+   "nom": "Club du toit",
+   "type": "livre",
+   "titre": "Club du toit",
+   "auteur": "Mio Tachi",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_104.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_105",
+   "nom": "Encyclopédie d’Astropolis",
+   "type": "livre",
+   "titre": "Encyclopédie d’Astropolis",
+   "auteur": "F",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    20.2,
+    28
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_105.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_106",
+   "nom": "Lignes de métro",
+   "type": "livre",
+   "titre": "Lignes de métro",
+   "auteur": "Atelier Plan",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.8,
+    21.0,
+    25
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_106.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_107",
+   "nom": "Le passager du lundi",
+   "type": "livre",
+   "titre": "Le passager du lundi",
+   "auteur": "Simon Achard",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.1,
+    16.2,
+    22.5
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_107.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.2
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_108",
+   "nom": "Chat, café, crime",
+   "type": "livre",
+   "titre": "Chat, café, crime",
+   "auteur": "Nana Orimo",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_108.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_109",
+   "nom": "Quand les lampes s’éteignent",
+   "type": "livre",
+   "titre": "Quand les lampes s’éteignent",
+   "auteur": "Nora Vidal",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.0,
+    13.0,
+    18
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_109.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     9.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_110",
+   "nom": "Les jardins suspendus",
+   "type": "livre",
+   "titre": "Les jardins suspendus",
+   "auteur": "Iris Dalmon",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.1,
+    14.0,
+    19.5
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_110.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     9.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_111",
+   "nom": "Céramiques",
+   "type": "livre",
+   "titre": "Céramiques",
+   "auteur": "P. Duroy",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.3,
+    22.7,
+    27
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_111.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     13.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_112",
+   "nom": "L’hiver des enseignes",
+   "type": "livre",
+   "titre": "L’hiver des enseignes",
+   "auteur": "Naïma Costel",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.7,
+    15.1,
+    21
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_112.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     10.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_113",
+   "nom": "Club du toit",
+   "type": "livre",
+   "titre": "Club du toit",
+   "auteur": "Mio Tachi",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    12.7,
+    17.6
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_113.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     8.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_114",
+   "nom": "Électronique, tome 1",
+   "type": "livre",
+   "titre": "Électronique, tome 1",
+   "auteur": "J. Lentz",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.2,
+    16.6,
+    23
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_114.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_115",
+   "nom": "Un été au quai sept",
+   "type": "livre",
+   "titre": "Un été au quai sept",
+   "auteur": "Noé Fabrin",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.1,
+    14.0,
+    19.5
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_115.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     9.8
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_116",
+   "nom": "Le cinéma muet",
+   "type": "livre",
+   "titre": "Le cinéma muet",
+   "auteur": "G. Prévert-Lune",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.4,
+    19.4,
+    27
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_116.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     13.5
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_117",
+   "nom": "Encyclopédie d’Astropolis",
+   "type": "livre",
+   "titre": "Encyclopédie d’Astropolis",
+   "auteur": "C",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    20.2,
+    28
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_117.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     14.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_118",
+   "nom": "Trois chats et un violon",
+   "type": "livre",
+   "titre": "Trois chats et un violon",
+   "auteur": "Milo Peyrac",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.2,
+    15.8,
+    22
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_118.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_119",
+   "nom": "Typographie",
+   "type": "livre",
+   "titre": "Typographie",
+   "auteur": "I. Moreau",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.2,
+    17.3,
+    24
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_119.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_120",
+   "nom": "Chroniques",
+   "type": "livre",
+   "titre": "Chroniques",
+   "auteur": "H. Vauquelin",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.0,
+    14.4,
+    20
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_120.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     10.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_121",
+   "nom": "Encyclopédie d’Astropolis",
+   "type": "livre",
+   "titre": "Encyclopédie d’Astropolis",
+   "auteur": "L",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.4,
+    15.8,
+    22
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_121.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_122",
+   "nom": "Affiches 1950",
+   "type": "livre",
+   "titre": "Affiches 1950",
+   "auteur": "Musée des Enseignes",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.6,
+    17.3,
+    24
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_122.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_123",
+   "nom": "Lame de brume",
+   "type": "livre",
+   "titre": "Lame de brume",
+   "auteur": "Kei Asato",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    14.4,
+    20
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_123.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     10.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_124",
+   "nom": "Chroniques",
+   "type": "livre",
+   "titre": "Chroniques",
+   "auteur": "H. Vauquelin",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    4.0,
+    17.3,
+    24
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_124.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_125",
+   "nom": "Chats de gouttière",
+   "type": "livre",
+   "titre": "Chats de gouttière",
+   "auteur": "Collectif Moustache",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    2.4,
+    17.3,
+    24
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_125.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_126",
+   "nom": "Lame de brume",
+   "type": "livre",
+   "titre": "Lame de brume",
+   "auteur": "Kei Asato",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    1.9,
+    17.3,
+    24
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_126.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     12.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  },
+  {
+   "id": "interieur_livre_127",
+   "nom": "Essais",
+   "type": "livre",
+   "titre": "Essais",
+   "auteur": "L. Tersac",
+   "lieux": [
+    "bibliotheque"
+   ],
+   "dimensions": [
+    3.4,
+    15.8,
+    22
+   ],
+   "triangles": 84,
+   "fbx": "fbx/SM_interieur_livre_127.fbx",
+   "variantes": [
+    {
+     "id": "base",
+     "nom": "Base",
+     "couleurs": [
+      "#ffffff"
+     ]
+    }
+   ],
+   "collisions": 1,
+   "points": {
+    "prise_1": [
+     0,
+     0,
+     11.0
+    ]
+   },
+   "matieres": [
+    "interieur_livres_2"
+   ]
+  }
+ ]
+}

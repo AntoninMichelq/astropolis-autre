@@ -1,0 +1,1272 @@
+{
+ "version": 2,
+ "type": "produit",
+ "unite_glb": "m",
+ "unite_dimensions": "cm",
+ "textures": "emballage : couleur en sRGB ; ORM linéaire (R occlusion, G rugosité, B métal) ; normale au format OpenGL (vert vers le haut)",
+ "rayons": {
+  "boissons": "Boissons",
+  "epicerie": "Épicerie",
+  "snacks": "Snacks et confiserie",
+  "frais": "Frais"
+ },
+ "marques": [
+  {
+   "id": "bulzap",
+   "nom": "Bulzap",
+   "univers": "Sodas"
+  },
+  {
+   "id": "voltigre",
+   "nom": "Voltigre",
+   "univers": "Boissons énergisantes"
+  },
+  {
+   "id": "theolune",
+   "nom": "Théolune",
+   "univers": "Thés glacés"
+  },
+  {
+   "id": "verjolie",
+   "nom": "Verjolie",
+   "univers": "Jus de fruits"
+  },
+  {
+   "id": "kroustache",
+   "nom": "Kroustache",
+   "univers": "Chips"
+  },
+  {
+   "id": "guimolo",
+   "nom": "Guimolo",
+   "univers": "Bonbons"
+  },
+  {
+   "id": "cabossine",
+   "nom": "Cabossine",
+   "univers": "Chocolats"
+  },
+  {
+   "id": "croquastre",
+   "nom": "Croquastre",
+   "univers": "Céréales"
+  },
+  {
+   "id": "bouillonji",
+   "nom": "Bouillonji",
+   "univers": "Nouilles instantanées"
+  },
+  {
+   "id": "mirabosc",
+   "nom": "Mirabosc",
+   "univers": "Confitures"
+  },
+  {
+   "id": "potagium",
+   "nom": "Potagium",
+   "univers": "Conserves"
+  },
+  {
+   "id": "nigiroku",
+   "nom": "Nigiroku",
+   "univers": "Onigiri"
+  }
+ ],
+ "modeles": [
+  {
+   "id": "produit_canette_soda",
+   "nom": "Canette de soda",
+   "type": "produit",
+   "famille": "boisson",
+   "lieux": [
+    "boissons"
+   ],
+   "style": "moderne",
+   "pose": "tablette",
+   "contenance": "33 cl",
+   "marque": "bulzap",
+   "nomMarque": "Bulzap",
+   "logo_visible": true,
+   "dimensions": [
+    6.6,
+    6.6,
+    11.5
+   ],
+   "triangles": 3772,
+   "prix": 1.2,
+   "fbx": "fbx/SM_produit_canette_soda.fbx",
+   "glb": "glb/produit_canette_soda.glb",
+   "points": [
+    {
+     "nom": "prise_1",
+     "position": [
+      0,
+      0.0575,
+      0
+     ],
+     "sur": null
+    }
+   ],
+   "matiere_variante": "emballage",
+   "lods": 3,
+   "glb_leger": "glb/leger/produit_canette_soda.glb",
+   "matieres": {
+    "emballage": {
+     "couleur": "textures/T_produit_canette_soda_citron_gingembre_C.png",
+     "orm": "textures/T_produit_canette_soda_ORM.png"
+    }
+   },
+   "variantes": [
+    {
+     "id": "citron_gingembre",
+     "nom": "Citron gingembre",
+     "prix": 1.2,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#ffd400",
+      "#00a99d",
+      "#10233f"
+     ],
+     "texture": "textures/512/T_produit_canette_soda_citron_gingembre_C.webp",
+     "texture_pleine": "textures/T_produit_canette_soda_citron_gingembre_C.png",
+     "vignette": "vignettes/produit_canette_soda_citron_gingembre.webp"
+    },
+    {
+     "id": "cerise",
+     "nom": "Cerise noire",
+     "prix": 1.2,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#ff2d55",
+      "#3b1053",
+      "#1d0828"
+     ],
+     "texture": "textures/512/T_produit_canette_soda_cerise_C.webp",
+     "texture_pleine": "textures/T_produit_canette_soda_cerise_C.png",
+     "vignette": "vignettes/produit_canette_soda_cerise.webp"
+    },
+    {
+     "id": "orange",
+     "nom": "Orange sanguine",
+     "prix": 1.2,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#ff7a00",
+      "#e3202b",
+      "#3a0d18"
+     ],
+     "texture": "textures/512/T_produit_canette_soda_orange_C.webp",
+     "texture_pleine": "textures/T_produit_canette_soda_orange_C.png",
+     "vignette": "vignettes/produit_canette_soda_orange.webp"
+    },
+    {
+     "id": "menthe",
+     "nom": "Menthe givrée",
+     "prix": 1.3,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#18d39e",
+      "#0c62d8",
+      "#071f4d"
+     ],
+     "texture": "textures/512/T_produit_canette_soda_menthe_C.webp",
+     "texture_pleine": "textures/T_produit_canette_soda_menthe_C.png",
+     "vignette": "vignettes/produit_canette_soda_menthe.webp"
+    }
+   ]
+  },
+  {
+   "id": "produit_canette_energie",
+   "nom": "Boisson énergisante",
+   "type": "produit",
+   "famille": "boisson",
+   "lieux": [
+    "boissons"
+   ],
+   "style": "moderne",
+   "pose": "tablette",
+   "contenance": "50 cl",
+   "marque": "voltigre",
+   "nomMarque": "Voltigre",
+   "logo_visible": true,
+   "dimensions": [
+    6.6,
+    6.6,
+    16.8
+   ],
+   "triangles": 3772,
+   "prix": 2.4,
+   "fbx": "fbx/SM_produit_canette_energie.fbx",
+   "glb": "glb/produit_canette_energie.glb",
+   "points": [
+    {
+     "nom": "prise_1",
+     "position": [
+      0,
+      0.084,
+      0
+     ],
+     "sur": null
+    }
+   ],
+   "matiere_variante": "emballage",
+   "lods": 3,
+   "glb_leger": "glb/leger/produit_canette_energie.glb",
+   "matieres": {
+    "emballage": {
+     "couleur": "textures/T_produit_canette_energie_original_C.png",
+     "orm": "textures/T_produit_canette_energie_ORM.png"
+    }
+   },
+   "variantes": [
+    {
+     "id": "original",
+     "nom": "Original",
+     "prix": 2.4,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#c6ff00",
+      "#6fae00",
+      "#c6ff00"
+     ],
+     "texture": "textures/512/T_produit_canette_energie_original_C.webp",
+     "texture_pleine": "textures/T_produit_canette_energie_original_C.png",
+     "vignette": "vignettes/produit_canette_energie_original.webp"
+    },
+    {
+     "id": "glacier",
+     "nom": "Glacier",
+     "prix": 2.4,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#2fe6ff",
+      "#0a86d8",
+      "#2fe6ff"
+     ],
+     "texture": "textures/512/T_produit_canette_energie_glacier_C.webp",
+     "texture_pleine": "textures/T_produit_canette_energie_glacier_C.png",
+     "vignette": "vignettes/produit_canette_energie_glacier.webp"
+    },
+    {
+     "id": "braise",
+     "nom": "Braise",
+     "prix": 2.5,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#ff5a1f",
+      "#b8141c",
+      "#ff5a1f"
+     ],
+     "texture": "textures/512/T_produit_canette_energie_braise_C.webp",
+     "texture_pleine": "textures/T_produit_canette_energie_braise_C.png",
+     "vignette": "vignettes/produit_canette_energie_braise.webp"
+    }
+   ]
+  },
+  {
+   "id": "produit_bouteille_the",
+   "nom": "Thé glacé",
+   "type": "produit",
+   "famille": "boisson",
+   "lieux": [
+    "boissons"
+   ],
+   "style": "moderne",
+   "pose": "tablette",
+   "contenance": "50 cl",
+   "marque": "theolune",
+   "nomMarque": "Théolune",
+   "logo_visible": true,
+   "dimensions": [
+    6.5,
+    6.5,
+    21.0
+   ],
+   "triangles": 3936,
+   "prix": 2.1,
+   "fbx": "fbx/SM_produit_bouteille_the.fbx",
+   "glb": "glb/produit_bouteille_the.glb",
+   "points": [
+    {
+     "nom": "prise_1",
+     "position": [
+      0,
+      0.105,
+      0
+     ],
+     "sur": null
+    }
+   ],
+   "matiere_variante": "emballage",
+   "lods": 3,
+   "glb_leger": "glb/leger/produit_bouteille_the.glb",
+   "matieres": {
+    "emballage": {
+     "couleur": "textures/T_produit_bouteille_the_peche_C.png",
+     "orm": "textures/T_produit_bouteille_the_ORM.png"
+    },
+    "verre": {
+     "teinte": "#eef6ff",
+     "opacite": 0.22,
+     "rugosite": 0.05
+    }
+   },
+   "variantes": [
+    {
+     "id": "peche",
+     "nom": "Pêche blanche",
+     "prix": 2.1,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#ffb48f",
+      "#ff7f73",
+      "#7a1f3d"
+     ],
+     "texture": "textures/512/T_produit_bouteille_the_peche_C.webp",
+     "texture_pleine": "textures/T_produit_bouteille_the_peche_C.png",
+     "vignette": "vignettes/produit_bouteille_the_peche.webp"
+    },
+    {
+     "id": "yuzu",
+     "nom": "Yuzu",
+     "prix": 2.1,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#ffe27a",
+      "#8fcf6a",
+      "#1d4a3a"
+     ],
+     "texture": "textures/512/T_produit_bouteille_the_yuzu_C.webp",
+     "texture_pleine": "textures/T_produit_bouteille_the_yuzu_C.png",
+     "vignette": "vignettes/produit_bouteille_the_yuzu.webp"
+    },
+    {
+     "id": "menthe",
+     "nom": "Menthe douce",
+     "prix": 2.1,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#9fe8d0",
+      "#2f9fb0",
+      "#0f3354"
+     ],
+     "texture": "textures/512/T_produit_bouteille_the_menthe_C.webp",
+     "texture_pleine": "textures/T_produit_bouteille_the_menthe_C.png",
+     "vignette": "vignettes/produit_bouteille_the_menthe.webp"
+    }
+   ]
+  },
+  {
+   "id": "produit_brique_jus",
+   "nom": "Brique de jus",
+   "type": "produit",
+   "famille": "boisson",
+   "lieux": [
+    "boissons"
+   ],
+   "style": "moderne",
+   "pose": "tablette",
+   "contenance": "1 L",
+   "marque": "verjolie",
+   "nomMarque": "Verjolie",
+   "logo_visible": true,
+   "dimensions": [
+    7.0,
+    7.2,
+    24.2
+   ],
+   "triangles": 822,
+   "prix": 2.8,
+   "fbx": "fbx/SM_produit_brique_jus.fbx",
+   "glb": "glb/produit_brique_jus.glb",
+   "points": [
+    {
+     "nom": "prise_1",
+     "position": [
+      0,
+      0.121,
+      0
+     ],
+     "sur": null
+    }
+   ],
+   "matiere_variante": "emballage",
+   "lods": 3,
+   "glb_leger": "glb/leger/produit_brique_jus.glb",
+   "matieres": {
+    "emballage": {
+     "couleur": "textures/T_produit_brique_jus_orange_C.png",
+     "orm": "textures/T_produit_brique_jus_ORM.png"
+    }
+   },
+   "variantes": [
+    {
+     "id": "orange",
+     "nom": "Orange",
+     "prix": 2.8,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#ff9a1a",
+      "#ffcf3a",
+      "#0f5b3c"
+     ],
+     "texture": "textures/512/T_produit_brique_jus_orange_C.webp",
+     "texture_pleine": "textures/T_produit_brique_jus_orange_C.png",
+     "vignette": "vignettes/produit_brique_jus_orange.webp"
+    },
+    {
+     "id": "pomme",
+     "nom": "Pomme",
+     "prix": 2.5,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#7cc242",
+      "#d2ec6a",
+      "#8e1626"
+     ],
+     "texture": "textures/512/T_produit_brique_jus_pomme_C.webp",
+     "texture_pleine": "textures/T_produit_brique_jus_pomme_C.png",
+     "vignette": "vignettes/produit_brique_jus_pomme.webp"
+    },
+    {
+     "id": "fruits_rouges",
+     "nom": "Fruits rouges",
+     "prix": 3.1,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#e8324f",
+      "#ff8fa3",
+      "#351a63"
+     ],
+     "texture": "textures/512/T_produit_brique_jus_fruits_rouges_C.webp",
+     "texture_pleine": "textures/T_produit_brique_jus_fruits_rouges_C.png",
+     "vignette": "vignettes/produit_brique_jus_fruits_rouges.webp"
+    }
+   ]
+  },
+  {
+   "id": "produit_sachet_chips",
+   "nom": "Sachet de chips",
+   "type": "produit",
+   "famille": "confiserie",
+   "lieux": [
+    "snacks"
+   ],
+   "style": "moderne",
+   "pose": "tablette",
+   "contenance": "135 g",
+   "marque": "kroustache",
+   "nomMarque": "Kroustache",
+   "logo_visible": true,
+   "dimensions": [
+    19.4,
+    10.3,
+    27.0
+   ],
+   "triangles": 4838,
+   "prix": 1.9,
+   "fbx": "fbx/SM_produit_sachet_chips.fbx",
+   "glb": "glb/produit_sachet_chips.glb",
+   "points": [
+    {
+     "nom": "prise_1",
+     "position": [
+      0,
+      0.135,
+      0
+     ],
+     "sur": null
+    }
+   ],
+   "matiere_variante": "emballage",
+   "lods": 3,
+   "glb_leger": "glb/leger/produit_sachet_chips.glb",
+   "matieres": {
+    "emballage": {
+     "couleur": "textures/T_produit_sachet_chips_sel_C.png",
+     "orm": "textures/T_produit_sachet_chips_ORM.png",
+     "normale": "textures/T_produit_sachet_chips_N.png"
+    }
+   },
+   "variantes": [
+    {
+     "id": "sel",
+     "nom": "Sel de mer",
+     "prix": 1.9,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#1767e8",
+      "#0a3ba6",
+      "#ffd21f"
+     ],
+     "texture": "textures/512/T_produit_sachet_chips_sel_C.webp",
+     "texture_pleine": "textures/T_produit_sachet_chips_sel_C.png",
+     "vignette": "vignettes/produit_sachet_chips_sel.webp"
+    },
+    {
+     "id": "paprika",
+     "nom": "Paprika fumé",
+     "prix": 1.9,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#e8281e",
+      "#9c0f1c",
+      "#ffc21a"
+     ],
+     "texture": "textures/512/T_produit_sachet_chips_paprika_C.webp",
+     "texture_pleine": "textures/T_produit_sachet_chips_paprika_C.png",
+     "vignette": "vignettes/produit_sachet_chips_paprika.webp"
+    },
+    {
+     "id": "wasabi",
+     "nom": "Wasabi",
+     "prix": 2.1,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#1fa04c",
+      "#07602f",
+      "#f6ff4a"
+     ],
+     "texture": "textures/512/T_produit_sachet_chips_wasabi_C.webp",
+     "texture_pleine": "textures/T_produit_sachet_chips_wasabi_C.png",
+     "vignette": "vignettes/produit_sachet_chips_wasabi.webp"
+    }
+   ]
+  },
+  {
+   "id": "produit_sachet_bonbons",
+   "nom": "Sachet de bonbons",
+   "type": "produit",
+   "famille": "confiserie",
+   "lieux": [
+    "snacks"
+   ],
+   "style": "moderne",
+   "pose": "tablette",
+   "contenance": "200 g",
+   "marque": "guimolo",
+   "nomMarque": "Guimolo",
+   "logo_visible": true,
+   "dimensions": [
+    14.3,
+    6.6,
+    20.0
+   ],
+   "triangles": 4836,
+   "prix": 1.7,
+   "fbx": "fbx/SM_produit_sachet_bonbons.fbx",
+   "glb": "glb/produit_sachet_bonbons.glb",
+   "points": [
+    {
+     "nom": "prise_1",
+     "position": [
+      0,
+      0.1,
+      0
+     ],
+     "sur": null
+    }
+   ],
+   "matiere_variante": "emballage",
+   "lods": 3,
+   "glb_leger": "glb/leger/produit_sachet_bonbons.glb",
+   "matieres": {
+    "emballage": {
+     "couleur": "textures/T_produit_sachet_bonbons_fruites_C.png",
+     "orm": "textures/T_produit_sachet_bonbons_ORM.png",
+     "normale": "textures/T_produit_sachet_bonbons_N.png"
+    }
+   },
+   "variantes": [
+    {
+     "id": "fruites",
+     "nom": "Les fruités",
+     "prix": 1.7,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#ff5fa8",
+      "#7a35e8",
+      "#ffe14a"
+     ],
+     "texture": "textures/512/T_produit_sachet_bonbons_fruites_C.webp",
+     "texture_pleine": "textures/T_produit_sachet_bonbons_fruites_C.png",
+     "vignette": "vignettes/produit_sachet_bonbons_fruites.webp"
+    },
+    {
+     "id": "acides",
+     "nom": "Les acides",
+     "prix": 1.7,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#c8f000",
+      "#00b0a8",
+      "#ff3f9a"
+     ],
+     "texture": "textures/512/T_produit_sachet_bonbons_acides_C.webp",
+     "texture_pleine": "textures/T_produit_sachet_bonbons_acides_C.png",
+     "vignette": "vignettes/produit_sachet_bonbons_acides.webp"
+    }
+   ]
+  },
+  {
+   "id": "produit_tablette_chocolat",
+   "nom": "Tablette de chocolat",
+   "type": "produit",
+   "famille": "confiserie",
+   "lieux": [
+    "snacks"
+   ],
+   "style": "moderne",
+   "pose": "tablette",
+   "contenance": "100 g",
+   "marque": "cabossine",
+   "nomMarque": "Cabossine",
+   "logo_visible": true,
+   "dimensions": [
+    8.0,
+    1.1,
+    16.4
+   ],
+   "triangles": 44,
+   "prix": 3.4,
+   "fbx": "fbx/SM_produit_tablette_chocolat.fbx",
+   "glb": "glb/produit_tablette_chocolat.glb",
+   "points": [
+    {
+     "nom": "prise_1",
+     "position": [
+      0,
+      0.082,
+      0
+     ],
+     "sur": null
+    }
+   ],
+   "matiere_variante": "emballage",
+   "lods": 3,
+   "glb_leger": "glb/leger/produit_tablette_chocolat.glb",
+   "matieres": {
+    "emballage": {
+     "couleur": "textures/T_produit_tablette_chocolat_noir_C.png",
+     "orm": "textures/T_produit_tablette_chocolat_ORM.png"
+    }
+   },
+   "variantes": [
+    {
+     "id": "noir",
+     "nom": "Noir 70 %",
+     "prix": 3.4,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#0f3d34",
+      "#d9a441",
+      "#f6ead0"
+     ],
+     "texture": "textures/512/T_produit_tablette_chocolat_noir_C.webp",
+     "texture_pleine": "textures/T_produit_tablette_chocolat_noir_C.png",
+     "vignette": "vignettes/produit_tablette_chocolat_noir.webp"
+    },
+    {
+     "id": "lait_noisette",
+     "nom": "Lait noisette",
+     "prix": 3.2,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#1d3f8f",
+      "#f0b85a",
+      "#fff3dc"
+     ],
+     "texture": "textures/512/T_produit_tablette_chocolat_lait_noisette_C.webp",
+     "texture_pleine": "textures/T_produit_tablette_chocolat_lait_noisette_C.png",
+     "vignette": "vignettes/produit_tablette_chocolat_lait_noisette.webp"
+    },
+    {
+     "id": "blanc_fraise",
+     "nom": "Blanc fraise",
+     "prix": 3.2,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#c93a5c",
+      "#ffd9a8",
+      "#fff4ee"
+     ],
+     "texture": "textures/512/T_produit_tablette_chocolat_blanc_fraise_C.webp",
+     "texture_pleine": "textures/T_produit_tablette_chocolat_blanc_fraise_C.png",
+     "vignette": "vignettes/produit_tablette_chocolat_blanc_fraise.webp"
+    }
+   ]
+  },
+  {
+   "id": "produit_boite_cereales",
+   "nom": "Boîte de céréales",
+   "type": "produit",
+   "famille": "epicerie",
+   "lieux": [
+    "epicerie"
+   ],
+   "style": "moderne",
+   "pose": "tablette",
+   "contenance": "375 g",
+   "marque": "croquastre",
+   "nomMarque": "Croquastre",
+   "logo_visible": true,
+   "dimensions": [
+    19.5,
+    6.5,
+    30.1
+   ],
+   "triangles": 56,
+   "prix": 3.6,
+   "fbx": "fbx/SM_produit_boite_cereales.fbx",
+   "glb": "glb/produit_boite_cereales.glb",
+   "points": [
+    {
+     "nom": "prise_1",
+     "position": [
+      0,
+      0.1505,
+      0
+     ],
+     "sur": null
+    }
+   ],
+   "matiere_variante": "emballage",
+   "lods": 3,
+   "glb_leger": "glb/leger/produit_boite_cereales.glb",
+   "matieres": {
+    "emballage": {
+     "couleur": "textures/T_produit_boite_cereales_miel_C.png",
+     "orm": "textures/T_produit_boite_cereales_ORM.png"
+    }
+   },
+   "variantes": [
+    {
+     "id": "miel",
+     "nom": "Étoiles au miel",
+     "prix": 3.6,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#2a4bff",
+      "#101a6b",
+      "#ffcf2e"
+     ],
+     "texture": "textures/512/T_produit_boite_cereales_miel_C.webp",
+     "texture_pleine": "textures/T_produit_boite_cereales_miel_C.png",
+     "vignette": "vignettes/produit_boite_cereales_miel.webp"
+    },
+    {
+     "id": "chocolat",
+     "nom": "Étoiles au chocolat",
+     "prix": 3.6,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#8a3cf0",
+      "#2b0f5c",
+      "#ff9a3c"
+     ],
+     "texture": "textures/512/T_produit_boite_cereales_chocolat_C.webp",
+     "texture_pleine": "textures/T_produit_boite_cereales_chocolat_C.png",
+     "vignette": "vignettes/produit_boite_cereales_chocolat.webp"
+    }
+   ]
+  },
+  {
+   "id": "produit_pot_ramen",
+   "nom": "Nouilles en pot",
+   "type": "produit",
+   "famille": "epicerie",
+   "lieux": [
+    "epicerie"
+   ],
+   "style": "moderne",
+   "pose": "tablette",
+   "contenance": "92 g",
+   "marque": "bouillonji",
+   "nomMarque": "Bouillonji",
+   "logo_visible": true,
+   "dimensions": [
+    9.7,
+    10.6,
+    10.5
+   ],
+   "triangles": 1632,
+   "prix": 2.3,
+   "fbx": "fbx/SM_produit_pot_ramen.fbx",
+   "glb": "glb/produit_pot_ramen.glb",
+   "points": [
+    {
+     "nom": "prise_1",
+     "position": [
+      0,
+      0.0525,
+      0
+     ],
+     "sur": null
+    }
+   ],
+   "matiere_variante": "emballage",
+   "lods": 3,
+   "glb_leger": "glb/leger/produit_pot_ramen.glb",
+   "matieres": {
+    "emballage": {
+     "couleur": "textures/T_produit_pot_ramen_miso_C.png",
+     "orm": "textures/T_produit_pot_ramen_ORM.png"
+    }
+   },
+   "variantes": [
+    {
+     "id": "miso",
+     "nom": "Miso grillé",
+     "prix": 2.3,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#e2231a",
+      "#16151a",
+      "#ffc83a"
+     ],
+     "texture": "textures/512/T_produit_pot_ramen_miso_C.webp",
+     "texture_pleine": "textures/T_produit_pot_ramen_miso_C.png",
+     "vignette": "vignettes/produit_pot_ramen_miso.webp"
+    },
+    {
+     "id": "crevette",
+     "nom": "Crevette piment",
+     "prix": 2.5,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#ff5a00",
+      "#1b0a2e",
+      "#ffe03a"
+     ],
+     "texture": "textures/512/T_produit_pot_ramen_crevette_C.webp",
+     "texture_pleine": "textures/T_produit_pot_ramen_crevette_C.png",
+     "vignette": "vignettes/produit_pot_ramen_crevette.webp"
+    },
+    {
+     "id": "poulet",
+     "nom": "Poulet doré",
+     "prix": 2.3,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#f5b400",
+      "#0d4a3a",
+      "#fff3c4"
+     ],
+     "texture": "textures/512/T_produit_pot_ramen_poulet_C.webp",
+     "texture_pleine": "textures/T_produit_pot_ramen_poulet_C.png",
+     "vignette": "vignettes/produit_pot_ramen_poulet.webp"
+    }
+   ]
+  },
+  {
+   "id": "produit_pot_confiture",
+   "nom": "Pot de confiture",
+   "type": "produit",
+   "famille": "epicerie",
+   "lieux": [
+    "epicerie"
+   ],
+   "style": "moderne",
+   "pose": "tablette",
+   "contenance": "370 g",
+   "marque": "mirabosc",
+   "nomMarque": "Mirabosc",
+   "logo_visible": true,
+   "dimensions": [
+    7.4,
+    7.4,
+    9.9
+   ],
+   "triangles": 2512,
+   "prix": 3.9,
+   "fbx": "fbx/SM_produit_pot_confiture.fbx",
+   "glb": "glb/produit_pot_confiture.glb",
+   "points": [
+    {
+     "nom": "prise_1",
+     "position": [
+      0,
+      0.0495,
+      0
+     ],
+     "sur": null
+    }
+   ],
+   "matiere_variante": "emballage",
+   "lods": 3,
+   "glb_leger": "glb/leger/produit_pot_confiture.glb",
+   "matieres": {
+    "emballage": {
+     "couleur": "textures/T_produit_pot_confiture_fraise_C.png",
+     "orm": "textures/T_produit_pot_confiture_ORM.png"
+    },
+    "verre": {
+     "teinte": "#eef6ff",
+     "opacite": 0.22,
+     "rugosite": 0.05
+    }
+   },
+   "variantes": [
+    {
+     "id": "fraise",
+     "nom": "Fraise",
+     "prix": 3.9,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#c4162a",
+      "#e84a4a",
+      null
+     ],
+     "texture": "textures/512/T_produit_pot_confiture_fraise_C.webp",
+     "texture_pleine": "textures/T_produit_pot_confiture_fraise_C.png",
+     "vignette": "vignettes/produit_pot_confiture_fraise.webp"
+    },
+    {
+     "id": "abricot",
+     "nom": "Abricot",
+     "prix": 3.9,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#d86a10",
+      "#f59a2a",
+      null
+     ],
+     "texture": "textures/512/T_produit_pot_confiture_abricot_C.webp",
+     "texture_pleine": "textures/T_produit_pot_confiture_abricot_C.png",
+     "vignette": "vignettes/produit_pot_confiture_abricot.webp"
+    },
+    {
+     "id": "myrtille",
+     "nom": "Myrtille",
+     "prix": 4.2,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#2b2f86",
+      "#5a62c8",
+      null
+     ],
+     "texture": "textures/512/T_produit_pot_confiture_myrtille_C.webp",
+     "texture_pleine": "textures/T_produit_pot_confiture_myrtille_C.png",
+     "vignette": "vignettes/produit_pot_confiture_myrtille.webp"
+    }
+   ]
+  },
+  {
+   "id": "produit_conserve",
+   "nom": "Boîte de conserve",
+   "type": "produit",
+   "famille": "epicerie",
+   "lieux": [
+    "epicerie"
+   ],
+   "style": "moderne",
+   "pose": "tablette",
+   "contenance": "400 g",
+   "marque": "potagium",
+   "nomMarque": "Potagium",
+   "logo_visible": true,
+   "dimensions": [
+    7.5,
+    7.5,
+    11.0
+   ],
+   "triangles": 3936,
+   "prix": 1.4,
+   "fbx": "fbx/SM_produit_conserve.fbx",
+   "glb": "glb/produit_conserve.glb",
+   "points": [
+    {
+     "nom": "prise_1",
+     "position": [
+      0,
+      0.055,
+      0
+     ],
+     "sur": null
+    }
+   ],
+   "matiere_variante": "emballage",
+   "lods": 3,
+   "glb_leger": "glb/leger/produit_conserve.glb",
+   "matieres": {
+    "emballage": {
+     "couleur": "textures/T_produit_conserve_tomates_C.png",
+     "orm": "textures/T_produit_conserve_ORM.png"
+    }
+   },
+   "variantes": [
+    {
+     "id": "tomates",
+     "nom": "Tomates",
+     "prix": 1.4,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#d92b1c",
+      "#ffe9c2",
+      "#174f3a"
+     ],
+     "texture": "textures/512/T_produit_conserve_tomates_C.webp",
+     "texture_pleine": "textures/T_produit_conserve_tomates_C.png",
+     "vignette": "vignettes/produit_conserve_tomates.webp"
+    },
+    {
+     "id": "mais",
+     "nom": "Maïs",
+     "prix": 1.3,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#ffc21a",
+      "#fff6d8",
+      "#0f4c5c"
+     ],
+     "texture": "textures/512/T_produit_conserve_mais_C.webp",
+     "texture_pleine": "textures/T_produit_conserve_mais_C.png",
+     "vignette": "vignettes/produit_conserve_mais.webp"
+    },
+    {
+     "id": "pois_chiches",
+     "nom": "Pois chiches",
+     "prix": 1.3,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#2f9c95",
+      "#fff1dc",
+      "#5a2347"
+     ],
+     "texture": "textures/512/T_produit_conserve_pois_chiches_C.webp",
+     "texture_pleine": "textures/T_produit_conserve_pois_chiches_C.png",
+     "vignette": "vignettes/produit_conserve_pois_chiches.webp"
+    }
+   ]
+  },
+  {
+   "id": "produit_onigiri",
+   "nom": "Onigiri sous film",
+   "type": "produit",
+   "famille": "frais",
+   "lieux": [
+    "frais"
+   ],
+   "style": "moderne",
+   "pose": "tablette",
+   "contenance": "110 g",
+   "marque": "nigiroku",
+   "nomMarque": "Nigiroku",
+   "logo_visible": true,
+   "dimensions": [
+    8.9,
+    3.5,
+    8.6
+   ],
+   "triangles": 1512,
+   "prix": 2.2,
+   "fbx": "fbx/SM_produit_onigiri.fbx",
+   "glb": "glb/produit_onigiri.glb",
+   "points": [
+    {
+     "nom": "prise_1",
+     "position": [
+      0,
+      0.043,
+      0
+     ],
+     "sur": null
+    }
+   ],
+   "matiere_variante": "emballage",
+   "lods": 3,
+   "glb_leger": "glb/leger/produit_onigiri.glb",
+   "matieres": {
+    "emballage": {
+     "couleur": "textures/T_produit_onigiri_saumon_C.png",
+     "orm": "textures/T_produit_onigiri_ORM.png"
+    }
+   },
+   "variantes": [
+    {
+     "id": "saumon",
+     "nom": "Saumon grillé",
+     "prix": 2.2,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#ff6a3a",
+      "#8c1d18",
+      "#fff"
+     ],
+     "texture": "textures/512/T_produit_onigiri_saumon_C.webp",
+     "texture_pleine": "textures/T_produit_onigiri_saumon_C.png",
+     "vignette": "vignettes/produit_onigiri_saumon.webp"
+    },
+    {
+     "id": "thon_mayo",
+     "nom": "Thon mayo",
+     "prix": 2.1,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#1f8fe0",
+      "#0c2f66",
+      "#fff"
+     ],
+     "texture": "textures/512/T_produit_onigiri_thon_mayo_C.webp",
+     "texture_pleine": "textures/T_produit_onigiri_thon_mayo_C.png",
+     "vignette": "vignettes/produit_onigiri_thon_mayo.webp"
+    },
+    {
+     "id": "umeboshi",
+     "nom": "Prune salée",
+     "prix": 2,
+     "couleurs": [
+      "#ffffff",
+      "#ffffff",
+      "#ffffff"
+     ],
+     "teintes": [
+      "#d92a6a",
+      "#5c0f38",
+      "#fff"
+     ],
+     "texture": "textures/512/T_produit_onigiri_umeboshi_C.webp",
+     "texture_pleine": "textures/T_produit_onigiri_umeboshi_C.png",
+     "vignette": "vignettes/produit_onigiri_umeboshi.webp"
+    }
+   ]
+  }
+ ],
+ "texte_variantes": "chaque variante remplace la couleur de la matière emballage par texture_pleine (texture en 512 px pour le web) ; teintes = couleurs à montrer dans une interface"
+}
