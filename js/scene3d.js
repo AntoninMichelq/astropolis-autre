@@ -317,7 +317,7 @@ export class Scene3D {
     if (!corps || !assets.length || objet === corps) return;
     this.monde.updateMatrixWorld(true);
     const boite = boiteDe(objet), haut = boite.max.y - boite.min.y;
-    objet.position.y = { plafond: Math.max(0, 2.5 - haut), mur: Math.max(0, 1.5 - haut / 2), table: 0.75, tablette: 1.1 }[assets[0].pose] || 0;
+    objet.position.y = { plafond: Math.max(0, 2.5 - haut) - boite.min.y, mur: Math.max(0, 1.5 - haut / 2) - boite.min.y, table: 0.75, tablette: 1.1 }[assets[0].pose] || 0;
     corps.position.x = boite.min.x - 0.5;
   }
 

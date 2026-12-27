@@ -1,6 +1,6 @@
 // Compresse les GLB des habits et les range par paquets de quelques modèles dans modeles/*.bin.
 // Usage : node outils/modeles.mjs <dossier du projet> [--leger <dossier de sortie>]
-// Lit le catalogue.json de habits/, meubles/, exterieur/, portes/ et produits/. Les étiquettes des produits suivent leur modèle, sous le nom « modèle/image ».
+// Lit le catalogue.json de habits/, meubles/, exterieur/, portes/, produits/ et vegetation/. Les étiquettes des produits suivent leur modèle, sous le nom « modèle/image ».
 // --leger : habits environ 40 % plus légers (moins de triangles, positions sur 12 bits, ombrage sur 32 niveaux) pour
 // l'inventaire claude.ai, limité à 256 Mio. La sortie par défaut, modeles/, sert au site public.
 // Paquet (gzip) : longueur de la table (4 octets), table JSON { nom: [début, longueur] }, puis les GLB.
@@ -118,7 +118,7 @@ if (!isMainThread) {
   fs.mkdirSync(sortie, { recursive: true });
   fs.mkdirSync(cache, { recursive: true });
   const lire = (d) => { const f = path.join(source, d, 'catalogue.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)).modeles : []; };
-  const paquets = Object.entries(repartir(lire('habits'), ['meubles', 'exterieur', 'portes', 'produits'].flatMap((dossier) => lire(dossier).map((m) => ({ ...m, dossier })))));
+  const paquets = Object.entries(repartir(lire('habits'), ['meubles', 'exterieur', 'portes', 'produits', 'vegetation'].flatMap((dossier) => lire(dossier).map((m) => ({ ...m, dossier })))));
   const changes = [];
   await Promise.all(Array.from({ length: COEURS }, (_, k) => new Promise((ok, ko) => {
     const w = new Worker(import.meta.filename, { workerData: { source, sortie, cache, leger, liste: paquets.filter((_, i) => i % COEURS === k) } });
