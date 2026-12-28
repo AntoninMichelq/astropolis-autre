@@ -35,8 +35,8 @@ test('modes, catégories et lieux', () => {
   assert.ok(passe(porte, { mode: 'batiments', cat: 'porte', texte: 'hopital' }) && !passe(porte, { mode: 'batiments', cat: 'batiment' }));
   const banc = fusionner({ id: 'banc', nom: 'Banc', cat: 'exterieur', lieux: ['mobilier_urbain'] });
   assert.ok(passe(banc, { mode: 'exterieur', cat: 'mobilier_urbain', texte: 'mobilier urbain' }) && !passe(banc, { mode: 'meubles' }));
-  const canette = fusionner({ id: 'c', nom: 'Canette', cat: 'produit', lieux: ['boissons'] });
-  assert.ok(passe(canette, { mode: 'produits', cat: 'boissons' }) && !passe(canette, { mode: 'objets' }));
+  const canette = fusionner({ id: 'c', nom: 'Canette', cat: 'produit', lieux: ['alimentation'] });
+  assert.ok(passe(canette, { mode: 'produits', cat: 'alimentation' }) && !passe(canette, { mode: 'objets' }));
   assert.ok(passe(fusionner(lit, { lieux: ['salon'] }), { cat: 'salon' }));
   assert.deepEqual(CATEGORIES.filter(([k]) => MODES.filter(([, , c]) => c.includes(k)).length !== 1), []);
   assert.equal(modeDe('inconnue'), 'fichiers');

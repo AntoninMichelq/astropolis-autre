@@ -23,8 +23,9 @@ EXPORTS = {".fbx", ".png", ".jpg", ".py"}  # ce qui sert dans Unreal, copié tel
 CASE, COLONNES, LIGNES = 160, 12, 40  # au-delà de 40 lignes, une planche pèse trop en mémoire sur téléphone
 OBJETS = ("meubles", "exterieur", "portes", "produits", "vegetation", "animaux", "aliments")  # dossiers au même format de catalogue
 REALISTES = {"produit", "aliment", "animal", "vegetation"}  # modèles à textures ; seules les zones de « zones » prennent une teinte
+ONGLETS = {"poissonnerie": "boucherie", "chaussures": "mode", "vetements": "mode", "bijouterie": "mode", "opticien": "mode"}  # magasins réunis sur la page produits/
 LOTS = {"produit", "aliment", "animal", "vegetation", "batiment"}  # types rangés sur la branche unreal comme dans le dossier du projet
-PAR_PAQUET, PAR_PAQUET_OBJETS, PAR_PAQUET_LOURDS = 6, 24, {"aliment": 12, "animal": 2, "vegetation": 12}  # mêmes valeurs que dans outils/modeles.mjs
+PAR_PAQUET, PAR_PAQUET_OBJETS, PAR_PAQUET_LOURDS = 6, 24, {"produit": 8, "aliment": 12, "animal": 2, "vegetation": 12}  # mêmes valeurs que dans outils/modeles.mjs
 
 
 class Planches:
@@ -125,7 +126,7 @@ def objets(planches):
         une, case_une = planches.ranger(f"une_{cat}", vignettes[:1])
         feuille, debut = planches.ranger(cat, vignettes)
         out.append({
-            "id": m["id"], "nom": m["nom"], "cat": cat, "famille": m.get("famille") or "", "lieux": m["lieux"],
+            "id": m["id"], "nom": m["nom"], "cat": cat, "famille": m.get("famille") or "", "lieux": [m["magasin"]] if cat == "produit" else m["lieux"],
             "style": m.get("style") or "", "pose": m.get("pose") or "sol", "dimensions": m["dimensions"], "triangles": m["triangles"],
             "paquet": f"{cat}_{rang[cat] // PAR_PAQUET_LOURDS.get(cat, PAR_PAQUET_OBJETS) + 1:03d}", "une": [une, case_une, 1], "feuille": feuille,
             "fichiers": [f"{dossier}/{f}" for f in dict.fromkeys((m["fbx"], m.get("fbx_anime"), *m.get("fbx_lods", []), *(x["fbx"] for x in m.get("animations", [])), m["glb"],
@@ -142,7 +143,7 @@ def objets(planches):
         if cat == "animal":
             out[-1]["animations"] = [x["nom"] for x in m["animations"]]
         if cat == "produit":
-            out[-1]["liens"] = [["Voir le rayon et prendre les articles", "https://antoninmichelq.github.io/astropolis-autre/produits/"]]
+            out[-1]["liens"] = [["Voir le magasin et prendre les articles", f"https://antoninmichelq.github.io/astropolis-autre/produits/#{ONGLETS.get(m['magasin'], m['magasin'])}"]]
         for champ, cle in (("marque", "marque"), ("logo", "logo_visible"), ("prix", "prix"), ("contenance", "contenance")):
             if m.get(cle):
                 out[-1][champ] = m[cle]
@@ -214,7 +215,7 @@ def marques():
         liste.append({"id": m["id"], "nom": m["nom"], "phrase": m["phrase"], "logo": image, "pour": dossier})
         assets.append({
             "id": f"marque_{m['id']}", "nom": m["nom"], "cat": "marque", "image": image, "note": f"{m['univers']}. {m['phrase']}",
-            "fichiers": [f"{dossier}/{m[k]}" for k in ("logo_png", "logo_png_clair", "logo", "logo_clair", "nom_svg") if m.get(k)],
+            "fichiers": [f"{dossier}/{f}" for f in dict.fromkeys(m.get(k) for k in ("logo_png", "logo_png_clair", "logo", "logo_clair", "nom_svg")) if f],
         })
     return liste, assets
 

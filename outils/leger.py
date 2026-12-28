@@ -5,6 +5,8 @@ Usage : python3 outils/leger.py ../astropolis-leger   (après construire.py et m
 Les planches de vignettes sont plus compressées. Les types de SANS_3D n'ont pas la place d'avoir leurs modèles :
 la fiche montre la vignette du coloris et un lien vers la 3D du site public.
 """
+import base64
+import io
 import json
 import shutil
 import sys
@@ -15,8 +17,16 @@ from PIL import Image
 
 SITE = Path(__file__).resolve().parent.parent
 PUBLIC = "https://antoninmichelq.github.io/astropolis-autre/"
-SANS_3D = {"vegetation", "aliment", "animal"}  # même liste que dans outils/modeles.mjs
+SANS_3D = {"produit", "vegetation", "aliment", "animal"}  # même liste que dans outils/modeles.mjs
 LISIBLES = ("planche_tenues_", "planche_tetes")  # planches de dessins, à garder nettes
+
+
+def en_ligne(chemin):
+    """Logo de marque en texte dans le catalogue : un fichier par logo dépasserait la limite de fichiers."""
+    img, tampon = Image.open(SITE / chemin), io.BytesIO()
+    img.thumbnail((192, 192), Image.LANCZOS)
+    img.save(tampon, "WEBP", quality=60, method=6)
+    return "data:image/webp;base64," + base64.b64encode(tampon.getvalue()).decode()
 
 
 def alleger(source, cible):
@@ -38,8 +48,12 @@ def main():
             for champ in ("zones", "animations"):
                 a.pop(champ, None)
             a["liens"] = [["Voir en 3D", f"{PUBLIC}#a-{a['id'].replace('_', '-')}"], *a.get("liens", [])]
+    for x in [*catalogue["assets"], *catalogue["marques"]]:
+        for champ in ("image", "logo"):
+            if str(x.get(champ)).startswith("images/marque_"):
+                x[champ] = en_ligne(x[champ])
     (sortie / "donnees/catalogue.json").write_text(json.dumps(catalogue, ensure_ascii=False, separators=(",", ":")))
-    images = sorted((SITE / "images").iterdir())
+    images = sorted(f for f in (SITE / "images").iterdir() if not f.name.startswith("marque_"))
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda f: alleger(f, sortie / "images" / f.name), images))
     for f in set((sortie / "images").iterdir()) - {sortie / "images" / f.name for f in images}:

@@ -13,8 +13,8 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads';
 
-const PAR_PAQUET = 6, PAR_PAQUET_OBJETS = 24, PAR_PAQUET_LOURDS = { aliment: 12, animal: 2, vegetation: 12 }; // mêmes valeurs que dans outils/construire.py
-const SANS_3D = ['vegetation', 'aliment', 'animal']; // absents de la version claude.ai, même liste que dans outils/leger.py
+const PAR_PAQUET = 6, PAR_PAQUET_OBJETS = 24, PAR_PAQUET_LOURDS = { produit: 8, aliment: 12, animal: 2, vegetation: 12 }; // mêmes valeurs que dans outils/construire.py
+const SANS_3D = ['produit', 'vegetation', 'aliment', 'animal']; // absents de la version claude.ai, même liste que dans outils/leger.py
 const COEURS = 4;
 
 /** Répartit les modèles, catégorie par catégorie, dans l'ordre du catalogue : un ajout ne change que le dernier paquet. */

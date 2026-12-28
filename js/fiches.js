@@ -51,8 +51,14 @@ export const FAMILLES_EXTERIEUR = [
   ['voirie', 'Voirie'], ['transports', 'Transports'], ['jeux', 'Jeux'], ['sport', 'Sport'], ['vegetation', 'Végétation'],
   ['commerce_rue', 'Commerce de rue'], ['proprete', 'Propreté'], ['chantier', 'Chantier'], ['reseaux', 'Réseaux'],
 ];
-/** Rayons des produits vendus en magasin. */
-export const RAYONS = [['boissons', 'Boissons'], ['epicerie', 'Épicerie'], ['snacks', 'Snacks et confiserie'], ['frais', 'Frais']];
+/** Magasins où se vendent les produits, dans l'ordre de produits/catalogue.json. */
+export const MAGASINS = [
+  ['alimentation', 'Alimentation'], ['boulangerie', 'Boulangerie'], ['boucherie', 'Boucherie'], ['poissonnerie', 'Poissonnerie'],
+  ['hygiene', 'Entretien et hygiène'], ['pharmacie', 'Pharmacie'], ['electronique', 'Électronique'], ['jeux_video', 'Jeux vidéo'],
+  ['coiffeur', 'Coiffeur'], ['beaute', 'Beauté et parfums'], ['bricolage', 'Bricolage'], ['garage', 'Garage'], ['animalerie', 'Animalerie'],
+  ['fleuriste', 'Fleuriste'], ['jouets', 'Jouets'], ['disquaire', 'Disquaire'], ['papeterie', 'Papeterie'], ['chaussures', 'Chaussures'],
+  ['vetements', 'Vêtements'], ['bijouterie', 'Bijouterie'], ['opticien', 'Opticien'], ['bar', 'Bar et cave'], ['emporter', 'À emporter'],
+];
 export const FAMILLES_ALIMENTS = [
   ['fruits', 'Fruits'], ['legumes', 'Légumes'], ['viandes', 'Viandes'], ['poissons', 'Poissons et fruits de mer'], ['boulangerie', 'Boulangerie'],
   ['fromages', 'Fromages et œufs'], ['plats', 'Plats'], ['desserts', 'Desserts'], ['boissons', 'Boissons servies'],
@@ -65,7 +71,7 @@ export const FAMILLES_VEGETATION = [
   ['fleurs', 'Fleurs'], ['herbes', 'Herbes et fougères'], ['champignons', 'Champignons'], ['bois_mort', 'Souches et bois mort'], ['rochers', 'Rochers et mousse'],
   ['eau', 'Plantes d’eau'], ['lianes', 'Lierres et lianes'], ['cultures', 'Cultures'],
 ];
-export const lieuxDe = (cat) => ({ exterieur: FAMILLES_EXTERIEUR, produit: RAYONS, aliment: FAMILLES_ALIMENTS, animal: LIEUX_ANIMAUX, vegetation: FAMILLES_VEGETATION, batiment: [...LIEUX, ...LIEUX_BATIMENTS], porte: [...LIEUX, ...LIEUX_BATIMENTS] }[cat] || LIEUX);
+export const lieuxDe = (cat) => ({ exterieur: FAMILLES_EXTERIEUR, produit: MAGASINS, aliment: FAMILLES_ALIMENTS, animal: LIEUX_ANIMAUX, vegetation: FAMILLES_VEGETATION, batiment: [...LIEUX, ...LIEUX_BATIMENTS], porte: [...LIEUX, ...LIEUX_BATIMENTS] }[cat] || LIEUX);
 /** Catégories dont les onglets sont les lieux ; les bâtiments ont les leurs, mais sont trop peu nombreux dans chacun. */
 export const parLieu = (cat) => ['meuble', 'exterieur', 'produit', 'aliment', 'animal', 'vegetation'].includes(cat);
 export const aDesLieux = (cat) => parLieu(cat) || cat === 'batiment' || cat === 'porte';
@@ -75,7 +81,7 @@ export const STYLES = [
 ];
 export const STYLES_DECO = [
   ['', 'Aucun'], ['moderne', 'Moderne'], ['scandinave', 'Scandinave'], ['industriel', 'Industriel'],
-  ['classique', 'Classique'], ['retro', 'Rétro'], ['neon', 'Néon'], ['futuriste', 'Futuriste'], ['realiste', 'Réaliste'], ['naturel', 'Naturel'],
+  ['classique', 'Classique'], ['retro', 'Rétro'], ['neon', 'Néon'], ['futuriste', 'Futuriste'], ['realiste', 'Réaliste'], ['naturel', 'Naturel'], ['anime', 'Anime'],
 ];
 export const nomStyle = (s) => libelle([...STYLES, ...STYLES_DECO], s);
 
