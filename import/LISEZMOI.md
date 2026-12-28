@@ -2,7 +2,7 @@
 
 ## Télécharger les fichiers
 
-Télécharger [toute la branche `unreal` en ZIP](https://github.com/AntoninMichelq/astropolis-autre/archive/refs/heads/unreal.zip) et la décompresser dans un dossier au chemin court, par exemple `C:/astropolis`. Prévoir 13 Go libres pour le ZIP et les fichiers, plus la place du projet Unreal.
+Télécharger [toute la branche `unreal` en ZIP](https://github.com/AntoninMichelq/astropolis-autre/archive/refs/heads/unreal.zip) et la décompresser dans un dossier au chemin court, par exemple `C:/astropolis`. Prévoir 14 Go libres pour le ZIP et les fichiers, plus la place du projet Unreal.
 
 Avec Git, les mises à jour suivantes sont plus légères : `git clone --depth 1 --branch unreal https://github.com/AntoninMichelq/astropolis-autre.git C:/astropolis`, puis `git pull` à chaque nouveau lot.
 
