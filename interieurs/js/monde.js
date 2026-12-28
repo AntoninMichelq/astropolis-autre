@@ -24,26 +24,30 @@ const matiere = creerMatieres(commun);
 let partages = null, livres = null;
 const communs = () => partages ||= filsDe('commun').then((t) => { commun.fils.value = t; }).catch((e) => { partages = null; throw e; });
 const etageres = () => livres ||= Promise.all([texture('commun/livres_dos.webp'), texture('commun/livres_couv.webp'), lire('commun/livres.json', 'json')]).then(([a, b, j]) => { commun.dos.value = a; commun.couv.value = b; return j; }).catch((e) => { livres = null; throw e; });
-const produits = new Map(), PRODUITS = '../produits/';
+const produits = new Map(), PRODUITS = '../produits/', ALIMENTS = 'commun/aliments/';
 let rayon = null;
 const fiches = () => rayon ||= lire(`${PRODUITS}catalogue.json`, 'json').then((j) => new Map(j.modeles.map((m) => [m.id, m]))).catch((e) => { rayon = null; throw e; });
 /** Pièces d'un article, dans son repère : une géométrie par matière. */
 async function pieces(url) {
   const s = await glb(url), L = []; s.updateMatrixWorld(true);
-  s.traverse((o) => { if (o.isMesh) { const g = o.geometry.clone().applyMatrix4(o.matrixWorld); L.push({ g, verre: o.material.name === 'verre' }); } });
+  s.traverse((o) => { if (o.isMesh) { const g = o.geometry.clone().applyMatrix4(o.matrixWorld); L.push({ g, verre: /verre|glacon|liquide|gelee|huile|bulle/.test(o.material.name) }); } });
   return L;
 }
 const garder = (cle, faire) => { if (!produits.has(cle)) { const p = faire(); p.catch(() => produits.delete(cle)); produits.set(cle, p); } return produits.get(cle); };
 /** Charge les articles d'un lieu : refs = [[id du modèle, id de la variante], …]. */
 async function articles(refs) {
-  const F = await fiches();
+  const mange = (id) => id.startsWith('aliment_'), [F, G] = await Promise.all([refs.some(([id]) => !mange(id)) ? fiches() : null, refs.some(([id]) => mange(id)) ? garder('aliments', () => lire(`${ALIMENTS}aliments.json`, 'json')) : null]);
   return Promise.all(refs.map(async ([id, v]) => {
+    if (mange(id)) {
+      const f = G[id], c = f.variantes.find((x) => x.id === v), [loin, pres, etiquette, orm] = await Promise.all([garder(`loin ${id}`, () => pieces(`${ALIMENTS}${id}_loin.glb`)), garder(`pres ${id}`, () => pieces(`${ALIMENTS}${id}.glb`)), garder(`${id} ${v}`, () => texture(`${ALIMENTS}${id}_${v}.webp`)), garder(`orm ${id}`, () => texture(`${ALIMENTS}${id}_orm.webp`, { aniso: 2 }))]);
+      return { f, c, id, v, loin, pres, etiquette, orm, bosses: null, prix: c.prix ?? f.prix, net: etiquette };
+    }
     const f = F.get(id), c = f.variantes.find((x) => x.id === v), T = `${PRODUITS}textures/`, relief = f.matieres.emballage.normale;
     const [loin, pres, etiquette, orm, bosses] = await Promise.all([garder(`loin ${id}`, () => pieces(`commun/articles/${id}.glb`)), garder(`pres ${id}`, () => pieces(`${PRODUITS}modeles/leger/${id}.glb`)), garder(`${id} ${v}`, () => texture(`${T}512/T_${id}_${v}_C.webp`)), garder(`orm ${id}`, () => texture(`${T}T_${id}_ORM.webp`, { aniso: 2 })), relief ? garder(`relief ${id}`, () => texture(`${T}T_${id}_N.webp`, { aniso: 2 })) : null]);
     return { f, c, id, v, loin, pres, etiquette, orm, bosses, prix: c.prix ?? f.prix };
   }));
 }
-const nette = (r) => garder(`net ${r.id} ${r.v}`, () => texture(`${PRODUITS}textures/1024/T_${r.id}_${r.v}_C.webp`));
+const nette = (r) => r.net ? Promise.resolve(r.net) : garder(`net ${r.id} ${r.v}`, () => texture(`${PRODUITS}textures/1024/T_${r.id}_${r.v}_C.webp`));
 const blanc = new THREE.Color(1, 1, 1);
 const matiereArticle = (r, verre, etiquette = r.etiquette) => matiere('ARTICLE', { verre, defs: verre ? {} : { ETIQUETTE: 1, ...(r.bosses ? { RELIEF: 1 } : {}) }, propres: { bornes: { value: new THREE.Vector4(0, r.f.dimensions[2] / 100, 0, 0) }, teinteA: { value: verre ? new THREE.Vector4(0, .05, 0, .16) : new THREE.Vector4(0, .5, 0, 1) }, fond: { value: verre ? lineaire('#eef6ff') : blanc }, etiquette: { value: etiquette }, orm: { value: r.orm }, relief: { value: r.bosses } } });
 const portes = new Map();
@@ -146,10 +150,10 @@ export class Monde {
 
   /** Articles en rayon : modèle léger partout, remplacé par le modèle détaillé près du visiteur. */
   #articles(n, A, l, refs) {
-    const e = new THREE.Euler(), un = new THREE.Vector3(1, 1, 1), rangs = refs.map(() => []);
+    const e = new THREE.Euler(0, 0, 0, 'YZX'), un = new THREE.Vector3(1, 1, 1), rangs = refs.map(() => []);
     for (let k = 0; k < n; k++) {
-      const [x, y, z, rz, ry, i] = A.subarray(k * 8, k * 8 + 8), r = refs[i], d = r.f.dimensions, position = new THREE.Vector3(x, y, z), quaternion = new THREE.Quaternion().setFromEuler(e.set(0, rz * rad, ry * rad));
-      const o = { sorte: 'article', i: k, ref: r, rang: rangs[i].length, nom: `${r.f.nomMarque} ${r.c.nom}`, detail: `${r.f.nom}${r.f.contenance ? `, ${r.f.contenance}` : ''}, ${r.prix.toFixed(2).replace('.', ',')} €`, position, quaternion, matrice: new THREE.Matrix4().compose(position, quaternion, un), demi: new THREE.Vector3(d[0] / 200, d[2] / 200, d[1] / 200), lum: Array.from(l.subarray(k * 8, k * 8 + 8), (q) => q / 255) };
+      const [x, y, z, rz, ry, i] = A.subarray(k * 8, k * 8 + 8), r = refs[i], d = r.f.dimensions, position = new THREE.Vector3(x, y, z), quaternion = new THREE.Quaternion().setFromEuler(e.set(0, rz * rad, -ry * rad));
+      const o = { sorte: 'article', i: k, ref: r, rang: rangs[i].length, nom: r.f.nomMarque ? `${r.f.nomMarque} ${r.c.nom}` : r.f.nom, detail: !r.f.nomMarque ? `${r.f.variantes.length > 1 ? `${r.c.nom}${r.prix ? ', ' : ''}` : ''}${r.prix ? `${r.prix.toFixed(2).replace('.', ',')} €` : ''}` : `${r.f.nom}${r.f.contenance ? `, ${r.f.contenance}` : ''}, ${r.prix.toFixed(2).replace('.', ',')} €`, position, quaternion, matrice: new THREE.Matrix4().compose(position, quaternion, un), demi: new THREE.Vector3(d[0] / 200, d[2] / 200, d[1] / 200), lum: Array.from(l.subarray(k * 8, k * 8 + 8), (q) => q / 255) };
       rangs[i].push(o); this.objets.push(o);
     }
     this.rangs = refs.map((r, i) => {
