@@ -21,10 +21,10 @@ SANS_3D = {"produit", "vegetation", "aliment", "animal"}  # même liste que dans
 LISIBLES = ("planche_tenues_", "planche_tetes")  # planches de dessins, à garder nettes
 
 
-def en_ligne(chemin):
-    """Logo de marque en texte dans le catalogue : un fichier par logo dépasserait la limite de fichiers."""
+def en_ligne(chemin, largeur):
+    """Logo ou vue d'un lieu en texte dans le catalogue : un fichier par image dépasserait la limite de fichiers."""
     img, tampon = Image.open(SITE / chemin), io.BytesIO()
-    img.thumbnail((192, 192), Image.LANCZOS)
+    img.thumbnail((largeur, largeur), Image.LANCZOS)
     img.save(tampon, "WEBP", quality=60, method=6)
     return "data:image/webp;base64," + base64.b64encode(tampon.getvalue()).decode()
 
@@ -51,7 +51,9 @@ def main():
     for x in [*catalogue["assets"], *catalogue["marques"]]:
         for champ in ("image", "logo"):
             if str(x.get(champ)).startswith("images/marque_"):
-                x[champ] = en_ligne(x[champ])
+                x[champ] = en_ligne(x[champ], 192)
+            elif str(x.get(champ)).startswith("interieurs/"):
+                x[champ] = en_ligne(x[champ], 480)
     (sortie / "donnees/catalogue.json").write_text(json.dumps(catalogue, ensure_ascii=False, separators=(",", ":")))
     images = sorted(f for f in (SITE / "images").iterdir() if not f.name.startswith("marque_"))
     with ThreadPoolExecutor(4) as pool:

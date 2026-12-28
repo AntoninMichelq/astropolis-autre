@@ -45,6 +45,18 @@ const LIEUX_BATIMENTS = [
   ['laboratoire', 'Laboratoire'], ['laverie', 'Laverie'], ['mairie', 'Mairie'], ['metro', 'Métro'], ['musee', 'Musée'], ['poste', 'Poste'],
   ['ramen', 'Ramen'], ['salle_concert', 'Salle de concert'], ['salle_sport', 'Salle de sport'], ['studio', 'Studio'], ['tatouage', 'Tatouage'],
   ['theatre', 'Théâtre'], ['tribunal', 'Tribunal'], ['universite', 'Université'], ['usine', 'Usine'], ['veterinaire', 'Vétérinaire'],
+  ['agence', 'Agence'], ['amphitheatre', 'Amphithéâtre'], ['animalerie', 'Animalerie'], ['appartement', 'Appartement'], ['arcade', 'Salle d’arcade'],
+  ['atelier_artiste', 'Atelier d’artiste'], ['atelier_couture', 'Atelier de couture'], ['bar', 'Bar'], ['barbier', 'Barbier'], ['bijouterie', 'Bijouterie'],
+  ['bloc', 'Bloc opératoire'], ['boucherie', 'Boucherie'], ['bowling', 'Bowling'], ['bricolage', 'Bricolage'], ['bureau_direction', 'Bureau de direction'],
+  ['caserne', 'Caserne'], ['casino', 'Casino'], ['cave', 'Cave'], ['centre_commercial', 'Centre commercial'], ['chambre_gamer', 'Chambre de gamer'],
+  ['chambre_hopital', 'Chambre d’hôpital'], ['chambre_hotel', 'Chambre d’hôtel'], ['chapelle', 'Chapelle'], ['chaussures', 'Magasin de chaussures'],
+  ['classe', 'Salle de classe'], ['cuisine_pro', 'Cuisine professionnelle'], ['cybercafe', 'Cybercafé'], ['dentiste', 'Dentiste'], ['disquaire', 'Disquaire'],
+  ['dojo', 'Dojo'], ['fast_food', 'Fast-food'], ['galerie', 'Galerie'], ['hall_hotel', 'Hall d’hôtel'], ['hall_immeuble', 'Hall d’immeuble'], ['jouets', 'Jouets'],
+  ['karaoke', 'Karaoké'], ['local_technique', 'Local technique'], ['loft', 'Loft'], ['maison_japonaise', 'Maison japonaise'], ['observatoire', 'Observatoire'],
+  ['onglerie', 'Onglerie'], ['open_space', 'Open space'], ['opticien', 'Opticien'], ['palier', 'Palier'], ['parking', 'Parking'], ['penthouse', 'Penthouse'],
+  ['piscine', 'Piscine'], ['pizzeria', 'Pizzeria'], ['poissonnerie', 'Poissonnerie'], ['pressing', 'Pressing'], ['rame_metro', 'Rame de métro'],
+  ['salle_reunion', 'Salle de réunion'], ['salle_serveurs', 'Salle des serveurs'], ['salon_the', 'Salon de thé'], ['spa', 'Spa'], ['station_metro', 'Station de métro'],
+  ['studio_musique', 'Studio de musique'], ['studio_tv', 'Studio télé'], ['sushi', 'Sushi'],
 ];
 export const FAMILLES_EXTERIEUR = [
   ['mobilier_urbain', 'Mobilier urbain'], ['signalisation', 'Signalisation'], ['eclairage', 'Éclairage'], ['barrieres', 'Barrières'],
