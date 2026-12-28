@@ -1,9 +1,8 @@
 # Articles des magasins
 
-Premier lot : 12 modèles, 35 références, 12 marques inventées. Fichiers relus dans Blender, jamais essayés dans Unreal.
+Format : `unreal/outils/FORMAT_LOTS.md`. `catalogue.json` (version 2) fait foi.
 
-- `catalogue.json` : dimensions en cm (largeur, profondeur, hauteur), prix, rayon (`lieux`), variantes. Une variante change seulement l'étiquette : `texture_pleine` (Unreal, 2048 px) ou `texture` (web, 512 px) sur la matière `emballage`.
-- `fbx/SM_<id>.fbx` : collision `UCX_`, point `prise_1`, origine sous l'article, face vers -Y.
-- `glb/` complet, `glb/leger/` pour les rayons pleins (2000 triangles au plus).
-- `textures/` : couleur sRGB ; ORM et N (OpenGL) sans sRGB. `verre` : matière translucide sans texture (thé, confiture).
-- `scripts/` : aliments.py (images d'aliments), dessins.mjs et base.mjs (étiquettes), etiquettes.mjs (rendu), modeles.py et fabrique.py (3D), livre_produits.py, leger.py, vignettes.py, catalogue.py. Chemins à adapter (/home/user/w/p).
+- `magasin` : boutique ; `lieux` : rayon (onglet de l'inventaire) ; `pieces` : lieux du jeu où poser l'article.
+- Une variante = une étiquette entière (`texture_pleine`, 2048 px : PNG pour le premier lot, JPG pour les autres) sur la matière `emballage`. ORM et relief communs aux variantes. `verre` : translucide, réglages dans `matieres.verre`.
+- `glb/leger/` : version légère pour les rayons. `marques/` et `marques.json` : logos et phrases.
+- Refaire un lot : `scripts/GUIDE.md`, puis `scripts/tout.sh <lot>` et `scripts/catalogue.py`.
