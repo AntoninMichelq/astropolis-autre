@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Rayon d’Astropolis</title>
+<title>Magasins d’Astropolis</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../portes/portes.css">
 <link rel="stylesheet" href="produits.css">
 </head>
 <body>
-<canvas id="scene" tabindex="0" aria-label="Rayon d’épicerie en 3D. Flèches pour choisir un article, E pour le prendre."></canvas>
+<canvas id="scene" tabindex="0" aria-label="Rayons du magasin en 3D. Flèches pour choisir un article, E pour le prendre."></canvas>
 <div id="fond" hidden></div>
 <canvas id="main" hidden aria-label="Article en main. Glissez pour le tourner."></canvas>
 
@@ -17,9 +17,10 @@
 <div id="invite" hidden><div id="choix"></div></div>
 
 <header>
-  <h1>Rayon alimentation</h1>
+  <h1>Magasins</h1>
   <a href="../">Inventaire</a>
 </header>
+<nav id="magasins" aria-label="Choisir un magasin"></nav>
 <button id="panier" type="button" aria-expanded="false" aria-controls="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.6 10.5H5.6zM8 9l3-5M16 9l-3-5M10 12.5v4M14 12.5v4"/></svg><span id="compte">0</span><span id="total">0,00 €</span></button>
 <section id="courses" hidden aria-label="Panier"></section>
 <section id="article" hidden><p id="marque"></p><h2 id="titre"></h2><p id="details"></p></section>

@@ -29,4 +29,11 @@ body #aide { bottom: calc(18px + env(safe-area-inset-bottom)); left: 50%; right:
   #article h2 { font-size: 32px }
   #details { margin-top: 4px }
 }
+@media (max-width: 760px) { #magasins { top: calc(84px + env(safe-area-inset-top)) !important } }
 @media (prefers-reduced-motion: reduce) { #fond, #panier.recu { animation: none } }
+#magasins { position: fixed; z-index: 3; left: 0; right: 0; top: 62px; display: flex; gap: 6px; padding: 4px 16px 10px; overflow-x: auto; scrollbar-width: none; }
+#magasins[hidden] { display: none; }
+#magasins::-webkit-scrollbar { display: none; }
+#magasins a { flex: none; padding: 8px 14px; border-radius: 8px; background: rgba(18, 21, 32, .78); color: #fff; font: 600 15px/1.2 Barlow, sans-serif; text-decoration: none; }
+#magasins a:hover { background: rgba(18, 21, 32, .95); }
+#magasins a[aria-current="true"] { background: #fff; color: #15171f; }

@@ -1,13 +1,14 @@
 /* Page du rayon : viser un article, le prendre, le tourner, le mettre au panier. Mêmes règles d'interaction que les portes. */
 import { DUREE_MAINTIEN } from '../../portes/js/regles.js';
 import { Rayon } from './scene.js';
+import { groupes } from './rangement.js';
 
 const $ = (s) => document.querySelector(s), creer = (nom, plus = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), plus); e.append(...enfants); return e; };
 const DOIGT = '<svg viewBox="0 0 24 24"><path d="M9 12.5V5.6a1.6 1.6 0 0 1 3.2 0v5l4.6.9a2 2 0 0 1 1.6 2.3l-.7 3.7a3 3 0 0 1-3 2.5h-2.3a3 3 0 0 1-2.4-1.2L6 14.4a1.5 1.5 0 0 1 2.2-2z"/></svg>', ANNEAU = '<svg class="anneau" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20"/></svg>';
 const euros = (p) => p.toFixed(2).replace('.', ',') + ' €';
 let au = matchMedia('(pointer: coarse)').matches, vise = null, options = [], signature = '', tient = null, panier = [];
 const canvas = $('#scene'), main = $('#main'), rayon = new Rayon(canvas, main, { image: () => montrer() });
-const nomDe = (a) => `${a.fiche.nomMarque} ${a.variante.nom}`;
+const marqueDe = (a) => a.variante.nomMarque || a.fiche.nomMarque, nomDe = (a) => `${marqueDe(a)} ${a.variante.nom}`;
 
 // ---- ce que l'on peut faire : deux choix au plus
 function propositions() {
@@ -40,15 +41,15 @@ function appuyer(i) {
 function relacher() { if (!tient) return; cancelAnimationFrame(tient.image); tient.b.classList.remove('enfonce'); tient.b.style.removeProperty('--part'); tient = null; }
 
 // ---- actions
-function ouvrirMain(oui) { for (const s of ['#fond', '#main', '#article']) $(s).hidden = !oui; $('#panier').hidden = oui; if (oui) fermerListe(); }
+function ouvrirMain(oui) { for (const s of ['#fond', '#main', '#article']) $(s).hidden = !oui; $('#panier').hidden = $('#magasins').hidden = oui; if (oui) fermerListe(); }
 function prendre() {
-  const a = vise; if (!a) return; vise = null; rayon.prendre(a); ouvrirMain(true); $('#marque').textContent = a.fiche.nomMarque; $('#titre').textContent = a.variante.nom; $('#details').textContent = `${a.fiche.nom}, ${a.fiche.contenance}. Glissez pour le tourner.`;
+  const a = vise; if (!a) return; vise = null; rayon.prendre(a); ouvrirMain(true); $('#marque').textContent = marqueDe(a); $('#titre').textContent = a.variante.nom; $('#details').textContent = `${a.fiche.nom}, ${a.fiche.contenance}. Glissez pour le tourner.`;
 }
 function reposer() { const a = rayon.enMain; if (!a) return; rayon.lacher(); rayon.montrer(a, true); ouvrirMain(false); vise = a; }
 function garder() { const a = rayon.enMain; if (!a) return; rayon.lacher(); panier.push(a); ouvrirMain(false); compter(); const p = $('#panier'); p.classList.remove('recu'); void p.offsetWidth; p.classList.add('recu'); }
 function compter() { $('#compte').textContent = panier.length; $('#total').textContent = euros(panier.reduce((s, a) => s + a.variante.prix, 0)); lister(); }
 function lister() {
-  $('#courses').replaceChildren(...(panier.length ? panier.map((a, i) => creer('div', {}, creer('img', { src: `vignettes/${a.fiche.id}_${a.variante.id}.webp`, alt: '' }), creer('span', {}, nomDe(a), creer('small', { textContent: euros(a.variante.prix) })), creer('button', { type: 'button', textContent: 'Reposer', onclick: () => { panier.splice(i, 1); rayon.montrer(a, true); compter(); } }))) : [creer('p', { textContent: 'Votre panier est vide. Prenez un article dans le rayon.' })]));
+  $('#courses').replaceChildren(...(panier.length ? panier.map((a, i) => creer('div', {}, creer('img', { src: `vignettes/${a.fiche.id}_${a.variante.id}.webp`, alt: '' }), creer('span', {}, nomDe(a), creer('small', { textContent: euros(a.variante.prix) })), creer('button', { type: 'button', textContent: 'Reposer', onclick: () => { panier.splice(i, 1); rayon.montrer(rayon.articles.find((b) => b.cle === a.cle) || a, true); compter(); } }))) : [creer('p', { textContent: 'Votre panier est vide. Prenez un article dans le rayon.' })]));
 }
 function fermerListe() { $('#courses').hidden = true; $('#panier').setAttribute('aria-expanded', false); }
 $('#panier').addEventListener('click', () => { const o = $('#courses').hidden; $('#courses').hidden = !o; $('#panier').setAttribute('aria-expanded', o); });
@@ -83,8 +84,19 @@ for (const n of ['pointerup', 'pointercancel']) main.addEventListener(n, () => {
 
 // ---- départ
 $('#aide').textContent = au ? 'Touchez un article, puis maintenez pour le prendre' : 'Visez un article, maintenez le clic ou E pour le prendre'; compter();
-window.rayon = rayon;
+window.rayon = rayon; let cat = null, liste = [];
+async function entrer(id) {
+  const g = liste.find((q) => q.id === id) || liste[0]; if (rayon.enMain) reposer(); vise = null; fermerListe(); montrer();
+  for (const b of $('#magasins').children) { const o = b.dataset.id === g.id; b.setAttribute('aria-current', o); if (o) b.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+  document.title = `${g.titre} · Magasins d’Astropolis`; $('#message').textContent = 'Chargement…';
+  try {
+    if (!await rayon.charger(cat, g, (p) => { $('#message').textContent = `Chargement… ${Math.round(p * 100)} %`; })) return;
+    rayon.articles.forEach((a, i) => { a.cle = `${g.id}/${i}`; }); for (const p of panier) { const a = rayon.articles.find((b) => b.cle === p.cle); if (a) rayon.montrer(a, false); } $('#message').textContent = '';
+  } catch (e) { console.error(e); $('#message').textContent = 'Le magasin n’a pas pu être chargé. Rechargez la page.'; }
+}
+addEventListener('hashchange', () => entrer(location.hash.slice(1)));
 try {
-  const [cat] = await Promise.all([fetch('catalogue.json').then((r) => r.json()), ...['700 50px "Barlow Semi Condensed"', '600 21px Barlow', '500 20px Barlow'].map((f) => document.fonts.load(f))]);
-  await rayon.charger(cat, (p) => { $('#message').textContent = `Chargement… ${Math.round(p * 100)} %`; }); $('#message').textContent = ''; setTimeout(() => $('#aide').classList.add('vu'), 9000);
-} catch (e) { console.error(e); $('#message').textContent = 'Le rayon n’a pas pu être chargé. Rechargez la page.'; }
+  [cat] = await Promise.all([fetch('catalogue.json').then((r) => r.json()), ...['700 50px "Barlow Semi Condensed"', '600 21px Barlow', '500 20px Barlow'].map((f) => document.fonts.load(f))]); liste = groupes(cat);
+  $('#magasins').replaceChildren(...liste.map((g) => { const a = creer('a', { href: '#' + g.id, textContent: g.titre }); a.dataset.id = g.id; return a; }));
+  await entrer(location.hash.slice(1)); setTimeout(() => $('#aide').classList.add('vu'), 9000);
+} catch (e) { console.error(e); $('#message').textContent = 'Le catalogue n’a pas pu être chargé. Rechargez la page.'; }
