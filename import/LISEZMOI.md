@@ -2,7 +2,7 @@
 
 ## Télécharger les fichiers
 
-Télécharger [toute la branche `unreal` en ZIP](https://github.com/AntoninMichelq/astropolis-autre/archive/refs/heads/unreal.zip) et la décompresser dans un dossier au chemin court, par exemple `C:/astropolis`. Prévoir 14 Go libres pour le ZIP et les fichiers, plus la place du projet Unreal.
+Télécharger [toute la branche `unreal` en ZIP](https://github.com/AntoninMichelq/astropolis-autre/archive/refs/heads/unreal.zip) et la décompresser dans un dossier au chemin court, par exemple `C:/astropolis`. Prévoir 15 Go libres pour le ZIP et les fichiers, plus la place du projet Unreal.
 
 Avec Git, les mises à jour suivantes sont plus légères : `git clone --depth 1 --branch unreal https://github.com/AntoninMichelq/astropolis-autre.git C:/astropolis`, puis `git pull` à chaque nouveau lot.
 
@@ -29,7 +29,7 @@ On peut arrêter et relancer : ce qui est déjà importé est sauté, et ce dont
 - Les textures des deux persos, que les FBX ne contiennent pas.
 - Les points d'accroche des meubles et des objets de rue, recréés si l'import les oublie.
 - Les 680 hauts que le pantalon traversait sous une veste : leurs FBX sont corrigés sur place, dans ton dossier, avant l'import.
-- Les pièces meublées : un niveau par pièce dans `/Game/Astropolis/Interieurs`, avec un acteur par meuble, à déplacer librement. Les livres et les articles en rayon sont des instances regroupées dans l'acteur « Articles en rayon », pour rester légers : pour en prendre un, le jeu retire l'instance et crée l'objet à sa place. Un niveau qui existe déjà n'est jamais refait : pour refaire une pièce, supprimer d'abord son niveau `L_...`. La force des lumières est une estimation à ajuster. Enregistrer le niveau ouvert avant de lancer `interieurs`.
+- Les pièces meublées : un niveau par pièce dans `/Game/Astropolis/Interieurs`, avec un acteur par meuble, à déplacer librement. Les livres et les articles en rayon sont des instances regroupées dans l'acteur « Articles en rayon », pour rester légers : pour en prendre un, le jeu retire l'instance et crée l'objet à sa place. Quand une pièce change, son niveau est refait, sauf si tu l'as modifié : il est alors laissé tel quel et cité dans le journal. Les niveaux importés le 27 décembre sont aussi laissés : supprimer `L_laverie`, `L_bibliotheque` et `L_epicerie` pour avoir leur nouvelle version. La lumière, le ciel et le soleil (ou la nuit) sont une estimation à ajuster. Enregistrer le niveau ouvert avant de lancer `interieurs`.
 
 ## Données pour le jeu
 

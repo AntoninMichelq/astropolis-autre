@@ -46,7 +46,7 @@ COMMANDES = ("essai", "stable", "habits", "meubles", "exterieur", "portes", "liv
 TRACE = "AstropolisFbx"  # empreinte du FBX, gardée sur l'asset pour voir s'il a changé
 CVAR = "Interchange.FeatureFlags.Import.FBX"
 ECART = 0.5  # cm, écart accepté sur les tailles et les positions
-LAMPES = 12  # lumières au plus par pièce ; les petites sont déjà rendues par les matières lumineuses
+VERSION_PIECES = 1  # à augmenter quand la façon de monter une pièce change
 PAQUET = 40  # nombre d'imports entre deux nettoyages de la mémoire
 
 lib = unreal.EditorAssetLibrary
@@ -350,13 +350,15 @@ def instance(cle, donnees):
     images = {champ: importer_texture(v[champ], v["dossier"], None if champ == "texture" else champ)
               for champ in ("texture", "orm", "normale") if v.get(champ)}
     chemin = MATIERES + "/Couleurs/" + cle
-    if lib.does_asset_exist(chemin):
-        mi = lib.load_asset(chemin)
-    else:
+    mi = lib.load_asset(chemin) if lib.does_asset_exist(chemin) else None
+    trace = hashlib.md5(json.dumps(v, sort_keys=True).encode()).hexdigest()
+    ancienne = lib.get_metadata_tag(mi, TRACE) if mi else ""
+    # une couleur dont la fiche a changé est remise à jour ; sans empreinte (premières versions du script), seuls les intérieurs ont changé
+    if mi is None or (ancienne != trace if ancienne else cle.startswith("MI_interieur_")):
         mere = v["mere"] if v.get("mere") else "M_Astro_Produit" if v.get("orm") else "M_Astro_Page" if v.get("page") else "M_Astro_Texture" if v.get("texture") else "M_Astro_Verre" if v["opacite"] < 1 else "M_Astro"
         if mere not in _meres:
             _meres[mere] = matiere_mere(mere, images.get("orm"))
-        mi = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
+        mi = mi or unreal.AssetToolsHelpers.get_asset_tools().create_asset(
             cle, MATIERES + "/Couleurs", unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
         mel.set_material_instance_parent(mi, _meres[mere])
         mel.set_material_instance_vector_parameter_value(mi, "Couleur", unreal.LinearColor(*v["couleur"], 1.0))
@@ -372,6 +374,7 @@ def instance(cle, donnees):
             nom = "Page" if v.get("page") else champ.capitalize()
             mel.set_material_instance_texture_parameter_value(mi, nom, image)
         mel.update_material_instance(mi)
+        lib.set_metadata_tag(mi, TRACE, trace)
         lib.save_loaded_asset(mi)
     _instances[cle] = mi
     return mi
@@ -623,7 +626,17 @@ def corriger_hauts(fbx, bilan):
 # ---------------------------------------------------------------- pièces meublées
 
 def pieces(donnees, bilan, fournir):
-    """Un niveau par pièce, un acteur par meuble. Un niveau qui existe déjà n'est jamais refait."""
+    """Un niveau par pièce, un acteur par meuble.
+
+    Un niveau dont le plan a changé est refait, sauf s'il a été modifié à la main : il est alors laissé et signalé.
+    """
+    carnet = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir()), "Astropolis", "niveaux.json")
+    contenu = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_content_dir())
+    connus = {}
+    if os.path.exists(carnet):
+        with open(carnet, encoding="utf-8") as f:
+            connus = json.load(f)
+    bilan["niveaux_refaits"], bilan["niveaux_modifies_a_la_main"] = 0, []
     niveaux = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     bilan["niveaux"], bilan["niveaux_deja_la"] = 0, 0
     with unreal.ScopedSlowTask(len(donnees["pieces"]), "Astropolis : pièces") as barre:
@@ -634,17 +647,26 @@ def pieces(donnees, bilan, fournir):
                 break
             barre.enter_progress_frame(1, piece["nom"])
             chemin = RACINE + "/Interieurs/L_" + cle
-            if lib.does_asset_exist(chemin):
+            fichier = os.path.join(contenu, "Astropolis", "Interieurs", "L_%s.umap" % cle)
+            plan = hashlib.md5(json.dumps([piece, VERSION_PIECES], sort_keys=True).encode()).hexdigest()
+            existe, note = lib.does_asset_exist(chemin), connus.get(cle, {})
+            if existe and note.get("plan") == plan:
                 bilan["niveaux_deja_la"] += 1
+                continue
+            if existe and (not os.path.exists(fichier) or note.get("umap") != empreinte(fichier)):
+                bilan["niveaux_modifies_a_la_main"].append("L_" + cle)
                 continue
             try:
                 manque = [n for n in sorted({piece["coque"]} | {o["asset"] for o in piece["objets"] + piece["rangees"]}) if not fournir(n)]
                 if manque:
                     bilan["defauts"]["L_" + cle] = ["assets absents : %s" % manque]
                     continue
-                if not niveaux.new_level(chemin):
+                if not (niveaux.load_level(chemin) if existe else niveaux.new_level(chemin)):
                     bilan["defauts"]["L_" + cle] = ["niveau refusé"]
                     continue
+                if existe:
+                    vider()
+                    bilan["niveaux_refaits"] += 1
                 poses = monter(piece, donnees)
                 rangs = ranger(piece, donnees)
                 attendus = sum(len(r["poses"]) for r in piece["rangees"])
@@ -654,10 +676,40 @@ def pieces(donnees, bilan, fournir):
                 if poses != 1 + len(piece["objets"]):
                     bilan["defauts"]["L_" + cle] = ["%d acteurs posés au lieu de %d" % (poses, 1 + len(piece["objets"]))]
                 niveaux.save_current_level()
+                if os.path.exists(fichier) and "L_" + cle not in bilan["defauts"]:
+                    connus[cle] = {"plan": plan, "umap": empreinte(fichier)}
+                    os.makedirs(os.path.dirname(carnet), exist_ok=True)
+                    with open(carnet, "w", encoding="utf-8") as f:
+                        json.dump(connus, f)
                 bilan["niveaux"] += 1
             except Exception as err:
                 bilan["defauts"]["L_" + cle] = ["erreur : %s" % err]
             unreal.SystemLibrary.collect_garbage()
+
+
+def vider():
+    """Retire du niveau ouvert ce que le script y avait posé."""
+    acteurs = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    for a in acteurs.get_all_level_actors():
+        if str(a.get_folder_path()) in ("Meubles", "Coque", "Lumieres", "Rayons", "Ciel"):
+            acteurs.destroy_actor(a)
+
+
+def eclairer_dehors(nuit):
+    """Ciel et soleil derrière les fenêtres, ou lueur de lune."""
+    acteurs = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    soleil = acteurs.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 1000), unreal.Rotator(roll=0, pitch=-35, yaw=-65))
+    c = soleil.get_component_by_class(unreal.DirectionalLightComponent)
+    c.set_mobility(unreal.ComponentMobility.MOVABLE)
+    c.set_intensity(0.1 if nuit else 6.0)
+    c.set_light_color(unreal.LinearColor(0.55, 0.7, 1, 1) if nuit else unreal.LinearColor(1, 0.95, 0.86, 1), True)
+    c.set_atmosphere_sun_light(True)
+    ciel = acteurs.spawn_actor_from_class(unreal.SkyLight, unreal.Vector(0, 0, 1000))
+    c = ciel.get_component_by_class(unreal.SkyLightComponent)
+    c.set_mobility(unreal.ComponentMobility.MOVABLE)
+    c.set_real_time_capture(True)
+    for a in (soleil, ciel, acteurs.spawn_actor_from_class(unreal.SkyAtmosphere, unreal.Vector(0, 0, 0))):
+        a.set_folder_path("Ciel")
 
 
 def monter(piece, donnees):
@@ -675,7 +727,7 @@ def monter(piece, donnees):
             composant = a.get_component_by_class(unreal.MeshComponent)
             for emplacement, cle in coloris["matieres"].items():
                 composant.set_material_by_name(emplacement, instance(cle, donnees))
-    for i, l in enumerate(piece["lumieres"][:LAMPES]):
+    for i, l in enumerate(piece["lumieres"]):
         a = acteurs.spawn_actor_from_class(unreal.PointLight, unreal.Vector(*l["p"]))
         a.set_folder_path("Lumieres")
         c = a.get_component_by_class(unreal.PointLightComponent)
@@ -683,8 +735,9 @@ def monter(piece, donnees):
         c.set_intensity_units(unreal.LightUnits.LUMENS)
         c.set_intensity(l["lumens"])
         c.set_light_color(unreal.LinearColor(*l["couleur"], 1.0), True)
-        c.set_attenuation_radius(600.0)
-        c.set_cast_shadows(i < 4)
+        c.set_attenuation_radius(l["rayon"])
+        c.set_cast_shadows(i < 6)  # les plus fortes seulement
+    eclairer_dehors(piece["ambiance"] == "nuit")
     return n
 
 
@@ -894,6 +947,9 @@ def finir(bilan):
     chemin = os.path.join(dossier, "bilan_%s.json" % bilan["commande"])
     with open(chemin, "w", encoding="utf-8") as f:
         json.dump(bilan, f, ensure_ascii=False, indent=1)
+    if bilan.get("niveaux_modifies_a_la_main"):
+        unreal.log_warning("Astropolis : niveaux déjà là et laissés tels quels (les supprimer pour avoir la nouvelle version) : " +
+                           ", ".join(bilan["niveaux_modifies_a_la_main"]))
     dire = unreal.log_warning if bilan["defauts"] or absents or bilan.get("hauts_non_corriges") else unreal.log
     dire("Astropolis, %s : %d importés, %d déjà là, %d sans défaut, %d avec défaut. Bilan : %s" % (
         bilan["commande"], bilan["importes"], bilan["deja_la"], bilan["sans_defaut"], len(bilan["defauts"]), chemin))

@@ -8,6 +8,8 @@ import math
 import sys
 from pathlib import Path
 
+import numpy as np
+
 AUDITS, PROJET, ICI = Path(sys.argv[1]), Path(sys.argv[2]), Path(__file__).resolve().parent.parent
 R = "/Game/Astropolis"
 habits = json.loads((PROJET / "habits/catalogue.json").read_text())
@@ -320,6 +322,41 @@ for m in interieurs["modeles"]:
              prises={n[0][7:]: ue(n[2]) for n in a["nuls"] if n[0].startswith("SOCKET_")})
     if m.get("auteur"):
         f["auteur"] = m["auteur"]
+
+
+def eclairage(p):
+    """Regroupe les surfaces lumineuses proches et de même couleur : toute la lumière est gardée, avec peu de lampes.
+
+    60 lumens par m² : échelle habituelle d'Unreal (soleil à quelques lux), celle des matières lumineuses du lot.
+    """
+    L = [q for q in p["lumieres"] if q["surface"] > 0]
+    if not L:
+        return []
+    P = np.array([[q["x"], q["y"], q["z"]] for q in L], float)
+    C = np.array([lineaire(q["couleur"]) for q in L])
+    F = np.array([q["surface"] for q in L], float)
+    limite = int(min(48, max(12, p["dimensions"][0] * p["dimensions"][1] / 60000)))
+    groupes, X, W = [[i] for i in range(len(L))], np.hstack([P, C * 300]), F.copy()
+    while len(groupes) > limite:  # méthode de Ward, une différence de couleur compte comme une distance
+        D = ((X[:, None] - X[None]) ** 2).sum(2) * (W[:, None] * W[None] / (W[:, None] + W[None]))
+        np.fill_diagonal(D, np.inf)
+        a, b = sorted(divmod(int(D.argmin()), len(W)))
+        X[a] = (X[a] * W[a] + X[b] * W[b]) / (W[a] + W[b])
+        W[a] += W[b]
+        groupes[a] += groupes.pop(b)
+        X, W = np.delete(X, b, 0), np.delete(W, b)
+    out = []
+    for g, x, w in sorted(zip(groupes, X, W), key=lambda t: -t[2]):
+        i = min(g, key=lambda k: ((P[k] - x[:3]) ** 2).sum())  # sur une vraie source, jamais au milieu d'un meuble
+        v = np.array(L[i]["vers"], float)
+        n = np.linalg.norm(v)
+        q = P[i] + (v / n * 15 if n > .05 else [0, 0, -25])  # devant la surface, sinon la lampe s'ombrage elle-même
+        etendue = float(np.sqrt((((P[g] - x[:3]) ** 2).sum(1) * F[g]).sum() / w))
+        out.append({"p": ue(q), "couleur": [round(float(c), 4) for c in np.clip(x[3:] / 300, 0, 1)], "lumens": round(float(w) * 60, 2),
+                    "rayon": round(min(1500, 500 + 2 * etendue))})
+    return out
+
+
 PIECES, sans_porte, sans_article = {}, set(), {}
 for chemin in sorted((PROJET / "interieurs/plans").glob("*.json")):
     p = json.loads(chemin.read_text())
@@ -336,7 +373,7 @@ for chemin in sorted((PROJET / "interieurs/plans").glob("*.json")):
     rangees = [{"asset": "SM_" + k, "coloris": None, "poses": [pose(*b) for b in v]} for k, v in (p.get("livres") or {}).items()]
     lots = {}
     for q in p.get("articles") or []:
-        lots.setdefault(("SM_" + q["id"], q["c"]), []).append(pose(q["x"], q["y"], q["z"], q["rz"]))
+        lots.setdefault(("SM_" + q["id"], q["c"]), []).append(pose(q["x"], q["y"], q["z"], q["rz"], q.get("ry") or 0))
     for (nom, c), poses in lots.items():
         if nom in ASSETS and c in ASSETS[nom]["coloris"]:
             rangees.append({"asset": nom, "coloris": c, "poses": poses})
@@ -345,9 +382,8 @@ for chemin in sorted((PROJET / "interieurs/plans").glob("*.json")):
     for o in [{"asset": p["coque"], "coloris": None}, *objets, *rangees]:
         if o["asset"] not in ASSETS or (o["coloris"] and o["coloris"] not in ASSETS[o["asset"]]["coloris"]):
             sys.exit(f"{p['id']} : {o['asset']} ou son coloris {o['coloris']} est inconnu")
-    PIECES[p["id"]] = {"nom": p["nom"], "coque": p["coque"], "objets": objets, "rangees": rangees, "lumieres": [
-        {"p": ue([q["x"], q["y"], q["z"]]), "couleur": [round(x, 4) for x in lineaire(q["couleur"])], "lumens": round(min(3000, max(200, q["surface"] * 8000)))}
-        for q in sorted(p["lumieres"], key=lambda q: -q["surface"]) if q["surface"] >= .03]}
+    PIECES[p["id"]] = {"nom": p["nom"], "coque": p["coque"], "ambiance": "jour" if p.get("ambiance", "jour") == "jour" else "nuit",
+                       "objets": objets, "rangees": rangees, "lumieres": eclairage(p)}
 print({k: (len(v["objets"]), sum(len(r["poses"]) for r in v["rangees"])) for k, v in PIECES.items()}, "portes absentes :", sorted(sans_porte), "articles absents :", sans_article)
 
 essai = ["SK_Femme_Corps", "SK_Homme_Corps", "SK_Femme_Sport", "SK_Homme_Sport"]

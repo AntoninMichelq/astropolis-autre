@@ -29,6 +29,15 @@ else:
     r=go('stable',A);assert tuple(r)==M.STABLE and all(not x['defauts'] and not x['fbx_introuvables'] for x in r.values())
     assert r['interieurs']['niveaux']==len(E['pieces']) and r['interieurs']['instances']==sum(len(x['poses']) for p in E['pieces'].values() for x in p['rangees'])
     r=go('verifier',A);assert not r['defauts'] and r['sans_defaut']==len(E['assets'])
+    # pièces : rien à refaire, puis un plan changé, puis un niveau modifié à la main
+    n=len(E['pieces']);r=go('interieurs',A);assert r['niveaux_deja_la']==n and not r['niveaux']
+    k=M.pieces.__globals__;v=k['VERSION_PIECES'];k['VERSION_PIECES']=v+1
+    open(F.CONTENU+'Astropolis/Interieurs/L_laverie.umap','a').write('x')
+    avant={c:len(x) for c,x in F.NIV.items() if isinstance(x,list)}
+    r=go('interieurs',A);assert r['niveaux_modifies_a_la_main']==['L_laverie'] and r['niveaux']==r['niveaux_refaits']==n-1 and not r['defauts'],r
+    assert avant=={c:len(x) for c,x in F.NIV.items() if isinstance(x,list)}
+    # une couleur dont la fiche a changé est remise à jour
+    c=next(iter(M._instances));mi=M._instances.pop(c);t=M.lib.get_metadata_tag(mi,M.TRACE);M.lib.set_metadata_tag(mi,M.TRACE,'ancienne');assert M.instance(c,E) is mi and M.lib.get_metadata_tag(mi,M.TRACE)==t
     r=go('habits',A);assert r['importes']==0
     f=E['assets'][sm];M.lib.set_metadata_tag(M.charger(f),M.TRACE,'ancien');r=go(f['genre'],A);assert r['importes']==r['fbx_changes']==1 and not r['defauts']
 print('TOUT EST BON')

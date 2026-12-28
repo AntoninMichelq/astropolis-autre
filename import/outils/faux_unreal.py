@@ -66,7 +66,7 @@ def impl(c):
         a=meth(c._n,m);assert a is not None,f'{c._n}.{m} absent du stub'
         mien=list(inspect.signature(g).parameters);assert mien==a[:len(mien)],(c._n,m,mien,a)
     IMPL[c._n]=c;return c
-D={};LOG=[];AUD={};PANNES={};POSES=[];ANIM={};INST=[]
+D={};LOG=[];AUD={};PANNES={};POSES=[];ACT=[];NIV={};CONTENU='/tmp/contenu_%d/'%os.getpid();ANIM={};INST=[]
 def panne(k,n):return n in PANNES.get(k,())
 @impl
 class Vector(Obj):
@@ -194,8 +194,10 @@ class SkeletalMeshEditorSubsystem(Obj):
     def regenerate_lod(cls,skeletal_mesh,new_lod_count=0):return True
 @impl
 class EditorActorSubsystem(Obj):
-    def spawn_actor_from_object(self,object_to_use,location,rotation=None):assert object_to_use;a=Actor();a.m=object_to_use;POSES.append((object_to_use,location,rotation));return a
-    def spawn_actor_from_class(self,actor_class,location):a=Actor();a.m=None;return a
+    def spawn_actor_from_object(self,object_to_use,location,rotation=None):assert object_to_use;a=Actor();ACT.append(a);a.m=object_to_use;POSES.append((object_to_use,location,rotation));return a
+    def spawn_actor_from_class(self,actor_class,location,rotation=None):assert location;a=Actor();ACT.append(a);a.m=None;return a
+    def get_all_level_actors(self):return list(ACT)
+    def destroy_actor(self,actor_to_destroy):ACT.remove(actor_to_destroy);return True
 @impl
 class Rotator(Obj):
     def __init__(s,roll=0,pitch=0,yaw=0):s.yaw=yaw;s.pitch=pitch
@@ -208,13 +210,25 @@ class PointLightComponent(Obj):
     def set_attenuation_radius(self,new_radius):pass
     def set_cast_shadows(self,new_value):pass
 @impl
+class DirectionalLightComponent(Obj):
+    def set_mobility(self,new_mobility):pass
+    def set_intensity(self,new_intensity):assert new_intensity>0
+    def set_light_color(self,new_light_color,srgb=True):assert isinstance(new_light_color,LinearColor)
+    def set_atmosphere_sun_light(self,new_value):pass
+@impl
+class SkyLightComponent(Obj):
+    def set_mobility(self,new_mobility):pass
+    def set_real_time_capture(self,real_time_capture):pass
+@impl
 class MeshComponent(Obj):
     def set_material_by_name(self,material_slot_name,material):
         assert material and material_slot_name in [x._p['material_slot_name'] for x in self.m._p.get('static_materials') or self.m._p['materials']],material_slot_name
 @impl
 class LevelEditorSubsystem(Obj):
-    def new_level(self,asset_path):D[asset_path]=Obj();return True
-    def save_current_level(self):return True
+    def new_level(self,asset_path):D[asset_path]=Obj();NIV['ici']=asset_path;ACT.clear();return True
+    def load_level(self,asset_path):assert asset_path in D;NIV['ici']=asset_path;ACT[:]=NIV.get(asset_path,[]);return True
+    def save_current_level(self):
+        k=NIV['ici'];NIV[k]=list(ACT);f=CONTENU+k[5:]+'.umap';os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w').write(str(len(ACT))+str(NIV.setdefault('n',0)));return True
 @impl
 class EditorLoadingAndSavingUtils(Obj):
     @classmethod
@@ -242,7 +256,8 @@ class SubobjectDataBlueprintFunctionLibrary(Obj):
 class Actor(Obj):
     def set_actor_label(self,new_actor_label):assert new_actor_label
     def get_component_by_class(self,component_class=None):c=component_class();c.m=self.m;return c
-    def set_folder_path(self,new_folder_path):pass
+    def set_folder_path(self,new_folder_path):self.fo=new_folder_path
+    def get_folder_path(self):return self.fo
 @impl
 class ScopedSlowTask(Obj):
     def __init__(self,work,desc=''):pass
@@ -264,7 +279,9 @@ class SystemLibrary(Obj):
 @impl
 class Paths(Obj):
     @classmethod
-    def project_saved_dir(cls):return '/tmp/saved/'
+    def project_saved_dir(cls):return '/tmp/saved_%d/'%os.getpid()
+    @classmethod
+    def project_content_dir(cls):return CONTENU
     @classmethod
     def convert_relative_path_to_full(cls,path):return path
 def fonction(n):assert 'def '+n in API,n
