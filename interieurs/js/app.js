@@ -114,7 +114,7 @@ function reposer() { if (!tenu) return; scene.remove(tenu.maillage); monde?.repo
 function tenir(dt) {
   if (!tenu) return false;
   const { objet: o, maillage: m } = tenu, large = innerWidth >= 700, livre = o.sorte === 'livre'; tenu.t = Math.min(1, tenu.t + dt / (sobre ? .01 : .38)); tenu.a = (tenu.a ?? 0) + ((tenu.dos ? 1 : 0) - (tenu.a ?? 0)) * (sobre ? 1 : Math.min(1, dt * 9));
-  const k = 1 - (1 - tenu.t) ** 3, d = Math.max(.34, o.demi.length() * 2.6); vise.set(large ? -.04 : 0, -o.demi.y + (large ? 0 : .05), -d).applyQuaternion(cam.quaternion).add(cam.position);
+  const k = 1 - (1 - tenu.t) ** 3, d = Math.max(.34, o.demi.length() * 2.6); vise.set(large ? -.04 : 0, -o.demi.y + (large ? 0 : .05 + d * .14), -d).applyQuaternion(cam.quaternion).add(cam.position);
   angle.set(.06, (livre ? -Math.PI / 2 + .34 : -.3) + tenu.a * (livre ? 1.35 : Math.PI), 0, 'YXZ'); tour.setFromEuler(angle).premultiply(cam.quaternion); m.position.lerpVectors(tenu.p0, vise, k); m.quaternion.slerpQuaternions(tenu.q0, tour, k);
   return tenu.t < 1 || Math.abs((tenu.dos ? 1 : 0) - tenu.a) > .004;
 }

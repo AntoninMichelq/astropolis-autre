@@ -50,10 +50,10 @@ footer { position: fixed; inset: auto 0 0; pointer-events: none }
 /* ---- l'invite d'interaction, reprise de portes/portes.css */
 :root { --invite: #15171ff0; --invite-encre: #ffffff; --invite-sub: #c3c8d6; --invite-acc: #35d0dc; --invite-refus: #ffb066 }
 #repere { position: fixed; left: 0; top: 0; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #15171f99; pointer-events: none }
-#invite { position: fixed; left: 0; top: 0; pointer-events: none }
+#invite { position: fixed; left: 0; top: 0; pointer-events: none; width: max-content; max-width: min(320px, calc(100vw - 20px)) }
 #choix { display: grid; gap: 4px; padding: 6px; border-radius: 14px; background: var(--invite); color: var(--invite-encre); pointer-events: auto; animation: vient .16s ease-out }
 @keyframes vient { from { opacity: 0; transform: translateX(-8px) } }
-.option { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 2px 16px 2px 4px; border-radius: 10px; text-align: left; white-space: nowrap; touch-action: none; -webkit-touch-callout: none }
+.option { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 2px 16px 2px 4px; border-radius: 10px; text-align: left; text-wrap: pretty; touch-action: none; -webkit-touch-callout: none }
 .option:hover { background: #ffffff14 }
 .option:focus-visible { outline-color: var(--invite-acc) }
 .touche { position: relative; width: 44px; height: 44px; flex: none; display: grid; place-items: center; font: 700 21px/1 "Barlow Semi Condensed", Barlow, sans-serif }
