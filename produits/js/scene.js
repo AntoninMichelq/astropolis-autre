@@ -1,17 +1,10 @@
-/* Rayon d'épicerie : trois meubles, un article par emplacement, chacun peut être pris. THREE vient de lib/three.min.js. Unité : le mètre. */
+/* Rayon d'épicerie : un meuble par rayon du magasin choisi, un article par emplacement, chacun peut être pris. THREE vient de lib/three.min.js. Unité : le mètre. */
+import { LARGEUR, HAUT, BAS, ETAGES, ranger } from './rangement.js';
 const THREE = window.THREE;
 const lecteur = new THREE.GLTFLoader(); lecteur.setMeshoptDecoder(window.MeshoptDecoder);
 const images = new THREE.TextureLoader();
-const LARGEUR = 1, PROF = 0.4, PAS = 1.06, BAS = 0.14;
+const PROF = 0.4, PAS = 1.06;
 const alea = (g) => () => { g = (g * 16807) % 2147483647; return g / 2147483647; };
-
-const HAUT = 1.36; // les trois meubles ont la même hauteur
-/** Rayons, de bas en haut : [hauteur libre, article, nombre de face, rangs empilés] */
-export const MEUBLES = [
-  { titre: 'BOISSONS', sous: 'bien fraîches', fond: '#1fb6d6', encre: '#ffffff', froid: true, tablettes: [[0.32, 'brique_jus', 12, 1], [0.27, 'bouteille_the', 12, 1], [0.24, 'canette_energie', 12, 1], [0.2, 'canette_soda', 12, 1]] },
-  { titre: 'ÉPICERIE', sous: 'petite faim, grande faim', fond: '#ffc629', encre: '#23262f', tablettes: [[0.36, 'boite_cereales', 4, 1], [0.27, 'pot_ramen', 9, 2], [0.27, 'conserve', 12, 2], [0.17, 'pot_confiture', 12, 1]] },
-  { titre: 'SNACKS', sous: 'à manger tout de suite', fond: '#ff3b6b', encre: '#ffffff', tablettes: [[0.33, 'sachet_chips', 5, 1], [0.27, 'sachet_bonbons', 6, 1], [0.24, 'tablette_chocolat', 9, 1], [0.17, 'onigiri', 9, 1]] },
-];
 
 function toile(l, h, dessiner) {
   const c = Object.assign(document.createElement('canvas'), { width: l, height: h }); dessiner(c.getContext('2d'), l, h);
@@ -28,7 +21,7 @@ export class Rayon {
     this.cam = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
     this.env = this.milieu(r); this.scene.environment = this.env;
     const s = new THREE.DirectionalLight('#fff4e4', 1.05); s.position.set(-1.6, 3.4, 3.6); s.target.position.set(0, 0.8, -0.2); s.castShadow = true; s.shadow.mapSize.set(this.leger ? 2048 : 4096, this.leger ? 2048 : 4096); s.shadow.normalBias = 0.004; s.shadow.bias = -0.0004; s.shadow.radius = 3;
-    Object.assign(s.shadow.camera, { left: -2.2, right: 2.2, top: 1.6, bottom: -1.6, near: 1, far: 9 }); this.scene.add(s, s.target);
+    Object.assign(s.shadow.camera, { left: -3.4, right: 3.4, top: 1.6, bottom: -1.6, near: 1, far: 9 }); this.scene.add(s, s.target); this.soleil = s; this.magasin = new THREE.Group(); this.scene.add(this.magasin); this.meubles = [];
     // l'article en main a sa propre vue, au-dessus du rayon assombri
     const m = this.renduMain = new THREE.WebGLRenderer({ canvas: main, antialias: true, alpha: true }); m.outputEncoding = THREE.sRGBEncoding; this.toileMain = main;
     this.scenePrise = new THREE.Scene(); this.scenePrise.environment = this.milieu(m); this.camPrise = new THREE.PerspectiveCamera(26, 1, 0.05, 10);
@@ -46,17 +39,24 @@ export class Rayon {
     const p = new THREE.PMREMGenerator(rendu), t = p.fromScene(s, 0.02).texture; p.dispose(); return t;
   }
 
-  async charger(cat, suivi) {
-    this.cat = cat; const ids = MEUBLES.flatMap((m) => m.tablettes.map((t) => t[1])), taille = this.leger ? 512 : 1024; let n = 0; const total = ids.length;
+  /** Vide le magasin précédent, puis charge et range celui-ci. */
+  async charger(cat, groupe, suivi) {
+    const tour = this.tour = (this.tour || 0) + 1; this.vider(); this.cat = cat; this.meubles = ranger(groupe.modeles, cat.rayons); const ids = [...new Set(this.meubles.flatMap((m) => m.tablettes.map((t) => t.id)))]; let n = 0; const total = ids.length;
     const tex = (url, srgb) => new Promise((ok, ko) => images.load(url, (t) => { t.flipY = false; t.anisotropy = 8; if (srgb) t.encoding = THREE.sRGBEncoding; ok(t); }, undefined, () => ko(new Error(url)))); this.tex = tex;
-    this.modeles = new Map(); this.decor();
+    const modeles = this.modeles = new Map(); this.x = 0; this.zoom = 1; this.decor(); this.x = -99; this.cadrer(); this.demander();
     await Promise.all(ids.map(async (id) => {
       const fiche = cat.modeles.find((q) => q.id === `produit_${id}`), charge = async (dossier) => { const g = await new Promise((ok, ko) => lecteur.load(`modeles/${dossier}${fiche.id}.glb`, (q) => ok(q.scene), undefined, () => ko(new Error(fiche.id)))), l = []; g.updateWorldMatrix(true, true); g.traverse((o) => { if (o.isMesh) { const q = o.geometry.clone(); q.applyMatrix4(o.matrixWorld); l.push([o.material.name.startsWith('verre'), q]); } }); return l; };
       const [parts, fins] = await Promise.all([charge('leger/'), charge('')]); // léger en rayon, complet en main
-      const [orm, nor, ...C] = await Promise.all([tex(`textures/T_produit_${id}_ORM.webp`), fiche.matieres.emballage.normale ? tex(`textures/T_produit_${id}_N.webp`) : null, ...fiche.variantes.map((v) => tex(`textures/${taille}/T_produit_${id}_${v.id}_C.webp`, true))]);
-      this.modeles.set(id, { id, fiche, parts, fins, orm, nor, C, grandes: [] }); suivi(++n / total);
+      const [orm, nor, ...C] = await Promise.all([tex(`textures/T_produit_${id}_ORM.webp`), fiche.matieres.emballage.normale ? tex(`textures/T_produit_${id}_N.webp`) : null, ...fiche.variantes.map((v) => tex(`textures/512/T_produit_${id}_${v.id}_C.webp`, true))]);
+      modeles.set(id, { id, fiche, parts, fins, orm, nor, C, grandes: [] }); if (tour === this.tour) suivi(++n / total);
     }));
-    this.remplir(); this.rendu.shadowMap.needsUpdate = true; this.demander();
+    if (tour !== this.tour) return false; // un autre magasin a été choisi entre-temps
+    this.remplir(); this.rendu.shadowMap.needsUpdate = true; this.demander(); return true;
+  }
+  vider() {
+    this.articles = []; this.enMain = null; this.porte.clear();
+    this.magasin.traverse((o) => { if (!o.isMesh) return; for (const m of [o.material].flat()) { m.map?.dispose(); m.dispose(); } o.geometry.dispose(); }); this.magasin.clear();
+    for (const m of this.modeles?.values() || []) for (const t of [m.orm, m.nor, ...m.C, ...m.grandes]) t?.dispose();
   }
 
   matiere(m, v, { rayon = true, carte = m.C[v] } = {}) {
@@ -64,61 +64,62 @@ export class Rayon {
     if (m.nor) { q.normalMap = m.nor; q.normalScale.set(1, 1); }
     if (rayon) this.ombrer(q); return q;
   }
-  verre(rayon) { const q = new THREE.MeshStandardMaterial({ color: '#eef6ff', roughness: 0.05, metalness: 0, transparent: true, opacity: 0.22, depthWrite: false, envMapIntensity: 1.5 }); if (rayon) this.ombrer(q); return q; }
+  verre(rayon, m) { const g = m.fiche.matieres.verre || {}, q = new THREE.MeshStandardMaterial({ color: g.teinte || '#eef6ff', roughness: g.rugosite ?? 0.05, metalness: 0, transparent: true, opacity: g.opacite ?? 0.22, depthWrite: false, envMapIntensity: 1.5 }); if (rayon) this.ombrer(q); return q; }
   /** Pénombre au fond et sous chaque tablette, lueur des réglettes à l'avant. */
   ombrer(q) {
+    const N = this.meubles.length;
     q.onBeforeCompile = (s) => {
       s.uniforms.etages = { value: this.etages }; // y du dessus de tablette et hauteur libre, par meuble (x) et par étage
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vMonde;').replace('#include <project_vertex>', '#include <project_vertex>\nvec4 mo = vec4(transformed, 1.);\n#ifdef USE_INSTANCING\nmo = instanceMatrix * mo;\n#endif\nvMonde = (modelMatrix * mo).xyz;');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vMonde; uniform vec2 etages[12];').replace('#include <output_fragment>', `
-        int mi = int(clamp(floor((vMonde.x + ${(PAS * 1.5).toFixed(3)}) / ${PAS.toFixed(3)}), 0., 2.)); float haut = 1.;
-        for (int e = 0; e < 4; e++) { vec2 t = etages[mi * 4 + e]; if (vMonde.y > t.x - .004 && vMonde.y < t.x + t.y) haut = clamp((vMonde.y - t.x) / t.y, 0., 1.); }
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vMonde; uniform vec2 etages[${N * ETAGES}];`).replace('#include <output_fragment>', `
+        int mi = int(clamp(floor((vMonde.x + ${(PAS * N / 2).toFixed(3)}) / ${PAS.toFixed(3)}), 0., ${N - 1}.)); float haut = 1.;
+        for (int e = 0; e < ${ETAGES}; e++) { vec2 t = etages[mi * ${ETAGES} + e]; if (vMonde.y > t.x - .004 && vMonde.y < t.x + t.y) haut = clamp((vMonde.y - t.x) / t.y, 0., 1.); }
         float prof = smoothstep(-.36, .0, vMonde.z);
         outgoingLight *= mix(.34, 1., prof) * mix(1., .74, smoothstep(.55, 1., haut) * (1. - prof * .6)) * mix(.8, 1., smoothstep(0., .12, haut));
         outgoingLight += diffuseColor.rgb * smoothstep(-.12, .0, vMonde.z) * smoothstep(.3, 1., haut) * .3;
         #include <output_fragment>`);
     };
-    q.customProgramCacheKey = () => 'rayon';
+    q.customProgramCacheKey = () => 'rayon' + N;
   }
 
   decor() {
-    const s = this.scene, boite = (l, h, p, x, y, z, mat, ombre = true) => { const m = new THREE.Mesh(new THREE.BoxGeometry(l, h, p), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = ombre; s.add(m); return m; };
+    const s = this.magasin, N = this.meubles.length, large = N * PAS + 9, boite = (l, h, p, x, y, z, mat, ombre = true) => { const m = new THREE.Mesh(new THREE.BoxGeometry(l, h, p), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = ombre; s.add(m); return m; };
     const M = (c, r = 0.5, m = 0) => new THREE.MeshStandardMaterial({ color: new THREE.Color(c), roughness: r, metalness: m, envMapIntensity: 0.5 });
-    this.etages = Array.from({ length: 12 }, () => new THREE.Vector2()); this.places = [];
+    this.etages = Array.from({ length: N * ETAGES }, () => new THREE.Vector2()); this.places = [];
     // sol et mur
     const sol = toile(1024, 1024, (c) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const v = (i + j) % 2 ? 226 : 214; c.fillStyle = `rgb(${v},${v + 3},${v + 9})`; c.fillRect(i * 256, j * 256, 256, 256); c.strokeStyle = '#a7aebd'; c.lineWidth = 3; c.strokeRect(i * 256, j * 256, 256, 256); } for (let k = 0; k < 5000; k++) { c.fillStyle = `rgba(90,100,125,${Math.random() * 0.16})`; c.fillRect(Math.random() * 1024, Math.random() * 1024, 2, 2); } });
-    sol.wrapS = sol.wrapT = THREE.RepeatWrapping; sol.repeat.set(5, 2.5); const ps = new THREE.Mesh(new THREE.PlaneGeometry(8, 4), new THREE.MeshStandardMaterial({ map: sol, color: '#98a1b6', roughness: 0.28, envMapIntensity: 0.6 })); ps.rotation.x = -Math.PI / 2; ps.position.z = 1.4; ps.receiveShadow = true; s.add(ps);
+    sol.wrapS = sol.wrapT = THREE.RepeatWrapping; sol.repeat.set(large / 1.6, 2.5); const ps = new THREE.Mesh(new THREE.PlaneGeometry(large, 4), new THREE.MeshStandardMaterial({ map: sol, color: '#98a1b6', roughness: 0.28, envMapIntensity: 0.6 })); ps.rotation.x = -Math.PI / 2; ps.position.z = 1.4; ps.receiveShadow = true; s.add(ps);
     const mur = toile(1024, 512, (c, l, h) => { c.fillStyle = '#2b3350'; c.fillRect(0, 0, l, h); c.save(); c.translate(l * 0.5, 0); c.transform(1, 0, -0.45, 1, 0, 0); for (const [x, w, k] of [[-560, 190, '#343e62'], [-300, 60, '#ffc629'], [-220, 24, '#ffc629'], [120, 260, '#343e62'], [520, 46, '#1fb6d6'], [590, 18, '#1fb6d6']]) { c.fillStyle = k; c.fillRect(x, 0, w, h); } c.restore(); c.fillStyle = '#ffffff14'; for (let i = 0; i < 90; i++) for (let j = 0; j < 22; j++) { const r = (1 - j / 22) * 5; c.beginPath(); c.arc(i * 12 + (j % 2) * 6, j * 10, r, 0, 7); c.fill(); } });
-    const pm = new THREE.Mesh(new THREE.PlaneGeometry(9, 3.4), new THREE.MeshStandardMaterial({ map: mur, roughness: 0.8, envMapIntensity: 0.4 })); pm.position.set(0, 1.6, -0.55); pm.receiveShadow = true; s.add(pm);
+    mur.wrapS = THREE.RepeatWrapping; mur.repeat.set(large / 9, 1);
+    const pm = new THREE.Mesh(new THREE.PlaneGeometry(large, 3.4), new THREE.MeshStandardMaterial({ map: mur, roughness: 0.8, envMapIntensity: 0.4 })); pm.position.set(0, 1.6, -0.55); pm.receiveShadow = true; s.add(pm);
     const blanc = M('#eef0f4', 0.42), gris = M('#3a4052', 0.45, 0.2), lueur = new THREE.MeshBasicMaterial({ color: '#fffaf0' }), froide = new THREE.MeshBasicMaterial({ color: '#dff6ff' });
-    MEUBLES.forEach((m, k) => {
-      const cx = (k - 1) * PAS, acc = M(m.fond, 0.4), haut = HAUT, cote = (m.froid ? gris : blanc).clone(); this.ombrer(cote);
+    this.meubles.forEach((m, k) => {
+      const cx = (k - (N - 1) / 2) * PAS, acc = M(m.fond, 0.4), haut = HAUT, cote = (m.froid ? gris : blanc).clone(); this.ombrer(cote);
       const fond = new THREE.Mesh(new THREE.PlaneGeometry(LARGEUR, haut), new THREE.MeshStandardMaterial({ color: m.froid ? '#c9e6f0' : '#cfd4df', roughness: 0.6 })); fond.position.set(cx, haut / 2, -PROF - 0.015); this.ombrer(fond.material); fond.receiveShadow = true; s.add(fond);
       for (const c of [-1, 1]) boite(0.03, haut + 0.02, PROF + 0.06, cx + c * (LARGEUR / 2 + 0.014), haut / 2, -PROF / 2, cote);
       boite(LARGEUR + 0.056, BAS - 0.03, PROF, cx, (BAS - 0.03) / 2, -PROF / 2 - 0.02, gris);
-      let y = BAS; m.tablettes.forEach(([base, id, n, rangs], e) => {
-        const libre = e < 3 ? base : HAUT - y - 0.03;
-        this.etages[k * 4 + e].set(y, libre); const t = boite(LARGEUR, 0.03, PROF + 0.02, cx, y - 0.015, -PROF / 2, blanc.clone()); t.material.color.set(m.froid ? '#f4f8fb' : '#f3f1ec'); this.ombrer(t.material);
-        const fiche = this.cat.modeles.find((q) => q.id === `produit_${id}`), nv = fiche.variantes.length, par = Math.floor(n / nv), reste = n % nv, groupes = fiche.variantes.map((v, i) => [v, par + (i < reste ? 1 : 0)]);
+      let y = BAS; m.tablettes.forEach(({ libre, id, n, rangs, v: choix }, e) => {
+        this.etages[k * ETAGES + e].set(y, libre); const t = boite(LARGEUR, 0.03, PROF + 0.02, cx, y - 0.015, -PROF / 2, blanc.clone()); t.material.color.set(m.froid ? '#f4f8fb' : '#f3f1ec'); this.ombrer(t.material);
+        const fiche = this.cat.modeles.find((q) => q.id === `produit_${id}`), V = choix.map((i) => fiche.variantes[i]), nv = V.length, par = Math.floor(n / nv), reste = n % nv, groupes = V.map((v, i) => [v, par + (i < reste ? 1 : 0)]);
         // rail de prix
-        const rail = toile(2048, 88, (c, L, H) => { c.fillStyle = m.fond; c.fillRect(0, 0, L, H); c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(0, H - 7, L, 7); let a = 0; for (const [v, f] of groupes) { const w = f / n * L, x = a + w / 2 - 165; a += w; c.fillStyle = '#fff'; c.beginPath(); c.roundRect ? c.roundRect(x, 7, 330, 70, 7) : c.rect(x, 7, 330, 70); c.fill(); c.fillStyle = '#ff3b6b'; c.fillRect(x, 7, 9, 70); c.fillStyle = '#15171f'; c.textBaseline = 'middle'; c.font = '700 50px "Barlow Semi Condensed"'; const p = euros(v.prix); c.fillText(p, x + 330 - 14 - c.measureText(p).width, 44); c.font = '700 29px "Barlow Semi Condensed"'; c.fillText(fiche.nomMarque, x + 20, 27, 165); c.fillStyle = '#4b5060'; c.font = '600 27px "Barlow Semi Condensed"'; c.fillText(v.nom, x + 20, 57, 165); } });
+        const rail = toile(2048, 88, (c, L, H) => { c.fillStyle = m.fond; c.fillRect(0, 0, L, H); c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(0, H - 7, L, 7); let a = 0; for (const [v, f] of groupes) { const w = f / n * L, x = a + w / 2 - 165; a += w; c.fillStyle = '#fff'; c.beginPath(); c.roundRect ? c.roundRect(x, 7, 330, 70, 7) : c.rect(x, 7, 330, 70); c.fill(); c.fillStyle = '#ff3b6b'; c.fillRect(x, 7, 9, 70); c.fillStyle = '#15171f'; c.textBaseline = 'middle'; c.font = '700 50px "Barlow Semi Condensed"'; const p = euros(v.prix); c.fillText(p, x + 330 - 14 - c.measureText(p).width, 44); c.font = '700 29px "Barlow Semi Condensed"'; c.fillText(v.nomMarque || fiche.nomMarque, x + 20, 27, 165); c.fillStyle = '#4b5060'; c.font = '600 27px "Barlow Semi Condensed"'; c.fillText(v.nom, x + 20, 57, 165); } });
         const r = new THREE.Mesh(new THREE.BoxGeometry(LARGEUR, 0.043, 0.008), [M(m.fond), M(m.fond), M(m.fond), M(m.fond), new THREE.MeshStandardMaterial({ map: rail, roughness: 0.4, envMapIntensity: 0.6 }), M(m.fond)]); r.position.set(cx, y - 0.0205, 0.014); r.rotation.x = -0.12; s.add(r);
         const plafond = y + libre; boite(LARGEUR - 0.04, 0.007, 0.012, cx, plafond - 0.005, -0.012, m.froid ? froide : lueur, false);
         const [L, P, H] = fiche.dimensions.map((d) => d / 100); let i = 0; const d = alea(k * 97 + e * 13 + 5), pas = LARGEUR / n;
-        for (const [v, f] of groupes) for (let q = 0; q < f; q++, i++) for (let z = 0, Z = Math.min(this.leger ? 2 : 3, Math.max(1, Math.floor((PROF - 0.01) / (P + 0.008)))); z < Z; z++) for (let h = 0; h < rangs; h++) this.places.push({ id, v: fiche.variantes.indexOf(v), x: cx - LARGEUR / 2 + pas * (i + 0.5) + (d() - 0.5) * Math.min(0.005, Math.max(0, pas - L)), y: y + h * H * 0.985, z: -0.018 - P / 2 - z * (P + 0.008) - d() * 0.005, r: (d() - 0.5) * (L > 0.12 || P / L < 0.5 ? 0.06 : 0.24), rang: z, dim: [L, P, H] });
+        for (const [v, f] of groupes) for (let q = 0; q < f; q++, i++) for (let z = 0, Z = Math.min(this.leger || N > 5 ? 2 : 3, Math.max(1, Math.floor((PROF - 0.01) / (P + 0.008)))); z < Z; z++) for (let h = 0; h < rangs; h++) this.places.push({ id, k, v: fiche.variantes.indexOf(v), x: cx - LARGEUR / 2 + pas * (i + 0.5) + (d() - 0.5) * Math.min(0.005, Math.max(0, pas - L)), y: y + h * H * 0.985, z: -0.018 - P / 2 - z * (P + 0.008) - d() * 0.005, r: (d() - 0.5) * (L > 0.12 || P / L < 0.5 ? 0.06 : 0.24), rang: z, dim: [L, P, H] });
         y = plafond + 0.03;
       });
       boite(LARGEUR + 0.056, 0.03, PROF + 0.06, cx, y - 0.015, -PROF / 2, m.froid ? gris : blanc);
-      const en = toile(1024, 210, (c, L, H) => { c.fillStyle = m.fond; c.fillRect(0, 0, L, H); c.save(); c.transform(1, 0, -0.45, 1, 0, 0); c.fillStyle = 'rgba(0,0,0,.14)'; c.fillRect(L * 0.72, 0, 90, H); c.fillRect(L * 0.72 + 120, 0, 34, H); c.fillRect(L * 0.72 + 180, 0, 400, H); c.restore(); c.fillStyle = m.encre; c.textBaseline = 'alphabetic'; c.font = '700 134px "Barlow Semi Condensed"'; c.fillText(m.titre, 44, 136); c.font = '500 40px Barlow'; c.fillText(m.sous, 48, 184); });
+      const en = toile(1024, 210, (c, L, H) => { c.fillStyle = m.fond; c.fillRect(0, 0, L, H); c.save(); c.transform(1, 0, -0.45, 1, 0, 0); c.fillStyle = 'rgba(0,0,0,.14)'; c.fillRect(L * 0.72, 0, 90, H); c.fillRect(L * 0.72 + 120, 0, 34, H); c.fillRect(L * 0.72 + 180, 0, 400, H); c.restore(); c.fillStyle = m.encre; c.textBaseline = 'alphabetic'; const t = m.titre.toUpperCase(); let q = 150; do c.font = `700 ${q -= 4}px "Barlow Semi Condensed"`; while (c.measureText(t).width > L - 90); c.fillText(t, 44, H / 2 + q * 0.36); });
       const b = new THREE.Mesh(new THREE.BoxGeometry(LARGEUR + 0.056, 0.215, 0.03), [acc, acc, acc, acc, new THREE.MeshStandardMaterial({ map: en, roughness: 0.4, envMapIntensity: 0.5 }), acc]); b.position.set(cx, y + 0.1, -0.03); b.castShadow = true; s.add(b);
     });
   }
 
   remplir() {
     const O = new THREE.Object3D(), tas = new Map();
-    for (const p of this.places) { const k = `${p.id}/${p.v}`; (tas.get(k) || tas.set(k, []).get(k)).push(p); }
+    for (const p of this.places) { const k = `${p.k}/${p.id}/${p.v}`; (tas.get(k) || tas.set(k, []).get(k)).push(p); }
     for (const L of tas.values()) {
-      const m = this.modeles.get(L[0].id), v = L[0].v, meshes = m.parts.map(([verre, g]) => { const q = new THREE.InstancedMesh(g, verre ? this.verre(true) : this.matiere(m, v), L.length); q.castShadow = !verre; q.receiveShadow = true; q.frustumCulled = false; this.scene.add(q); return q; });
+      const m = this.modeles.get(L[0].id), v = L[0].v, meshes = m.parts.map(([verre, g]) => { const q = new THREE.InstancedMesh(g, verre ? this.verre(true, m) : this.matiere(m, v), L.length); q.castShadow = !verre; q.receiveShadow = true; q.frustumCulled = false; q.userData.k = L[0].k; this.magasin.add(q); return q; });
       L.forEach((p, i) => {
         O.position.set(p.x, p.y, p.z); O.rotation.set(0, p.r, 0); O.scale.setScalar(1); O.updateMatrix(); const [a, b, h] = p.dim;
         for (const q of meshes) q.setMatrixAt(i, O.matrix);
@@ -126,7 +127,8 @@ export class Rayon {
       });
     }
   }
-  montrer(a, oui) { a.pris = !oui; const nul = new THREE.Matrix4().makeScale(0, 0, 0); for (const q of a.meshes) { q.setMatrixAt(a.i, oui ? a.matrice : nul); q.instanceMatrix.needsUpdate = true; } this.rendu.shadowMap.needsUpdate = true; this.demander(); }
+  montrer(a, oui) { a.pris = !oui; if (!this.articles.includes(a)) return; // article d'un autre magasin
+    const nul = new THREE.Matrix4().makeScale(0, 0, 0); for (const q of a.meshes) { q.setMatrixAt(a.i, oui ? a.matrice : nul); q.instanceMatrix.needsUpdate = true; } this.rendu.shadowMap.needsUpdate = true; this.demander(); }
 
   /** Article sous un point de l'écran (0 à 1). */
   sous(x, y) { const r = new THREE.Raycaster(); r.setFromCamera({ x: x * 2 - 1, y: 1 - y * 2 }, this.cam); let bon = null, d = 1e9; const p = new THREE.Vector3(); for (const a of this.articles) if (!a.pris && r.ray.intersectBox(a.boite, p)) { const q = p.distanceTo(r.ray.origin); if (q < d) { d = q; bon = a; } } return bon; }
@@ -138,7 +140,7 @@ export class Rayon {
   async prendre(a) {
     this.montrer(a, false); this.enMain = a; const m = a.modele, g = new THREE.Group(), [, , h] = a.dim;
     const mat = this.matiere(m, a.v, { rayon: false, carte: m.grandes[a.v] || m.C[a.v] }); mat.envMapIntensity = 0.68;
-    for (const [verre, geo] of m.fins) { const q = new THREE.Mesh(geo, verre ? this.verre(false) : mat); q.position.y = -h / 2; q.renderOrder = verre ? 1 : 0; g.add(q); }
+    for (const [verre, geo] of m.fins) { const q = new THREE.Mesh(geo, verre ? this.verre(false, m) : mat); q.position.y = -h / 2; q.renderOrder = verre ? 1 : 0; g.add(q); }
     this.porte.clear(); this.porte.add(g); this.rot = [-0.35, 0.1]; this.depuis = performance.now(); this.elan = 0.0; this.demander();
     if (!m.grandes[a.v]) { const t = await this.tex(`textures/2048/T_produit_${a.id}_${a.variante.id}_C.webp`, true).catch(() => null); if (t) { m.grandes[a.v] = t; if (this.enMain === a) { mat.map = t; this.demander(); } } }
   }
@@ -151,8 +153,9 @@ export class Rayon {
     for (const [r, c] of [[this.rendu, this.cam], [this.renduMain, this.camPrise]]) { r.setPixelRatio(d); r.setSize(l, h, false); c.aspect = l / h; c.updateProjectionMatrix(); } this.cadrer(); this.demander();
   }
   cadrer() {
-    const H = 1.72, total = PAS * 3 + 0.1, a = this.cam.aspect, t = Math.tan(this.cam.fov * Math.PI / 360), dh = H / 2 / t, dl = total / 2 / t / a, d1 = 1.16 / 2 / t / a; this.dist = (a > 1.25 ? Math.max(dh, dl) : Math.max(dh, d1)) / this.zoom;
+    const H = this.cam.aspect > 1.25 ? 1.96 : 1.72, N = this.meubles.length || 3, total = PAS * N + 0.1, vus = PAS * Math.min(3, N) + 0.1, a = this.cam.aspect, t = Math.tan(this.cam.fov * Math.PI / 360), dh = H / 2 / t, dl = vus / 2 / t / a, d1 = 1.16 / 2 / t / a; this.dist = (a > 1.25 ? Math.max(dh, dl) : Math.max(dh, d1)) / this.zoom;
     const vue = this.dist * t * a; this.xmax = Math.max(0, total / 2 - vue); if (this.xmax < 0.02) this.xmax = 0; this.x = Math.max(-this.xmax, Math.min(this.xmax, this.x)); this.demiVue = vue;
+    if (Math.abs(this.soleil.target.position.x - this.x) > 0.7 || this.vueN !== N) { this.vueN = N; this.soleil.target.position.x = this.x; this.soleil.position.x = this.x - 1.6; this.rendu.shadowMap.needsUpdate = true; }
   }
   glisser(dx) { this.x -= dx / this.canvas.clientWidth * this.demiVue * 2; this.cadrer(); this.demander(); }
   suivre(a) { const m = this.demiVue * 0.75; if (a.x > this.x + m) this.x = a.x - m; if (a.x < this.x - m) this.x = a.x + m; this.cadrer(); this.demander(); }
@@ -161,7 +164,8 @@ export class Rayon {
   demander() { if (!this.attente) this.attente = requestAnimationFrame((t) => { this.attente = 0; this.dessiner(t); }); }
   dessiner(t) {
     if (this.fige) return;
-    this.cam.position.set(this.x, 0.98 + (this.vy || 0), this.dist); this.cam.lookAt(this.x, 0.83, 0); this.cam.updateMatrixWorld(); this.rendu.render(this.scene, this.cam);
+    for (const o of this.magasin.children) if (o.isInstancedMesh) o.visible = Math.abs((o.userData.k - (this.meubles.length - 1) / 2) * PAS - this.x) < this.demiVue + PAS * 1.6;
+    this.cam.position.set(this.x, 0.98 + (this.vy || 0), this.dist); this.cam.lookAt(this.x, this.cam.aspect > 1.25 ? 0.93 : 0.83, 0); this.cam.updateMatrixWorld(); this.rendu.render(this.scene, this.cam);
     if (this.enMain) {
       const [l, p, h] = this.enMain.dim, u = Math.min(1, (t - this.depuis) / 420), e = 1 - (1 - u) ** 3, f = Math.tan(this.camPrise.fov * Math.PI / 360), etroit = this.camPrise.aspect < 1, g = Math.max(h, Math.hypot(l, p) / Math.min(1, this.camPrise.aspect * (etroit ? 1.15 : 0.6))) * (etroit ? 1.2 : 0.86); this.camPrise.position.set(0, 0, g / f / 1.15); this.camPrise.lookAt(0, 0, 0);
       this.porte.rotation.set(this.rot[1], this.rot[0] + (1 - e) * -1.6, 0, 'XYZ'); this.porte.position.set(0, (1 - e) * -h * 0.6 + (etroit ? 0 : h * 0.05), 0); this.porte.scale.setScalar(0.7 + 0.3 * e); this.renduMain.render(this.scenePrise, this.camPrise); if (u < 1) this.demander();

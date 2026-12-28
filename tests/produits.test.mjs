@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { groupes, ranger, HAUT, BAS, EP, ETAGES, LARGEUR } from '../produits/js/rangement.js';
 
 const D = new URL('../produits/', import.meta.url), cat = JSON.parse(fs.readFileSync(new URL('catalogue.json', D))), la = (f) => fs.existsSync(new URL(f, D));
 
@@ -17,11 +18,12 @@ test('chaque article a ses modèles, ses étiquettes et ses vignettes', () => {
   }
 });
 
-test('les articles tiennent sur leur tablette', () => {
-  const source = fs.readFileSync(new URL('js/scene.js', D), 'utf8'), rangees = [...source.matchAll(/\[(0\.\d+), '(\w+)', (\d+), (\d)\]/g)];
-  assert.equal(rangees.length, 12);
-  for (const [, libre, id, n, rangs] of rangees) {
-    const [l, , h] = cat.modeles.find((m) => m.id === `produit_${id}`).dimensions;
-    assert.ok(l * n <= 101, `${id} : trop large`); assert.ok(h * rangs <= libre * 100, `${id} : trop haut`);
+test('chaque version de chaque article a sa place dans un magasin, sans dépasser', () => {
+  const vus = new Set();
+  for (const g of groupes(cat)) for (const m of ranger(g.modeles, cat.rayons)) {
+    assert.ok(m.titre && m.tablettes.length <= ETAGES); let y = BAS;
+    for (const t of m.tablettes) { const [l, , h] = cat.modeles.find((q) => q.id === `produit_${t.id}`).dimensions; assert.ok(l * t.n <= LARGEUR * 100 + 0.1, `${t.id} : trop large`); assert.ok(h * t.rangs <= t.libre * 100, `${t.id} : trop haut`); assert.ok(t.n >= t.v.length, t.id); for (const v of t.v) vus.add(`${t.id}/${v}`); y += t.libre + EP; }
+    assert.ok(y <= HAUT + 1e-6, `${m.titre} : meuble trop haut`);
   }
+  assert.equal(vus.size, cat.modeles.reduce((s, m) => s + m.variantes.length, 0));
 });
